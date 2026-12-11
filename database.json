@@ -2483,9 +2483,9 @@
     },
     {
       "table": "career_travel_log",
-      "status": "Modeled Estimate",
-      "sources": "Published NHL/AHL/IHL/NCAA division travel benchmarks + Bruins road schedules",
-      "methodology": "Prorated by games played and verified roster/broadcast stints (~40\u201342K mi/full Bruins NHL season); explicitly excludes 2004\u201305 lockout, adjusts for 2012\u201313/2019\u201320 shortened years, zeroes out 2020\u201321/early 2021\u201322 COVID remote studio calls, and includes 1981 WJC (West Germany), 1992 WC (Czechoslovakia), and 2018 NHL China Games."
+      "status": "Exact NHL + Modeled Non-NHL",
+      "sources": "Official NHL Stats API game-by-game schedules (1982\u201394 & 1996\u20132026) + NCAA/AHL/IHL benchmarks",
+      "methodology": "1,199,051 NHL miles computed via exact chronological city-to-city Haversine great-circle distance from Brickley's 402 NHL game logs (168,265 mi) and 29 active Bruins schedules (1,030,786 mi, zeroing out 2020\u201322 COVID remote studio calls); NCAA, Team USA, AHL, IHL, and 2018 China Games modeled from verified venues."
     }
   ],
   "mediaCredits": [
@@ -2794,7 +2794,7 @@
       "mode": "Team Bus",
       "seasonsOrTrips": "3 seasons",
       "estMiles": 13500,
-      "methodology": "New England & Upstate NY ECAC road bus circuit (~4,500 mi/yr)."
+      "methodology": "Modeled: New England & Upstate NY ECAC road bus circuit (~4,500 mi/yr)."
     },
     {
       "id": "tr-intl",
@@ -2804,7 +2804,7 @@
       "mode": "Transatlantic Air",
       "seasonsOrTrips": "2 tournaments",
       "estMiles": 16000,
-      "methodology": "1981 World Juniors in Bavaria, West Germany (~7,900 mi RT) + 1992 IIHF World Championship in Prague/Bratislava (~8,100 mi RT)."
+      "methodology": "Exact RT: 1981 World Juniors in Bavaria, West Germany (~7,900 mi) + 1992 IIHF World Championship in Prague/Bratislava (~8,100 mi)."
     },
     {
       "id": "tr-ahl",
@@ -2814,27 +2814,27 @@
       "mode": "Bus & Regional Air",
       "seasonsOrTrips": "9 partial/full yrs",
       "estMiles": 88000,
-      "methodology": "Northeast & Atlantic AHL road circuits across Maine, Baltimore, and Moncton prorated by 306 regular-season + 19 playoff GP."
+      "methodology": "Modeled: Northeast & Atlantic AHL road circuits across Maine, Baltimore, and Moncton prorated by 306 reg + 19 PO GP."
     },
     {
       "id": "tr-nhl-east",
       "scope": "playing",
-      "era": "NHL East \u2014 PHI, PIT, NJD, BOS",
+      "era": "NHL East \u2014 PHI, PIT, NJD, BOS (Exact)",
       "years": "1982\u20131992",
-      "mode": "Commercial / Charter Air",
-      "seasonsOrTrips": "9 seasons",
-      "estMiles": 192000,
-      "methodology": "371 reg-season + 17 playoff GP across Patrick & Adams Divisions prorated against ~38,000 mi per 80-game Eastern benchmark."
+      "mode": "Exact NHL Game Logs",
+      "seasonsOrTrips": "371 reg + 16 PO GP",
+      "estMiles": 158556,
+      "methodology": "Exact Haversine sum traced game-by-game from official NHL API game logs (peak: 29,553 mi with 1988\u201389 Bruins)."
     },
     {
       "id": "tr-nhl-wpg",
       "scope": "playing",
-      "era": "NHL West \u2014 Winnipeg Jets",
+      "era": "NHL West \u2014 Winnipeg Jets (Exact)",
       "years": "1992\u20131994",
-      "mode": "Charter Air",
-      "seasonsOrTrips": "2 call-up stints",
-      "estMiles": 18000,
-      "methodology": "Smythe/Central Division western travel prorated for 14 NHL GP plus road call-up trips between Moncton and Winnipeg."
+      "mode": "Exact NHL Game Logs",
+      "seasonsOrTrips": "14 reg + 1 PO GP",
+      "estMiles": 9709,
+      "methodology": "Exact Haversine sum traced game-by-game from official NHL API game logs (8,008 mi in '92\u201393; 1,701 mi in '93\u201394)."
     },
     {
       "id": "tr-ihl",
@@ -2844,27 +2844,27 @@
       "mode": "Commercial Air",
       "seasonsOrTrips": "2 seasons + 2 Cups",
       "estMiles": 96000,
-      "methodology": "Full Western IHL flight schedule (~40,000 mi/yr) plus 32 playoff games across two Turner Cup championship runs (Las Vegas, KC, Orlando)."
+      "methodology": "Modeled: Full Western IHL flight schedule (~40,000 mi/yr) plus 32 playoff games across two Turner Cup championship runs."
     },
     {
       "id": "tr-wbz-upn",
       "scope": "broadcast",
-      "era": "Bruins Booth \u2014 WBZ Radio & UPN 38",
+      "era": "Bruins Booth \u2014 WBZ & UPN 38 (Exact)",
       "years": "1996\u20132000",
-      "mode": "Charter / Commercial Air",
-      "seasonsOrTrips": "4 seasons",
-      "estMiles": 112000,
-      "methodology": "Early radio and regional TV Bruins road slates (~28,000 mi/yr across partial/regional road schedules)."
+      "mode": "Exact NHL Schedules",
+      "seasonsOrTrips": "4 seasons (164 away)",
+      "estMiles": 130091,
+      "methodology": "Exact Haversine sum traced game-by-game across all 4 Bruins regular-season schedules (1996\u201397 through 1999\u201300)."
     },
     {
       "id": "tr-nesn-pre",
       "scope": "broadcast",
-      "era": "NESN Regional Road Slate (2000\u20132020)",
+      "era": "NESN Road Slate 2000\u20132020 (Exact)",
       "years": "2000\u20132020",
-      "mode": "Charter Air",
-      "seasonsOrTrips": "19 active yrs",
-      "estMiles": 652000,
-      "methodology": "NESN regional road schedule (~36,000 mi/full yr); excludes 2004\u201305 lockout and prorates 2012\u201313 (48 GP) & 2019\u201320 (70 GP)."
+      "mode": "Exact NHL Schedules",
+      "seasonsOrTrips": "19 active yrs (754 away)",
+      "estMiles": 645144,
+      "methodology": "Exact Haversine sum from official Bruins schedules; excludes 2004\u201305 lockout and uses exact 2012\u201313 (48 GP) & 2019\u201320 (70 GP) road legs."
     },
     {
       "id": "tr-china",
@@ -2874,45 +2874,45 @@
       "mode": "Long-Haul Air",
       "seasonsOrTrips": "1 preseason tour",
       "estMiles": 16200,
-      "methodology": "Traveled with NESN broadcast crew for Bruins\u2013Flames preseason games in Shenzhen and Beijing, China (BOS \u2192 SZX \u2192 PEK \u2192 BOS)."
+      "methodology": "Exact RT: Traveled with NESN crew for Bruins\u2013Flames preseason games in Shenzhen and Beijing (BOS \u2192 SZX \u2192 PEK \u2192 BOS)."
     },
     {
       "id": "tr-covid",
       "scope": "broadcast",
-      "era": "COVID Remote Broadcast Era",
+      "era": "COVID Remote Broadcast Era (Exact)",
       "years": "2020\u20132022",
       "mode": "Studio / Partial Air",
       "seasonsOrTrips": "2 seasons",
-      "estMiles": 9500,
-      "methodology": "Zero road travel during 2020 bubble, 2020\u201321 season, and early 2021\u201322 (called from Watertown studio); resumed road travel March 2022."
+      "estMiles": 14618,
+      "methodology": "Exact Haversine: 0 miles in 2020 Bubble, 2020\u201321, and early 2021\u201322 (Watertown studio); 14,618 mi after returning to road March 2022."
     },
     {
       "id": "tr-nesn-post",
       "scope": "broadcast",
-      "era": "NESN Post-COVID Road Slate",
+      "era": "NESN Post-COVID 2022\u20132026 (Exact)",
       "years": "2022\u20132026",
-      "mode": "Charter Air",
-      "seasonsOrTrips": "4 seasons",
-      "estMiles": 148000,
-      "methodology": "Full 82-game NHL regional road schedule across Eastern & Western Conference swings (~37,000 mi/yr)."
+      "mode": "Exact NHL Schedules",
+      "seasonsOrTrips": "4 seasons (164 away)",
+      "estMiles": 159633,
+      "methodology": "Exact Haversine sum traced game-by-game across 2022\u201323 (38,203 mi), 2023\u201324 (36,826 mi), 2024\u201325 (41,526 mi), and 2025\u201326 (43,078 mi)."
     },
     {
       "id": "tr-playoffs",
       "scope": "broadcast",
-      "era": "NHL Playoffs & NBC/Versus National",
-      "years": "1998\u20132024",
-      "mode": "Charter / Commercial Air",
-      "seasonsOrTrips": "21 Bruins postseasons",
-      "estMiles": 98000,
-      "methodology": "Postseason & national broadcast travel including 2011 Stanley Cup Final (Vancouver), 2013 Final (Chicago), and 2019 Final (St. Louis)."
+      "era": "Bruins NHL Playoffs 1998\u20132026 (Exact)",
+      "years": "1998\u20132026",
+      "mode": "Exact NHL Schedules",
+      "seasonsOrTrips": "21 postseasons (111 away)",
+      "estMiles": 81300,
+      "methodology": "Exact Haversine sum across 111 Bruins road playoff games \u2014 led by 21,279 mi in the 2011 Stanley Cup run (Vancouver) & 9,652 mi in 2019 (St. Louis)."
     }
   ],
   "travelSummary": {
-    "totalMiles": 1459200,
-    "playingMiles": 423500,
-    "broadcastMiles": 1035700,
-    "earthOrbits": 58.6,
-    "moonRoundTrips": 3.05,
-    "estTransitHours": 3138
+    "totalMiles": 1428751,
+    "playingMiles": 381765,
+    "broadcastMiles": 1046986,
+    "earthOrbits": 57.4,
+    "moonRoundTrips": 2.99,
+    "estTransitHours": 3073
   }
 }

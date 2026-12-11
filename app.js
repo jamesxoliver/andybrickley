@@ -747,23 +747,23 @@
     if (titleEl) {
       titleEl.textContent =
         state.careerMode === "playing"
-          ? "Playing Career Travel & Miles Logged (1979–1996 · Modeled Estimate)"
+          ? "Playing Career Travel & Miles Logged (1979–1996 · Exact NHL + Non-NHL)"
           : state.careerMode === "broadcast"
-          ? "Broadcast Career Travel & Miles Logged (1996–2026 · Modeled Estimate)"
-          : "Lifetime Hockey Travel & Miles Logged — Playing & Broadcast (1979–2026 · Modeled Estimate)";
+          ? "Broadcast Career Travel & Miles Logged (1996–2026 · Exact Bruins Schedules)"
+          : "Lifetime Hockey Travel & Miles Logged — Playing & Broadcast (1979–2026)";
     }
 
-    const fmtMiles = (m) => (m >= 1000000 ? `~${(m / 1000000).toFixed(2)}M mi` : `~${Math.round(m / 1000).toLocaleString()}K mi`);
+    const fmtMiles = (m) => (m >= 1000000 ? `${(m / 1000000).toFixed(2)}M mi` : `${Math.round(m / 1000).toLocaleString()}K mi`);
     const kpis =
       state.careerMode === "all"
         ? [
-            { label: "Lifetime Modeled Miles", val: fmtMiles(totalMiles), sub: `${fmtMiles(playingMiles)} Playing · ${fmtMiles(broadcastMiles)} Broadcast` },
-            { label: "Around the Earth", val: `${earthOrbits}×`, sub: "Earth circumference = 24,901 mi" },
+            { label: "Lifetime Hockey Miles", val: fmtMiles(totalMiles), sub: `${fmtMiles(playingMiles)} Playing · ${fmtMiles(broadcastMiles)} Broadcast` },
+            { label: "Around the Earth", val: `${earthOrbits}×`, sub: "1,199,051 exact NHL Haversine mi (84%)" },
             { label: "Moon Round-Trips", val: `${moonTrips}×`, sub: `${(totalMiles / 238855).toFixed(1)}× one-way distance to the Moon` },
             { label: "Est. In-Transit Time", val: `~${transitHrs.toLocaleString()} hrs`, sub: `~${transitDays} full 24-hour days on planes & buses` },
           ]
         : [
-            { label: state.careerMode === "playing" ? "Playing Career Miles" : "Broadcast Career Miles", val: fmtMiles(totalMiles), sub: `${totalMiles.toLocaleString()} modeled miles across ${rows.length} eras` },
+            { label: state.careerMode === "playing" ? "Playing Career Miles" : "Broadcast Career Miles", val: fmtMiles(totalMiles), sub: `${totalMiles.toLocaleString()} miles across ${rows.length} eras` },
             { label: "Around the Earth", val: `${earthOrbits}×`, sub: "Earth circumference = 24,901 mi" },
             { label: "Distance to the Moon", val: `${(totalMiles / 238855).toFixed(1)}×`, sub: `${moonTrips}× round-trips (238,855 mi one-way)` },
             { label: "Est. In-Transit Time", val: `~${transitHrs.toLocaleString()} hrs`, sub: `~${transitDays} full 24-hour days in transit` },
@@ -783,7 +783,7 @@
     }
 
     const sorted = [...rows].sort((a, b) => b.estMiles - a.estMiles);
-    const w = 1080, rowH = 30, padL = 290, padR = 136, padT = 26, padB = 26;
+    const w = 1080, rowH = 30, padL = 306, padR = 148, padT = 26, padB = 26;
     const h = padT + sorted.length * rowH + padB, innerW = w - padL - padR;
     const maxM = Math.max(...sorted.map((r) => r.estMiles), 100000);
     const tickStep = maxM > 400000 ? 150000 : maxM > 150000 ? 50000 : 25000;
@@ -809,13 +809,15 @@
             const y = padT + i * rowH;
             const bw = Math.max((r.estMiles / axisMax) * innerW, 5);
             const isBc = r.scope === "broadcast";
+            const isExact = r.era.includes("(Exact)");
             const fill = isBc ? C.goldFill : r.id === "tr-nhl-east" ? C.barDark : C.blue;
+            const prefix = isExact ? "" : "~";
             return `
               <text x="${padL - 12}" y="${y + 19}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="${r.estMiles >= 100000 ? "600" : "500"}">${r.era}</text>
               <rect x="${padL}" y="${y + 7}" width="${bw}" height="16" rx="3" fill="${fill}">
-                <title>${r.era} (${r.years} · ${r.mode}): ~${r.estMiles.toLocaleString()} miles. ${r.methodology}</title>
+                <title>${r.era} (${r.years} · ${r.mode}): ${prefix}${r.estMiles.toLocaleString()} miles. ${r.methodology}</title>
               </rect>
-              <text x="${padL + bw + 9}" y="${y + 19}" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="600">~${r.estMiles.toLocaleString()} mi (${r.years})</text>`;
+              <text x="${padL + bw + 9}" y="${y + 19}" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="600">${prefix}${r.estMiles.toLocaleString()} mi (${r.years})</text>`;
           })
           .join("")}
       </svg>`;

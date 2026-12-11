@@ -110,21 +110,21 @@
     },
     {
       "id": "qm-discipline",
-      "category": "Efficiency & Special Teams",
-      "metric": "Lady Byng Discipline & Clutch Scoring",
-      "observed": "2.74 PTS/PIM \u00b7 25 PPG \u00b7 11 GWG",
-      "benchmark": "~0.80 PTS/PIM (1980s Avg Forward)",
-      "delta": "3.4\u00d7 League Discipline Ratio",
-      "methodology": "Tallied 222 NHL points with only 81 career penalty minutes during the high-penalty 1980s\u2014plus 25 power-play goals (30.5% of his goals) and 11 game-winners (2 in OT)."
+      "category": "Efficiency & Shooting",
+      "metric": "16.94% Career NHL Shooting % & Discipline",
+      "observed": "16.94% S% (82G / 484 SOG) \u00b7 2.74 PTS/PIM",
+      "benchmark": "NHL Avg ~11.0% S% \u00b7 Gretzky 17.57%",
+      "delta": "1 Goal Per 5.9 Shots \u00b7 25 PPG \u00b7 11 GWG",
+      "methodology": "Shot an elite 16.94% across 385 NHL games (within 0.63% of Wayne Gretzky) while recording 222 points with only 81 PIM, 25 power-play goals, and 11 game-winners (2 OT)."
     },
     {
       "id": "qm-bruins-footprint",
       "category": "Franchise History",
-      "metric": "Boston Bruins Centennial Footprint",
-      "observed": "~2,182 Bruins Games",
+      "metric": "Boston Bruins Centennial Footprint & Coaches",
+      "observed": "~2,182 Bruins Games \u00b7 13+ Coaches",
       "benchmark": "~7,500 All-Time Franchise Games (1924\u20132026)",
       "delta": "~29.1% of Franchise History",
-      "methodology": "Combining 187 NHL games played for Boston (reg + playoffs) with ~1,995 regional Bruins broadcasts across WBZ, UPN 38, and NESN (25.6\u00d7 broadcast-to-ice-time ratio)."
+      "methodology": "Played for 3 Bruins coaches (O'Reilly, Milbury, Bowness) and covered 10+ from the booth (Kasper through Sacco/present), spanning 187 played + ~1,995 regional broadcasts."
     }
   ],
   "splits": {
@@ -2029,6 +2029,63 @@
       "nhlGp": 83,
       "nhlPts": 13,
       "note": "Drafted by Boston Bruins (final pick of 2010)"
+    }
+  ],
+  "finalPickAllTime": [
+    {
+      "rank": 1,
+      "year": 2005,
+      "pick": 230,
+      "player": "Patric Hornqvist",
+      "pos": "RW",
+      "team": "Nashville Predators",
+      "nhlGp": 901,
+      "nhlPts": 537,
+      "note": "2\u00d7 Stanley Cup Champion (PIT) \u00b7 #1 all-time final draft pick"
+    },
+    {
+      "rank": 2,
+      "year": 1980,
+      "pick": 210,
+      "player": "Andy Brickley",
+      "pos": "LW",
+      "team": "Philadelphia Flyers",
+      "nhlGp": 385,
+      "nhlPts": 222,
+      "note": "Only 2nd final-overall pick ever to reach the NHL \u00b7 #2 all-time in PTS"
+    },
+    {
+      "rank": 3,
+      "year": 2002,
+      "pick": 291,
+      "player": "Jonathan Ericsson",
+      "pos": "D",
+      "team": "Detroit Red Wings",
+      "nhlGp": 680,
+      "nhlPts": 125,
+      "note": "13-season Detroit defenseman"
+    },
+    {
+      "rank": 4,
+      "year": 2014,
+      "pick": 210,
+      "player": "Jake Middleton",
+      "pos": "D",
+      "team": "Los Angeles Kings",
+      "nhlGp": 415,
+      "nhlPts": 78,
+      "note": "Active stay-at-home NHL defenseman"
+    },
+    {
+      "rank": 5,
+      "year": 2010,
+      "pick": 210,
+      "player": "Zach Trotman",
+      "pos": "D",
+      "team": "Boston Bruins",
+      "nhlGp": 83,
+      "nhlPts": 13,
+      "note": "Defenseman drafted by Boston Bruins"
     }
   ],
   "agingSeries": [

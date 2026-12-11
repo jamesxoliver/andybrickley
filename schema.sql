@@ -10,6 +10,7 @@ DROP TABLE IF EXISTS broadcast_seasons;
 DROP TABLE IF EXISTS bruins_booth_record;
 DROP TABLE IF EXISTS draft_210_cohort;
 DROP TABLE IF EXISTS draft_210_all_time;
+DROP TABLE IF EXISTS final_pick_all_time;
 DROP TABLE IF EXISTS amateur_roots;
 DROP TABLE IF EXISTS honors_registry;
 DROP TABLE IF EXISTS quant_models;
@@ -92,6 +93,18 @@ CREATE TABLE draft_210_all_time (
   draft_year INTEGER NOT NULL,
   round_num INTEGER NOT NULL,
   final_pick_of_draft INTEGER NOT NULL,
+  player TEXT NOT NULL,
+  position TEXT NOT NULL,
+  team TEXT NOT NULL,
+  nhl_gp INTEGER NOT NULL,
+  nhl_pts INTEGER NOT NULL,
+  note TEXT
+);
+
+CREATE TABLE final_pick_all_time (
+  rank_pts INTEGER PRIMARY KEY,
+  draft_year INTEGER NOT NULL,
+  overall_pick INTEGER NOT NULL,
   player TEXT NOT NULL,
   position TEXT NOT NULL,
   team TEXT NOT NULL,

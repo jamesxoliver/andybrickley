@@ -225,6 +225,43 @@
       return;
     }
 
+    if (state.cohortMode === "finalpick") {
+      titleEl.textContent = "All-Time NHL Final Draft Picks (“Mr. Irrelevant”) — Career Points";
+      noteEl.textContent =
+        "Andy Brickley was only the 2nd final-overall pick in NHL history to reach the league and ranks #2 all-time in NHL points (222) among every last-overall pick ever drafted—behind only Patric Hornqvist (537).";
+
+      const data = CAREER_DATA.finalPickAllTime;
+      const w = 540, rowH = 30, padL = 164, padR = 96, padT = 18, padB = 24;
+      const h = padT + data.length * rowH + padB, innerW = w - padL - padR, maxPts = 560;
+
+      document.getElementById("svg-cohort-chart").innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}">
+          ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
+          ${[0, 150, 300, 450, 550]
+            .map((v) => {
+              const gx = padL + (v / maxPts) * innerW;
+              return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
+                      <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9.5">${v}</text>`;
+            })
+            .join("")}
+          ${data
+            .map((d, i) => {
+              const y = padT + i * rowH, bw = Math.max((d.nhlPts / maxPts) * innerW, 4);
+              const isBrick = d.player === "Andy Brickley";
+              const fill = isBrick ? C.goldFill : C.barDark;
+              return `
+                <text x="${padL - 8}" y="${y + 18}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "400"}">#${d.rank} ${d.player} ('${String(d.year).slice(2)} #${d.pick})</text>
+                <rect x="${padL}" y="${y + 7}" width="${bw}" height="15" fill="${fill}" stroke="${isBrick ? C.ink : "none"}" stroke-width="${isBrick ? 1 : 0}">
+                  <title>#${d.rank} ${d.player} (${d.year} #${d.pick} ${d.team}): ${d.nhlPts} PTS in ${d.nhlGp} GP</title>
+                </rect>
+                <text x="${padL + bw + 6}" y="${y + 18}" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="${isBrick ? "700" : "400"}">${d.nhlPts} PTS (${d.nhlGp} GP)</text>`;
+            })
+            .join("")}
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
+        </svg>`;
+      return;
+    }
+
     titleEl.textContent = "1980s Pick #210 Peer Cohort — Career NHL Games";
     noteEl.textContent =
       "8 of 10 players drafted 210th overall in the 1980s played 0 NHL games. The only two who reached the NHL—Andy Brickley (385 GP, 59.9% share) and Bob Beers (258 GP)—both became Bruins broadcasters.";
@@ -555,6 +592,43 @@
       </svg>`;
   }
 
+  // FIGURE 11B: Career NHL Shooting Percentage Benchmark
+  function renderShootingChart() {
+    const bars = [
+      { label: "NHL Forward Avg", sub: "Historical baseline", val: 11.0, color: C.muted, stroke: "none" },
+      { label: "Alex Ovechkin", sub: "Career NHL S%", val: 12.9, color: C.blue, stroke: "none" },
+      { label: "Sidney Crosby", sub: "Career NHL S%", val: 14.6, color: C.blue, stroke: "none" },
+      { label: "Andy Brickley", sub: "82 G / 484 SOG", val: 16.94, color: C.goldFill, stroke: C.ink },
+      { label: "Wayne Gretzky", sub: "894 G / 5,088 SOG", val: 17.57, color: C.barDark, stroke: "none" },
+    ];
+    const w = 540, rowH = 34, padL = 148, padR = 76, padT = 16, padB = 22;
+    const h = padT + bars.length * rowH + padB, innerW = w - padL - padR, maxV = 20.0;
+
+    document.getElementById("svg-shooting-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        ${bars.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
+        ${[0, 5, 10, 15, 20]
+          .map((v) => {
+            const gx = padL + (v / maxV) * innerW;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
+                    <text x="${gx}" y="${h - 6}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v}%</text>`;
+          })
+          .join("")}
+        ${bars
+          .map((b, i) => {
+            const y = padT + i * rowH, bw = (b.val / maxV) * innerW;
+            const isBrick = b.label === "Andy Brickley";
+            return `
+              <text x="${padL - 8}" y="${y + 14}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "400"}">${b.label}</text>
+              <text x="${padL - 8}" y="${y + 25}" text-anchor="end" fill="#666" font-family="${C.font}" font-size="9">${b.sub}</text>
+              <rect x="${padL}" y="${y + 7}" width="${bw}" height="16" fill="${b.color}" stroke="${b.stroke}" stroke-width="${b.stroke !== "none" ? 1 : 0}" />
+              <text x="${padL + bw + 6}" y="${y + 18.5}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "600"}">${b.val.toFixed(2)}%</text>`;
+          })
+          .join("")}
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
+      </svg>`;
+  }
+
   // FIGURE 12: All-Time Boston Bruins Broadcaster Longevity
   function renderLongevityChart() {
     const data = CAREER_DATA.bruinsBroadcasters;
@@ -833,6 +907,7 @@
     if (state.view === "broadcast") return CAREER_DATA.broadcastSeasons.filter((b) => !q || `${b.season} ${b.network} ${b.medium} ${b.role} ${b.partner} ${b.notes}`.toLowerCase().includes(q));
     if (state.view === "bruins-record") return CAREER_DATA.bruinsBoothRecord.filter((b) => !q || `${b.season} ${b.eraGroup} ${b.partner} ${b.note}`.toLowerCase().includes(q));
     if (state.view === "alltime-210") return CAREER_DATA.draft210AllTime.filter((c) => !q || `${c.year} ${c.player} ${c.team} ${c.note}`.toLowerCase().includes(q));
+    if (state.view === "final-pick") return CAREER_DATA.finalPickAllTime.filter((c) => !q || `${c.year} ${c.player} ${c.team} ${c.note}`.toLowerCase().includes(q));
     if (state.view === "cohort-210") return CAREER_DATA.draft210Cohort.filter((c) => !q || `${c.year} ${c.player} ${c.team} ${c.note}`.toLowerCase().includes(q));
     if (state.view === "franchise-view") {
       const map = new Map();
@@ -930,6 +1005,12 @@
       totalsEl.innerHTML = `<span>All-Time #210 Leaders: <strong>${rows.length}</strong></span><span>Brickley: <strong>#3 PTS / #4 GP</strong></span>`;
       thead.innerHTML = `<tr><th class="num">Rk</th><th>Year</th><th>Player</th><th>Pos</th><th>Team</th><th>Final Pick</th><th class="num">GP</th><th class="num">PTS</th><th class="notes-col">Notes</th></tr>`;
       tbody.innerHTML = rows.map((c) => `<tr><td class="num pts-bold">${c.rank}</td><td>${c.year}</td><td><strong>${c.player}</strong></td><td>${c.pos}</td><td>${c.team}</td><td>${c.isFinalPick ? '<span class="po-tag">Yes</span>' : "No"}</td><td class="num">${c.nhlGp.toLocaleString()}</td><td class="num pts-bold">${c.nhlPts.toLocaleString()}</td><td class="notes-col">${c.note}</td></tr>`).join("");
+      tfoot.innerHTML = "";
+    } else if (state.view === "final-pick") {
+      sqlEl.textContent = `SELECT * FROM final_pick_all_time ORDER BY rank_pts ASC;`;
+      totalsEl.innerHTML = `<span>All-Time Final Pick Leaders: <strong>${rows.length}</strong></span><span>Brickley: <strong>#2 All-Time in PTS</strong></span>`;
+      thead.innerHTML = `<tr><th class="num">Rk</th><th>Year</th><th class="num">Pick</th><th>Player</th><th>Pos</th><th>Team</th><th class="num">GP</th><th class="num">PTS</th><th class="notes-col">Notes</th></tr>`;
+      tbody.innerHTML = rows.map((c) => `<tr><td class="num pts-bold">${c.rank}</td><td>${c.year}</td><td class="num">#${c.pick}</td><td><strong>${c.player}</strong></td><td>${c.pos}</td><td>${c.team}</td><td class="num">${c.nhlGp.toLocaleString()}</td><td class="num pts-bold">${c.nhlPts.toLocaleString()}</td><td class="notes-col">${c.note}</td></tr>`).join("");
       tfoot.innerHTML = "";
     } else if (state.view === "cohort-210") {
       const gp = rows.reduce((s, r) => s + r.nhlGp, 0);
@@ -1089,6 +1170,7 @@
   renderPlaymakerChart();
   renderSweaterChart();
   renderDisciplineChart();
+  renderShootingChart();
   renderLongevityChart();
   renderHeatmapChart();
   renderBruinsTimeline();

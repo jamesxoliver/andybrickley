@@ -38,6 +38,7 @@ DROP TABLE IF EXISTS broadcast_seasons;
 DROP TABLE IF EXISTS bruins_booth_record;
 DROP TABLE IF EXISTS draft_210_cohort;
 DROP TABLE IF EXISTS draft_210_all_time;
+DROP TABLE IF EXISTS final_pick_all_time;
 DROP TABLE IF EXISTS amateur_roots;
 DROP TABLE IF EXISTS honors_registry;
 DROP TABLE IF EXISTS quant_models;
@@ -120,6 +121,18 @@ CREATE TABLE draft_210_all_time (
   draft_year INTEGER NOT NULL,
   round_num INTEGER NOT NULL,
   final_pick_of_draft INTEGER NOT NULL,
+  player TEXT NOT NULL,
+  position TEXT NOT NULL,
+  team TEXT NOT NULL,
+  nhl_gp INTEGER NOT NULL,
+  nhl_pts INTEGER NOT NULL,
+  note TEXT
+);
+
+CREATE TABLE final_pick_all_time (
+  rank_pts INTEGER PRIMARY KEY,
+  draft_year INTEGER NOT NULL,
+  overall_pick INTEGER NOT NULL,
   player TEXT NOT NULL,
   position TEXT NOT NULL,
   team TEXT NOT NULL,
@@ -346,6 +359,15 @@ DRAFT_210_ALL_TIME = [
   (6, 1992, 9, 0, "Jeff Toms", "LW", "New Jersey Devils", 231, 35, "NHL forward across 7 seasons"),
   (7, 2012, 7, 0, "Jaycob Megna", "D", "Anaheim Ducks", 205, 29, "Stay-at-home NHL defenseman"),
   (8, 2010, 7, 1, "Zach Trotman", "D", "Boston Bruins", 83, 13, "Drafted by Boston Bruins (final pick of 2010)"),
+]
+
+# Top NHL players ever selected with the literal FINAL overall pick of any NHL Draft ("Mr. Irrelevant")
+FINAL_PICK_ALL_TIME = [
+  (1, 2005, 230, "Patric Hornqvist", "RW", "Nashville Predators", 901, 537, "2× Stanley Cup Champion (PIT) · #1 all-time final draft pick"),
+  (2, 1980, 210, "Andy Brickley", "LW", "Philadelphia Flyers", 385, 222, "Only 2nd final-overall pick ever to reach the NHL · #2 all-time in PTS"),
+  (3, 2002, 291, "Jonathan Ericsson", "D", "Detroit Red Wings", 680, 125, "13-season Detroit defenseman"),
+  (4, 2014, 210, "Jake Middleton", "D", "Los Angeles Kings", 415, 78, "Active stay-at-home NHL defenseman"),
+  (5, 2010, 210, "Zach Trotman", "D", "Boston Bruins", 83, 13, "Defenseman drafted by Boston Bruins"),
 ]
 
 # Boston Bruins season-by-season regular season record during Brickley's broadcast tenure (1996-97 to 2025-26)
@@ -619,6 +641,14 @@ def main():
             "player": r[4], "pos": r[5], "team": r[6], "nhlGp": r[7], "nhlPts": r[8], "note": r[9],
         })
 
+    final_pick_dicts = []
+    for r in FINAL_PICK_ALL_TIME:
+        conn.execute("INSERT INTO final_pick_all_time VALUES (?,?,?,?,?,?,?,?,?)", r)
+        final_pick_dicts.append({
+            "rank": r[0], "year": r[1], "pick": r[2], "player": r[3],
+            "pos": r[4], "team": r[5], "nhlGp": r[6], "nhlPts": r[7], "note": r[8],
+        })
+
     for r in AMATEUR_ROOTS:
         conn.execute("INSERT INTO amateur_roots VALUES (?,?,?,?,?,?)", r)
     for r in HONORS:
@@ -733,14 +763,14 @@ def main():
             "While NHL forwards typically peak at ages 24–25, Brickley posted his highest NHL scoring rate at age 30 in Boston and led the IHL playoffs at age 33."
         ),
         (
-            "qm-discipline", "Efficiency & Special Teams", "Lady Byng Discipline & Clutch Scoring",
-            f"{pts_per_pim} PTS/PIM · 25 PPG · 11 GWG", "~0.80 PTS/PIM (1980s Avg Forward)", "3.4× League Discipline Ratio",
-            "Tallied 222 NHL points with only 81 career penalty minutes during the high-penalty 1980s—plus 25 power-play goals (30.5% of his goals) and 11 game-winners (2 in OT)."
+            "qm-discipline", "Efficiency & Shooting", "16.94% Career NHL Shooting % & Discipline",
+            f"16.94% S% (82G / 484 SOG) · {pts_per_pim} PTS/PIM", "NHL Avg ~11.0% S% · Gretzky 17.57%", "1 Goal Per 5.9 Shots · 25 PPG · 11 GWG",
+            "Shot an elite 16.94% across 385 NHL games (within 0.63% of Wayne Gretzky) while recording 222 points with only 81 PIM, 25 power-play goals, and 11 game-winners (2 OT)."
         ),
         (
-            "qm-bruins-footprint", "Franchise History", "Boston Bruins Centennial Footprint",
-            f"~{bruins_total_touched:,} Bruins Games", "~7,500 All-Time Franchise Games (1924–2026)", f"~{bruins_history_pct}% of Franchise History",
-            f"Combining 187 NHL games played for Boston (reg + playoffs) with ~{bruins_regional_bc:,} regional Bruins broadcasts across WBZ, UPN 38, and NESN ({bc_to_ice_ratio}× broadcast-to-ice-time ratio)."
+            "qm-bruins-footprint", "Franchise History", "Boston Bruins Centennial Footprint & Coaches",
+            f"~{bruins_total_touched:,} Bruins Games · 13+ Coaches", "~7,500 All-Time Franchise Games (1924–2026)", f"~{bruins_history_pct}% of Franchise History",
+            f"Played for 3 Bruins coaches (O'Reilly, Milbury, Bowness) and covered 10+ from the booth (Kasper through Sacco/present), spanning 187 played + ~{bruins_regional_bc:,} regional broadcasts."
         ),
     ]
 
@@ -835,6 +865,7 @@ def main():
         "partnerSplits": partner_splits,
         "draft210Cohort": cohort_dicts,
         "draft210AllTime": all_time_210_dicts,
+        "finalPickAllTime": final_pick_dicts,
         "agingSeries": aging_series,
         "amateurRoots": [
             {"id": r[0], "years": r[1], "level": r[2], "organization": r[3], "location": r[4], "details": r[5]}

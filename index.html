@@ -5,48 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley Stats, Splits, Draft #210 &amp; Broadcast Record | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting statistics for Andy Brickley: UNH, NHL, AHL, IHL, Playoffs, Team USA, All-Time #210 Draft Picks, and 30 seasons calling Boston Bruins games." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Utility Top Bar -->
-  <div class="site-bar">
-    <div class="wrap site-bar-inner">
-      <div class="site-name">
-        <a href="#top"><strong>Andy Brickley</strong> Statistical Database</a>
-        <span class="bar-sep">|</span>
-        <span class="bar-meta">1974–2026</span>
-      </div>
-      <div class="site-exports">
-        Downloads:
-        <a href="andybrickley.db" download>SQLite (.db)</a> ·
-        <a href="schema.sql" download>schema.sql</a> ·
-        <a href="#" id="hero-export-json">JSON</a> ·
-        <a href="#" id="top-export-csv">CSV</a>
+  <!-- Signature Boston Black & Gold Masthead -->
+  <header class="hero-masthead" id="top">
+    <div class="site-bar">
+      <div class="wrap site-bar-inner">
+        <div class="site-name">
+          <a href="#top"><strong>ANDY BRICKLEY</strong> <span class="bar-meta">· Career Archive (1974–2026)</span></a>
+        </div>
+        <div class="site-exports">
+          <span class="exports-label">Database:</span>
+          <a href="andybrickley.db" download>SQLite (.db)</a>
+          <a href="schema.sql" download>schema.sql</a>
+          <a href="#" id="hero-export-json">JSON</a>
+          <a href="#" id="top-export-csv">CSV</a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="wrap page-body" id="top">
-    <!-- Hockey-Reference Style Player Bio Header -->
-    <header class="player-header">
+    <div class="wrap player-header">
       <div class="player-bio">
-        <h1>Andy Brickley</h1>
-        <p class="bio-line"><strong>Andrew Brickley</strong> ("Brick")</p>
-        <p class="bio-line"><strong>Position:</strong> LW &nbsp;▪&nbsp; <strong>Shoots:</strong> Left</p>
-        <p class="bio-line"><strong>Born:</strong> August 9, 1961 in Melrose, Massachusetts</p>
-        <p class="bio-line"><strong>High School:</strong> Melrose High School (Athletics HOF, 1988)</p>
-        <p class="bio-line"><strong>College:</strong> University of New Hampshire (1979–82 · Walk-on · 1st-Team All-American · Hobey Baker Finalist · UNH HOF, 1998)</p>
-        <p class="bio-line"><strong>Draft:</strong> Philadelphia Flyers, 10th round (210th overall — final pick), 1980 NHL Entry Draft (<a href="#sec-210">#3 all-time in NHL points among #210 picks</a>)</p>
-        <p class="bio-line"><strong>NHL Debut:</strong> March 10, 1983 (PHI vs. MIN) &nbsp;▪&nbsp; <strong>Sweater Numbers:</strong> #21 (PHI), #2 (PIT), #4 (NJD), #25 (BOS), #9/#10 (WPG)</p>
-        <p class="bio-line"><strong>Broadcasting:</strong> Boston Bruins Color Analyst, 1996–Present (WBZ Radio, UPN 38, NESN, NBC · <a href="#sec-booth">30 seasons</a>) &nbsp;▪&nbsp; <strong>TV Host:</strong> <em>On Course With Andy Brickley</em> (NESN · 2018 New England Emmy, Sports Interview/Discussion)</p>
+        <div class="player-eyebrow">MELROSE, MA · UNH WILDCATS · NHL (1982–94) · NESN BOSTON BRUINS (1996–PRESENT)</div>
+        <h1>Andy Brickley <span class="jersey-tag">#25</span></h1>
+        <p class="bio-sub"><strong>Andrew “Brick” Brickley</strong> &nbsp;·&nbsp; Left Wing &nbsp;·&nbsp; Shoots Left &nbsp;·&nbsp; Born Aug 9, 1961</p>
+        <div class="bio-meta-grid">
+          <div><span class="meta-k">Draft</span> 1980 NHL Draft, Rd 10, #210 overall (Final Pick) — Philadelphia Flyers</div>
+          <div><span class="meta-k">College</span> UNH Wildcats (Walk-on · 1982 1st-Team All-American · Hobey Baker Finalist)</div>
+          <div><span class="meta-k">Sweaters</span> #21 (PHI), #2 (PIT), #4 (NJD), #25 (BOS), #9/#10 (WPG) · Debut Mar 10, 1983</div>
+          <div><span class="meta-k">Booth</span> 30 seasons covering Bruins (WBZ, UPN 38, NESN, NBC) · 2018 Emmy (<em>On Course</em>)</div>
+        </div>
       </div>
 
-      <!-- Compact Summary Stat Box -->
+      <!-- Integrated Career Summary Panel -->
       <div class="summary-box">
         <div class="summary-title" id="summary-title">CAREER SUMMARY — FULL ARCHIVE</div>
         <table class="summary-grid" id="summary-grid"></table>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <div class="wrap page-body">
 
     <!-- Top-Level Career Mode Tabs (Hockey-Reference style) -->
     <div class="career-tabs" id="career-mode-tabs" role="tablist" aria-label="Career view">
@@ -146,20 +149,28 @@
         <h2>NHL “Mr. Irrelevant” — 1980 Final Pick (#210 of 210)</h2>
       </div>
 
-      <table class="summary-grid mr-strip">
-        <tr>
-          <th>U.S.-Born Final Picks</th>
-          <th>Modern Entry Draft (1979+)</th>
-          <th>All-Time #210 Picks</th>
-          <th>vs. 1980 #1 Overall</th>
-        </tr>
-        <tr>
-          <td>#1 All-Time<span class="sum-sub">222 PTS · 1 of only 2 Americans ever</span></td>
-          <td>#3 in NHL PTS<span class="sum-sub">1st modern final pick to hit 200 PTS</span></td>
-          <td>#3 in NHL PTS<span class="sum-sub">Behind only Taylor &amp; Zetterberg</span></td>
-          <td>−54 PTS<span class="sum-sub">222 vs. Wickenheiser (276), 209 spots later</span></td>
-        </tr>
-      </table>
+      <div class="mr-strip-grid">
+        <div class="mr-stat">
+          <div class="mr-stat-label">U.S. Last-Pick Points</div>
+          <div class="mr-stat-val">#1 All-Time</div>
+          <div class="mr-stat-sub">222 PTS — #1 all-time in points among American-born last overall picks</div>
+        </div>
+        <div class="mr-stat">
+          <div class="mr-stat-label">U.S. Last-Pick Goals</div>
+          <div class="mr-stat-val">#1 All-Time</div>
+          <div class="mr-stat-sub">82 G — #1 all-time in goals among American-born last overall picks</div>
+        </div>
+        <div class="mr-stat">
+          <div class="mr-stat-label">Historic Milestone</div>
+          <div class="mr-stat-val">1st Ever</div>
+          <div class="mr-stat-sub">First American drafted last overall to ever play in the NHL (Mar 10, 1983)</div>
+        </div>
+        <div class="mr-stat">
+          <div class="mr-stat-label">Modern Entry Draft (1979+)</div>
+          <div class="mr-stat-val">#3 in NHL PTS</div>
+          <div class="mr-stat-sub">1st modern final pick to reach 200+ PTS · 1 of only 2 Americans ever</div>
+        </div>
+      </div>
 
       <div class="mr-grid">
         <div class="chart-box" id="sec-210">
@@ -286,13 +297,14 @@
               <div class="chart-foot">Recorded 222 NHL points with only 81 career PIM (2.74 PTS/PIM)—3.4× the 1980s NHL forward average (~0.80 PTS/PIM)—plus 25 PPG &amp; 11 GWG.</div>
             </div>
 
-            <div class="chart-box" data-scope="broadcast">
-              <div class="chart-bar">
-                <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
-              </div>
-              <div id="svg-longevity-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Longest-tenured TV color analyst in Bruins history (29 TV yrs, 30 total) and highest combined Bruins NHL GP (187) + broadcast seasons (30).</div>
+          </div>
+
+          <div class="chart-box chart-full" data-scope="broadcast">
+            <div class="chart-bar">
+              <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
             </div>
+            <div id="svg-longevity-chart" class="svg-wrap"></div>
+            <div class="chart-foot">Longest-tenured TV color analyst in Bruins history (29 TV yrs, 30 total) and highest combined Bruins NHL GP (187) + broadcast seasons (30).</div>
           </div>
 
           <div class="chart-box chart-full" data-scope="broadcast">

@@ -240,7 +240,7 @@
         "Only 4 final-overall picks since 1963 have ever reached 200 NHL points. Andy Brickley is #1 all-time among U.S.-born final picks (1 of only 2 Americans to make the NHL) and #3 in the modern Entry Draft era (1979–Present).";
 
       const data = CAREER_DATA.finalPickAllTime;
-      const w = 540, rowH = 30, padL = 164, padR = 96, padT = 18, padB = 24;
+      const w = 560, rowH = 30, padL = 186, padR = 96, padT = 18, padB = 24;
       const h = padT + data.length * rowH + padB, innerW = w - padL - padR, maxPts = 560;
 
       document.getElementById("svg-cohort-chart").innerHTML = `

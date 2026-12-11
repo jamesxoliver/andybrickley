@@ -2480,6 +2480,12 @@
       "status": "Modeled Estimate",
       "sources": "NESN, WBZ, UPN 38, NBC regional/national carriage history",
       "methodology": "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."
+    },
+    {
+      "table": "career_travel_log",
+      "status": "Modeled Estimate",
+      "sources": "Published NHL/AHL/IHL/NCAA division travel benchmarks + Bruins road schedules",
+      "methodology": "Prorated by games played and verified roster/broadcast stints (~40\u201342K mi/full Bruins NHL season); explicitly excludes 2004\u201305 lockout, adjusts for 2012\u201313/2019\u201320 shortened years, zeroes out 2020\u201321/early 2021\u201322 COVID remote studio calls, and includes 1981 WJC (West Germany), 1992 WC (Czechoslovakia), and 2018 NHL China Games."
     }
   ],
   "mediaCredits": [
@@ -2778,5 +2784,135 @@
       "situation": "Complete 200-foot shift",
       "meaning": "Brickley's signature stamp of approval for disciplined, high-compete team play."
     }
-  ]
+  ],
+  "careerTravel": [
+    {
+      "id": "tr-ncaa",
+      "scope": "playing",
+      "era": "NCAA \u2014 UNH Wildcats (ECAC)",
+      "years": "1979\u20131982",
+      "mode": "Team Bus",
+      "seasonsOrTrips": "3 seasons",
+      "estMiles": 13500,
+      "methodology": "New England & Upstate NY ECAC road bus circuit (~4,500 mi/yr)."
+    },
+    {
+      "id": "tr-intl",
+      "scope": "playing",
+      "era": "Team USA International (WJC & WC)",
+      "years": "1981, 1992",
+      "mode": "Transatlantic Air",
+      "seasonsOrTrips": "2 tournaments",
+      "estMiles": 16000,
+      "methodology": "1981 World Juniors in Bavaria, West Germany (~7,900 mi RT) + 1992 IIHF World Championship in Prague/Bratislava (~8,100 mi RT)."
+    },
+    {
+      "id": "tr-ahl",
+      "scope": "playing",
+      "era": "AHL \u2014 Mariners, Skipjacks, Hawks",
+      "years": "1982\u20131994",
+      "mode": "Bus & Regional Air",
+      "seasonsOrTrips": "9 partial/full yrs",
+      "estMiles": 88000,
+      "methodology": "Northeast & Atlantic AHL road circuits across Maine, Baltimore, and Moncton prorated by 306 regular-season + 19 playoff GP."
+    },
+    {
+      "id": "tr-nhl-east",
+      "scope": "playing",
+      "era": "NHL East \u2014 PHI, PIT, NJD, BOS",
+      "years": "1982\u20131992",
+      "mode": "Commercial / Charter Air",
+      "seasonsOrTrips": "9 seasons",
+      "estMiles": 192000,
+      "methodology": "371 reg-season + 17 playoff GP across Patrick & Adams Divisions prorated against ~38,000 mi per 80-game Eastern benchmark."
+    },
+    {
+      "id": "tr-nhl-wpg",
+      "scope": "playing",
+      "era": "NHL West \u2014 Winnipeg Jets",
+      "years": "1992\u20131994",
+      "mode": "Charter Air",
+      "seasonsOrTrips": "2 call-up stints",
+      "estMiles": 18000,
+      "methodology": "Smythe/Central Division western travel prorated for 14 NHL GP plus road call-up trips between Moncton and Winnipeg."
+    },
+    {
+      "id": "tr-ihl",
+      "scope": "playing",
+      "era": "IHL \u2014 Denver & Utah Grizzlies",
+      "years": "1994\u20131996",
+      "mode": "Commercial Air",
+      "seasonsOrTrips": "2 seasons + 2 Cups",
+      "estMiles": 96000,
+      "methodology": "Full Western IHL flight schedule (~40,000 mi/yr) plus 32 playoff games across two Turner Cup championship runs (Las Vegas, KC, Orlando)."
+    },
+    {
+      "id": "tr-wbz-upn",
+      "scope": "broadcast",
+      "era": "Bruins Booth \u2014 WBZ Radio & UPN 38",
+      "years": "1996\u20132000",
+      "mode": "Charter / Commercial Air",
+      "seasonsOrTrips": "4 seasons",
+      "estMiles": 112000,
+      "methodology": "Early radio and regional TV Bruins road slates (~28,000 mi/yr across partial/regional road schedules)."
+    },
+    {
+      "id": "tr-nesn-pre",
+      "scope": "broadcast",
+      "era": "NESN Regional Road Slate (2000\u20132020)",
+      "years": "2000\u20132020",
+      "mode": "Charter Air",
+      "seasonsOrTrips": "19 active yrs",
+      "estMiles": 652000,
+      "methodology": "NESN regional road schedule (~36,000 mi/full yr); excludes 2004\u201305 lockout and prorates 2012\u201313 (48 GP) & 2019\u201320 (70 GP)."
+    },
+    {
+      "id": "tr-china",
+      "scope": "broadcast",
+      "era": "2018 NHL China Games (NESN)",
+      "years": "Sept 2018",
+      "mode": "Long-Haul Air",
+      "seasonsOrTrips": "1 preseason tour",
+      "estMiles": 16200,
+      "methodology": "Traveled with NESN broadcast crew for Bruins\u2013Flames preseason games in Shenzhen and Beijing, China (BOS \u2192 SZX \u2192 PEK \u2192 BOS)."
+    },
+    {
+      "id": "tr-covid",
+      "scope": "broadcast",
+      "era": "COVID Remote Broadcast Era",
+      "years": "2020\u20132022",
+      "mode": "Studio / Partial Air",
+      "seasonsOrTrips": "2 seasons",
+      "estMiles": 9500,
+      "methodology": "Zero road travel during 2020 bubble, 2020\u201321 season, and early 2021\u201322 (called from Watertown studio); resumed road travel March 2022."
+    },
+    {
+      "id": "tr-nesn-post",
+      "scope": "broadcast",
+      "era": "NESN Post-COVID Road Slate",
+      "years": "2022\u20132026",
+      "mode": "Charter Air",
+      "seasonsOrTrips": "4 seasons",
+      "estMiles": 148000,
+      "methodology": "Full 82-game NHL regional road schedule across Eastern & Western Conference swings (~37,000 mi/yr)."
+    },
+    {
+      "id": "tr-playoffs",
+      "scope": "broadcast",
+      "era": "NHL Playoffs & NBC/Versus National",
+      "years": "1998\u20132024",
+      "mode": "Charter / Commercial Air",
+      "seasonsOrTrips": "21 Bruins postseasons",
+      "estMiles": 98000,
+      "methodology": "Postseason & national broadcast travel including 2011 Stanley Cup Final (Vancouver), 2013 Final (Chicago), and 2019 Final (St. Louis)."
+    }
+  ],
+  "travelSummary": {
+    "totalMiles": 1459200,
+    "playingMiles": 423500,
+    "broadcastMiles": 1035700,
+    "earthOrbits": 58.6,
+    "moonRoundTrips": 3.05,
+    "estTransitHours": 3138
+  }
 }

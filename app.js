@@ -163,6 +163,7 @@
 
     renderSummaryBox();
     renderNotes();
+    renderTravelChart();
     renderTimeSeries();
     renderGantt();
     renderWorkbench();
@@ -730,6 +731,96 @@
       </svg>`;
   }
 
+  // FIGURE 14: Lifetime Hockey Travel & Miles Logged (Modeled Estimate)
+  function renderTravelChart() {
+    const allRows = CAREER_DATA.careerTravel || [];
+    const rows = allRows.filter((r) => state.careerMode === "all" || r.scope === state.careerMode);
+    const totalMiles = rows.reduce((acc, r) => acc + r.estMiles, 0);
+    const playingMiles = rows.filter((r) => r.scope === "playing").reduce((acc, r) => acc + r.estMiles, 0);
+    const broadcastMiles = rows.filter((r) => r.scope === "broadcast").reduce((acc, r) => acc + r.estMiles, 0);
+    const earthOrbits = (totalMiles / 24901).toFixed(1);
+    const moonTrips = (totalMiles / (238855 * 2)).toFixed(2);
+    const transitHrs = Math.round(totalMiles / 465);
+    const transitDays = Math.round(transitHrs / 24);
+
+    const titleEl = document.getElementById("travel-title");
+    if (titleEl) {
+      titleEl.textContent =
+        state.careerMode === "playing"
+          ? "Playing Career Travel & Miles Logged (1979–1996 · Modeled Estimate)"
+          : state.careerMode === "broadcast"
+          ? "Broadcast Career Travel & Miles Logged (1996–2026 · Modeled Estimate)"
+          : "Lifetime Hockey Travel & Miles Logged — Playing & Broadcast (1979–2026 · Modeled Estimate)";
+    }
+
+    const fmtMiles = (m) => (m >= 1000000 ? `~${(m / 1000000).toFixed(2)}M mi` : `~${Math.round(m / 1000).toLocaleString()}K mi`);
+    const kpis =
+      state.careerMode === "all"
+        ? [
+            { label: "Lifetime Modeled Miles", val: fmtMiles(totalMiles), sub: `${fmtMiles(playingMiles)} Playing · ${fmtMiles(broadcastMiles)} Broadcast` },
+            { label: "Around the Earth", val: `${earthOrbits}×`, sub: "Earth circumference = 24,901 mi" },
+            { label: "Moon Round-Trips", val: `${moonTrips}×`, sub: `${(totalMiles / 238855).toFixed(1)}× one-way distance to the Moon` },
+            { label: "Est. In-Transit Time", val: `~${transitHrs.toLocaleString()} hrs`, sub: `~${transitDays} full 24-hour days on planes & buses` },
+          ]
+        : [
+            { label: state.careerMode === "playing" ? "Playing Career Miles" : "Broadcast Career Miles", val: fmtMiles(totalMiles), sub: `${totalMiles.toLocaleString()} modeled miles across ${rows.length} eras` },
+            { label: "Around the Earth", val: `${earthOrbits}×`, sub: "Earth circumference = 24,901 mi" },
+            { label: "Distance to the Moon", val: `${(totalMiles / 238855).toFixed(1)}×`, sub: `${moonTrips}× round-trips (238,855 mi one-way)` },
+            { label: "Est. In-Transit Time", val: `~${transitHrs.toLocaleString()} hrs`, sub: `~${transitDays} full 24-hour days in transit` },
+          ];
+
+    const kpiStrip = document.getElementById("travel-kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = kpis
+        .map(
+          (k) => `<div class="travel-kpi">
+            <div class="travel-kpi-label">${k.label}</div>
+            <div class="travel-kpi-val">${k.val}</div>
+            <div class="travel-kpi-sub">${k.sub}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    const sorted = [...rows].sort((a, b) => b.estMiles - a.estMiles);
+    const w = 1080, rowH = 30, padL = 290, padR = 136, padT = 26, padB = 26;
+    const h = padT + sorted.length * rowH + padB, innerW = w - padL - padR;
+    const maxM = Math.max(...sorted.map((r) => r.estMiles), 100000);
+    const tickStep = maxM > 400000 ? 150000 : maxM > 150000 ? 50000 : 25000;
+    const ticks = [];
+    for (let t = 0; t <= maxM + tickStep * 0.25; t += tickStep) ticks.push(t);
+    const axisMax = Math.max(maxM, ticks[ticks.length - 1]);
+
+    document.getElementById("svg-travel-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        <rect x="${w - 238}" y="5" width="10" height="10" rx="2" fill="${C.goldFill}" />
+        <text x="${w - 224}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="10" font-weight="500">Broadcast Career</text>
+        <rect x="${w - 122}" y="5" width="10" height="10" rx="2" fill="${C.barDark}" />
+        <text x="${w - 108}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="10" font-weight="500">Playing Career</text>
+        ${ticks
+          .map((v) => {
+            const gx = padL + (v / axisMax) * innerW;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v === 0 ? "0" : Math.round(v / 1000) + "K mi"}</text>`;
+          })
+          .join("")}
+        ${sorted
+          .map((r, i) => {
+            const y = padT + i * rowH;
+            const bw = Math.max((r.estMiles / axisMax) * innerW, 5);
+            const isBc = r.scope === "broadcast";
+            const fill = isBc ? C.goldFill : r.id === "tr-nhl-east" ? C.barDark : C.blue;
+            return `
+              <text x="${padL - 12}" y="${y + 19}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="${r.estMiles >= 100000 ? "600" : "500"}">${r.era}</text>
+              <rect x="${padL}" y="${y + 7}" width="${bw}" height="16" rx="3" fill="${fill}">
+                <title>${r.era} (${r.years} · ${r.mode}): ~${r.estMiles.toLocaleString()} miles. ${r.methodology}</title>
+              </rect>
+              <text x="${padL + bw + 9}" y="${y + 19}" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="600">~${r.estMiles.toLocaleString()} mi (${r.years})</text>`;
+          })
+          .join("")}
+      </svg>`;
+  }
+
   // FIGURE 7: 30-Season Bruins Points % Timeline
   function renderBruinsTimeline() {
     const data = CAREER_DATA.bruinsBoothRecord;
@@ -1182,6 +1273,7 @@
   renderShootingChart();
   renderLongevityChart();
   renderHeatmapChart();
+  renderTravelChart();
   renderBruinsTimeline();
   renderTimeSeries();
   renderGantt();

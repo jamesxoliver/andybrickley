@@ -219,6 +219,17 @@ CREATE TABLE broadcast_lexicon (
   meaning TEXT NOT NULL
 );
 
+CREATE TABLE career_travel_log (
+  id TEXT PRIMARY KEY,
+  scope TEXT NOT NULL,
+  era TEXT NOT NULL,
+  years TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  seasons_or_trips TEXT NOT NULL,
+  est_miles INTEGER NOT NULL,
+  methodology TEXT NOT NULL
+);
+
 CREATE VIEW v_league_splits AS
 SELECT
   league, competition, COUNT(*) AS seasons,

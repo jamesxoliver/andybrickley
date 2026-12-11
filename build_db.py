@@ -247,6 +247,17 @@ CREATE TABLE broadcast_lexicon (
   meaning TEXT NOT NULL
 );
 
+CREATE TABLE career_travel_log (
+  id TEXT PRIMARY KEY,
+  scope TEXT NOT NULL,
+  era TEXT NOT NULL,
+  years TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  seasons_or_trips TEXT NOT NULL,
+  est_miles INTEGER NOT NULL,
+  methodology TEXT NOT NULL
+);
+
 CREATE VIEW v_league_splits AS
 SELECT
   league, competition, COUNT(*) AS seasons,
@@ -515,6 +526,22 @@ DATA_PROVENANCE = [
     ("draft_210_all_time / cohort", "Official Record", "Hockey-Reference & EliteProspects NHL Draft History", "Verified career NHL games and points for 1980–89 #210 selections and top all-time #210 selections across 50+ NHL Drafts."),
     ("transactions / jersey_numbers", "Official Record", "Hockey-Reference, NHL.com, Wikipedia", "Verified draft, trade, waiver-draft claim, debut dates, and sweater numbers worn across all five NHL franchises."),
     ("broadcast_seasons", "Modeled Estimate", "NESN, WBZ, UPN 38, NBC regional/national carriage history", "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."),
+    ("career_travel_log", "Modeled Estimate", "Published NHL/AHL/IHL/NCAA division travel benchmarks + Bruins road schedules", "Prorated by games played and verified roster/broadcast stints (~40–42K mi/full Bruins NHL season); explicitly excludes 2004–05 lockout, adjusts for 2012–13/2019–20 shortened years, zeroes out 2020–21/early 2021–22 COVID remote studio calls, and includes 1981 WJC (West Germany), 1992 WC (Czechoslovakia), and 2018 NHL China Games."),
+]
+
+CAREER_TRAVEL_LOG = [
+    ("tr-ncaa", "playing", "NCAA — UNH Wildcats (ECAC)", "1979–1982", "Team Bus", "3 seasons", 13500, "New England & Upstate NY ECAC road bus circuit (~4,500 mi/yr)."),
+    ("tr-intl", "playing", "Team USA International (WJC & WC)", "1981, 1992", "Transatlantic Air", "2 tournaments", 16000, "1981 World Juniors in Bavaria, West Germany (~7,900 mi RT) + 1992 IIHF World Championship in Prague/Bratislava (~8,100 mi RT)."),
+    ("tr-ahl", "playing", "AHL — Mariners, Skipjacks, Hawks", "1982–1994", "Bus & Regional Air", "9 partial/full yrs", 88000, "Northeast & Atlantic AHL road circuits across Maine, Baltimore, and Moncton prorated by 306 regular-season + 19 playoff GP."),
+    ("tr-nhl-east", "playing", "NHL East — PHI, PIT, NJD, BOS", "1982–1992", "Commercial / Charter Air", "9 seasons", 192000, "371 reg-season + 17 playoff GP across Patrick & Adams Divisions prorated against ~38,000 mi per 80-game Eastern benchmark."),
+    ("tr-nhl-wpg", "playing", "NHL West — Winnipeg Jets", "1992–1994", "Charter Air", "2 call-up stints", 18000, "Smythe/Central Division western travel prorated for 14 NHL GP plus road call-up trips between Moncton and Winnipeg."),
+    ("tr-ihl", "playing", "IHL — Denver & Utah Grizzlies", "1994–1996", "Commercial Air", "2 seasons + 2 Cups", 96000, "Full Western IHL flight schedule (~40,000 mi/yr) plus 32 playoff games across two Turner Cup championship runs (Las Vegas, KC, Orlando)."),
+    ("tr-wbz-upn", "broadcast", "Bruins Booth — WBZ Radio & UPN 38", "1996–2000", "Charter / Commercial Air", "4 seasons", 112000, "Early radio and regional TV Bruins road slates (~28,000 mi/yr across partial/regional road schedules)."),
+    ("tr-nesn-pre", "broadcast", "NESN Regional Road Slate (2000–2020)", "2000–2020", "Charter Air", "19 active yrs", 652000, "NESN regional road schedule (~36,000 mi/full yr); excludes 2004–05 lockout and prorates 2012–13 (48 GP) & 2019–20 (70 GP)."),
+    ("tr-china", "broadcast", "2018 NHL China Games (NESN)", "Sept 2018", "Long-Haul Air", "1 preseason tour", 16200, "Traveled with NESN broadcast crew for Bruins–Flames preseason games in Shenzhen and Beijing, China (BOS → SZX → PEK → BOS)."),
+    ("tr-covid", "broadcast", "COVID Remote Broadcast Era", "2020–2022", "Studio / Partial Air", "2 seasons", 9500, "Zero road travel during 2020 bubble, 2020–21 season, and early 2021–22 (called from Watertown studio); resumed road travel March 2022."),
+    ("tr-nesn-post", "broadcast", "NESN Post-COVID Road Slate", "2022–2026", "Charter Air", "4 seasons", 148000, "Full 82-game NHL regional road schedule across Eastern & Western Conference swings (~37,000 mi/yr)."),
+    ("tr-playoffs", "broadcast", "NHL Playoffs & NBC/Versus National", "1998–2024", "Charter / Commercial Air", "21 Bruins postseasons", 98000, "Postseason & national broadcast travel including 2011 Stanley Cup Final (Vancouver), 2013 Final (Chicago), and 2019 Final (St. Louis)."),
 ]
 
 MEDIA_CREDITS = [
@@ -678,6 +705,20 @@ def main():
         conn.execute("INSERT INTO bruins_broadcasters VALUES (?,?,?,?,?,?,?)", r)
     for r in BROADCAST_LEXICON:
         conn.execute("INSERT INTO broadcast_lexicon VALUES (?,?,?,?,?)", r)
+    for r in CAREER_TRAVEL_LOG:
+        conn.execute("INSERT INTO career_travel_log VALUES (?,?,?,?,?,?,?,?)", r)
+
+    playing_miles = sum(r[6] for r in CAREER_TRAVEL_LOG if r[1] == "playing")
+    broadcast_miles = sum(r[6] for r in CAREER_TRAVEL_LOG if r[1] == "broadcast")
+    total_miles = playing_miles + broadcast_miles
+    travel_summary = {
+        "totalMiles": total_miles,
+        "playingMiles": playing_miles,
+        "broadcastMiles": broadcast_miles,
+        "earthOrbits": round(total_miles / 24901.0, 1),
+        "moonRoundTrips": round(total_miles / (238855.0 * 2), 2),
+        "estTransitHours": round(total_miles / 465.0),
+    }
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -918,6 +959,14 @@ def main():
             {"id": r[0], "phrase": r[1], "theme": r[2], "situation": r[3], "meaning": r[4]}
             for r in BROADCAST_LEXICON
         ],
+        "careerTravel": [
+            {
+                "id": r[0], "scope": r[1], "era": r[2], "years": r[3],
+                "mode": r[4], "seasonsOrTrips": r[5], "estMiles": r[6], "methodology": r[7],
+            }
+            for r in CAREER_TRAVEL_LOG
+        ],
+        "travelSummary": travel_summary,
     }
 
     JSON_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")

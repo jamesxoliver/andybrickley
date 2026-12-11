@@ -12,7 +12,7 @@
     sortKey: "startYear",
     sortDir: "asc",
     tsMode: "playing",
-    cohortMode: "alltime",
+    cohortMode: "finalpick",
   };
 
   const fmtNum = (n) => (n === null || n === undefined ? "—" : n.toLocaleString());
@@ -1044,6 +1044,19 @@
   }
 
   function renderReferenceTables() {
+    document.getElementById("mr-irrelevant-tbody").innerHTML = CAREER_DATA.finalPickAllTime
+      .map((c) => {
+        const isBrick = c.player === "Andy Brickley";
+        return `<tr class="${isBrick ? "row-highlight" : ""}">
+          <td class="num pts-bold">${c.rank}</td>
+          <td><strong>${c.player}</strong></td>
+          <td>${c.year} (#${c.pick})</td>
+          <td class="num">${c.nhlGp.toLocaleString()}</td>
+          <td class="num pts-bold">${c.nhlPts.toLocaleString()}</td>
+          <td class="notes-col">${c.note}</td>
+        </tr>`;
+      })
+      .join("");
     document.getElementById("media-tbody").innerHTML = CAREER_DATA.mediaCredits
       .map((m) => `<tr><td><strong>${m.years}</strong></td><td><strong>${m.program}</strong></td><td>${m.network}</td><td>${m.role}</td><td>${m.recognition}</td><td class="notes-col">${m.details}</td></tr>`)
       .join("");

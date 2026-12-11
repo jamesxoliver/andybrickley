@@ -59,6 +59,7 @@
     <nav class="jump-bar" aria-label="Jump to section">
       <strong>Jump to:</strong>
       <a href="#sec-playing">Stats Table</a> |
+      <a href="#sec-mr-irrelevant">Mr. Irrelevant (#210)</a> |
       <a href="#sec-charts">Featured Charts</a> |
       <a href="#sec-more-charts">More Charts</a> |
       <a href="#sec-reference">Honors, Lineage &amp; Reference</a>
@@ -139,19 +140,34 @@
       </div>
     </section>
 
-    <!-- Featured Charts (4 core visuals open by default) -->
-    <section class="db-section" id="sec-charts">
+    <!-- Dedicated NHL Mr. Irrelevant Section -->
+    <section class="db-section" id="sec-mr-irrelevant" data-scope="playing">
       <div class="sec-head">
-        <h2>Featured Charts</h2>
+        <h2>NHL “Mr. Irrelevant” — 1980 Final Pick (#210 of 210)</h2>
       </div>
 
-      <div class="chart-grid-2">
-        <div class="chart-box" id="sec-210" data-scope="playing">
+      <table class="summary-grid mr-strip">
+        <tr>
+          <th>U.S.-Born Final Picks</th>
+          <th>Modern Entry Draft (1979+)</th>
+          <th>All-Time #210 Picks</th>
+          <th>vs. 1980 #1 Overall</th>
+        </tr>
+        <tr>
+          <td>#1 All-Time<span class="sum-sub">222 PTS · 1 of only 2 Americans ever</span></td>
+          <td>#3 in NHL PTS<span class="sum-sub">1st modern final pick to hit 200 PTS</span></td>
+          <td>#3 in NHL PTS<span class="sum-sub">Behind only Taylor &amp; Zetterberg</span></td>
+          <td>−54 PTS<span class="sum-sub">222 vs. Wickenheiser (276), 209 spots later</span></td>
+        </tr>
+      </table>
+
+      <div class="mr-grid">
+        <div class="chart-box" id="sec-210">
           <div class="chart-bar">
-            <strong id="cohort-fig-title">All-Time NHL #210 Draft Picks — Career Points</strong>
+            <strong id="cohort-fig-title">All-Time NHL Final Draft Picks (“Mr. Irrelevant”) — Career Points</strong>
             <span class="chart-toggle" id="cohort-mode-tabs">
-              <a href="#" class="active" data-mode="alltime">All-Time #210</a> |
-              <a href="#" data-mode="finalpick">All-Time Final Pick</a> |
+              <a href="#" class="active" data-mode="finalpick">All-Time Final Pick</a> |
+              <a href="#" data-mode="alltime">All-Time #210</a> |
               <a href="#" data-mode="1980s">1980s #210</a>
             </span>
           </div>
@@ -159,6 +175,31 @@
           <div class="chart-foot" id="cohort-fig-note"></div>
         </div>
 
+        <div class="table-scroll">
+          <table class="sr-table">
+            <thead>
+              <tr>
+                <th class="num">Rk</th>
+                <th>Player</th>
+                <th>Draft</th>
+                <th class="num">GP</th>
+                <th class="num">PTS</th>
+                <th class="notes-col">Context</th>
+              </tr>
+            </thead>
+            <tbody id="mr-irrelevant-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Charts (core visuals open by default) -->
+    <section class="db-section" id="sec-charts">
+      <div class="sec-head">
+        <h2>Featured Charts</h2>
+      </div>
+
+      <div class="chart-grid-2">
         <div class="chart-box" id="sec-splits" data-scope="playing">
           <div class="chart-bar">
             <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points (≥12 GP)</strong>

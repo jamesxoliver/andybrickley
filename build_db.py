@@ -363,11 +363,12 @@ DRAFT_210_ALL_TIME = [
 
 # Top NHL players ever selected with the literal FINAL overall pick of any NHL Draft ("Mr. Irrelevant")
 FINAL_PICK_ALL_TIME = [
-  (1, 2005, 230, "Patric Hornqvist", "RW", "Nashville Predators", 901, 537, "2× Stanley Cup Champion (PIT) · #1 all-time final draft pick"),
-  (2, 1980, 210, "Andy Brickley", "LW", "Philadelphia Flyers", 385, 222, "Only 2nd final-overall pick ever to reach the NHL · #2 all-time in PTS"),
-  (3, 2002, 291, "Jonathan Ericsson", "D", "Detroit Red Wings", 680, 125, "13-season Detroit defenseman"),
-  (4, 2014, 210, "Jake Middleton", "D", "Los Angeles Kings", 415, 78, "Active stay-at-home NHL defenseman"),
-  (5, 2010, 210, "Zach Trotman", "D", "Boston Bruins", 83, 13, "Defenseman drafted by Boston Bruins"),
+  (1, 2005, 230, "Patric Hornqvist", "RW", "Nashville Predators", 901, 543, "Sweden · 2× Stanley Cup Champion (PIT) · #1 all-time final draft pick"),
+  (2, 1994, 286, "Kim Johnsson", "D", "New York Rangers", 739, 406, "Sweden · Top-pairing NHL defenseman (NYR, PHI, MIN, CHI)"),
+  (3, 1980, 210, "Andy Brickley", "LW", "Philadelphia Flyers", 385, 222, "USA · #1 all-time U.S.-born final pick · Held NHL final-pick PTS record for ~20 yrs"),
+  (4, 2002, 291, "Jonathan Ericsson", "D", "Detroit Red Wings", 680, 125, "Sweden · 13-season Detroit defenseman"),
+  (5, 2014, 210, "Jake Middleton", "D", "Los Angeles Kings", 415, 78, "Canada · Active stay-at-home NHL defenseman"),
+  (6, 2010, 210, "Zach Trotman", "D", "Boston Bruins", 83, 13, "USA · Defenseman drafted by Boston Bruins"),
 ]
 
 # Boston Bruins season-by-season regular season record during Brickley's broadcast tenure (1996-97 to 2025-26)
@@ -734,9 +735,9 @@ def main():
 
     quant_models = [
         (
-            "qm-draft-cohort", "All-Time Draft Slot", "Pick #210 All-Time NHL Leaderboard",
-            "#3 All-Time #210 (222 PTS) · #2 Final Pick", "1980 #1 Overall: 276 PTS (54 ahead)", "Drafted 209 Spots Later",
-            "Ranks #3 all-time in NHL points among #210 picks (behind Taylor & Zetterberg), #2 all-time among literal final picks (behind Hornqvist), and finished within 54 NHL points of 1980 #1 overall pick Doug Wickenheiser."
+            "qm-draft-cohort", "All-Time Draft Slot", "Pick #210 & NHL Mr. Irrelevant Record",
+            "#1 U.S.-Born Final Pick · #3 All-Time (222 PTS)", "Held NHL Last-Pick PTS Record ~20 Yrs", "Only 3 Final Picks Ever Hit 200 PTS",
+            "Only 2nd final pick ever to reach the NHL, #1 all-time U.S.-born Mr. Irrelevant (trailing only Swedes Patric Hornqvist and Kim Johnsson), #3 all-time among #210 picks, and within 54 PTS of 1980 #1 pick Doug Wickenheiser."
         ),
         (
             "qm-injury-pace", "Injury-Adjusted Pace", "Full-Health 82-Game Bruins Projection",

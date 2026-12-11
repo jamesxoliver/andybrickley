@@ -57,11 +57,11 @@
     {
       "id": "qm-draft-cohort",
       "category": "All-Time Draft Slot",
-      "metric": "Pick #210 All-Time NHL Leaderboard",
-      "observed": "#3 All-Time #210 (222 PTS) \u00b7 #2 Final Pick",
-      "benchmark": "1980 #1 Overall: 276 PTS (54 ahead)",
-      "delta": "Drafted 209 Spots Later",
-      "methodology": "Ranks #3 all-time in NHL points among #210 picks (behind Taylor & Zetterberg), #2 all-time among literal final picks (behind Hornqvist), and finished within 54 NHL points of 1980 #1 overall pick Doug Wickenheiser."
+      "metric": "Pick #210 & NHL Mr. Irrelevant Record",
+      "observed": "#1 U.S.-Born Final Pick \u00b7 #3 All-Time (222 PTS)",
+      "benchmark": "Held NHL Last-Pick PTS Record ~20 Yrs",
+      "delta": "Only 3 Final Picks Ever Hit 200 PTS",
+      "methodology": "Only 2nd final pick ever to reach the NHL, #1 all-time U.S.-born Mr. Irrelevant (trailing only Swedes Patric Hornqvist and Kim Johnsson), #3 all-time among #210 picks, and within 54 PTS of 1980 #1 pick Doug Wickenheiser."
     },
     {
       "id": "qm-injury-pace",
@@ -2040,11 +2040,22 @@
       "pos": "RW",
       "team": "Nashville Predators",
       "nhlGp": 901,
-      "nhlPts": 537,
-      "note": "2\u00d7 Stanley Cup Champion (PIT) \u00b7 #1 all-time final draft pick"
+      "nhlPts": 543,
+      "note": "Sweden \u00b7 2\u00d7 Stanley Cup Champion (PIT) \u00b7 #1 all-time final draft pick"
     },
     {
       "rank": 2,
+      "year": 1994,
+      "pick": 286,
+      "player": "Kim Johnsson",
+      "pos": "D",
+      "team": "New York Rangers",
+      "nhlGp": 739,
+      "nhlPts": 406,
+      "note": "Sweden \u00b7 Top-pairing NHL defenseman (NYR, PHI, MIN, CHI)"
+    },
+    {
+      "rank": 3,
       "year": 1980,
       "pick": 210,
       "player": "Andy Brickley",
@@ -2052,10 +2063,10 @@
       "team": "Philadelphia Flyers",
       "nhlGp": 385,
       "nhlPts": 222,
-      "note": "Only 2nd final-overall pick ever to reach the NHL \u00b7 #2 all-time in PTS"
+      "note": "USA \u00b7 #1 all-time U.S.-born final pick \u00b7 Held NHL final-pick PTS record for ~20 yrs"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "year": 2002,
       "pick": 291,
       "player": "Jonathan Ericsson",
@@ -2063,10 +2074,10 @@
       "team": "Detroit Red Wings",
       "nhlGp": 680,
       "nhlPts": 125,
-      "note": "13-season Detroit defenseman"
+      "note": "Sweden \u00b7 13-season Detroit defenseman"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "year": 2014,
       "pick": 210,
       "player": "Jake Middleton",
@@ -2074,10 +2085,10 @@
       "team": "Los Angeles Kings",
       "nhlGp": 415,
       "nhlPts": 78,
-      "note": "Active stay-at-home NHL defenseman"
+      "note": "Canada \u00b7 Active stay-at-home NHL defenseman"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "year": 2010,
       "pick": 210,
       "player": "Zach Trotman",
@@ -2085,7 +2096,7 @@
       "team": "Boston Bruins",
       "nhlGp": 83,
       "nhlPts": 13,
-      "note": "Defenseman drafted by Boston Bruins"
+      "note": "USA \u00b7 Defenseman drafted by Boston Bruins"
     }
   ],
   "agingSeries": [

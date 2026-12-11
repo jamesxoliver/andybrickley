@@ -963,6 +963,9 @@
       .map((g) => `<tr><td><strong>${g.guest}</strong></td><td>${g.sport}</td><td>${g.affiliation}</td><td class="num pts-bold">${g.majorTitles || "—"}</td><td class="notes-col">${g.accolades}</td></tr>`)
       .join("");
     document.getElementById("oncourse-tfoot").innerHTML = `<tr><td colspan="3">Documented Playing Partners (${oc.length} verified · 2018 New England Emmy)</td><td class="num">${totTitles}</td><td class="notes-col">Per-hole scores &amp; handicaps unarchived in public NESN logs (pending host verification).</td></tr>`;
+    document.getElementById("lexicon-tbody").innerHTML = CAREER_DATA.broadcastLexicon
+      .map((l) => `<tr><td><strong>“${l.phrase}”</strong></td><td>${l.theme}</td><td>${l.situation}</td><td class="notes-col">${l.meaning}</td></tr>`)
+      .join("");
     const honors = CAREER_DATA.honors.filter((h) => {
       if (state.careerMode === "playing") return h.category !== "Broadcasting";
       if (state.careerMode === "broadcast") return h.category === "Broadcasting";

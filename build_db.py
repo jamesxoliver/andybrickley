@@ -49,6 +49,7 @@ DROP TABLE IF EXISTS media_credits;
 DROP TABLE IF EXISTS on_course_guests;
 DROP TABLE IF EXISTS family_lineage;
 DROP TABLE IF EXISTS bruins_broadcasters;
+DROP TABLE IF EXISTS broadcast_lexicon;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -223,6 +224,14 @@ CREATE TABLE bruins_broadcasters (
   seasons INTEGER NOT NULL,
   bruins_nhl_gp INTEGER NOT NULL,
   note TEXT NOT NULL
+);
+
+CREATE TABLE broadcast_lexicon (
+  id TEXT PRIMARY KEY,
+  phrase TEXT NOT NULL,
+  theme TEXT NOT NULL,
+  situation TEXT NOT NULL,
+  meaning TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS
@@ -515,6 +524,21 @@ BRUINS_BROADCASTERS = [
     ("bb-sanderson", "Derek Sanderson", "TV Color", "1990–1997", 7, 467, "2× Stanley Cup Champion · WSBK-TV / NESN color analyst"),
 ]
 
+BROADCAST_LEXICON = [
+    ("lex-01", "Get their skating game going", "Pace & Transition", "2nd-period lull / hemmed in own zone", "Core diagnostic phrase when the Bruins look heavy-legged and need speed through the neutral zone."),
+    ("lex-02", "Establish a forecheck", "Forecheck & Board Play", "Offensive-zone entry / dump-and-chase", "Emphasizes putting pucks deep and wearing down opposing defensemen below the goal line."),
+    ("lex-03", "Good stick / Sticks in lanes", "Defensive Structure", "Penalty kill / defensive-zone coverage", "Highlights subtle, unglamorous stick positioning that disrupts royal-road passing seams."),
+    ("lex-04", "Heavy shift / Heavy sticks", "Forecheck & Board Play", "Sustained O-zone cycle along the boards", "Praises physical leverage, board-battle wins, and possession hockey in tight spaces."),
+    ("lex-05", "Fighting through a screen", "Goaltending Mechanics", "Point-shot save replay", "Breaks down a goaltender's sightlines, depth, and tracking through net-front traffic."),
+    ("lex-06", "Eating the rebound", "Goaltending Mechanics", "Whistle after a pad/chest save", "Credits clean rebound control that eliminates second-chance scoring opportunities."),
+    ("lex-07", "Puck watching", "Defensive Structure", "Back-door goal breakdown", "Pinpoints defensive coverage lapses when skaters track the puck instead of their check."),
+    ("lex-08", "Losing net-front presence", "Defensive Structure", "Goal-mouth scramble / tip-in", "Identifies failure to tie up sticks or box out forwards in front of the crease."),
+    ("lex-09", "Worming his way out of trouble", "Pace & Transition", "Elusive escape along the half-wall", "Classic New England hockey vernacular for tight-space edgework under pressure."),
+    ("lex-10", "Battling along the wall", "Forecheck & Board Play", "50/50 board scrum", "Focuses viewers on the wall exits and entries that tilt possession over 60 minutes."),
+    ("lex-11", "Secondary scoring", "Roster & Matchups", "Middle-six goal / playoff series", "Tracks offensive depth beyond the top line as a bellwether for postseason contention."),
+    ("lex-12", "Just good, hard hockey", "Hockey Ethos", "Complete 200-foot shift", "Brickley's signature stamp of approval for disciplined, high-compete team play."),
+]
+
 
 def main():
     if DB_PATH.exists():
@@ -615,6 +639,8 @@ def main():
         conn.execute("INSERT INTO family_lineage VALUES (?,?,?,?,?,?)", r)
     for r in BRUINS_BROADCASTERS:
         conn.execute("INSERT INTO bruins_broadcasters VALUES (?,?,?,?,?,?,?)", r)
+    for r in BROADCAST_LEXICON:
+        conn.execute("INSERT INTO broadcast_lexicon VALUES (?,?,?,?,?)", r)
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -849,6 +875,10 @@ def main():
         "bruinsBroadcasters": [
             {"id": r[0], "name": r[1], "role": r[2], "years": r[3], "seasons": r[4], "bruinsGp": r[5], "note": r[6]}
             for r in BRUINS_BROADCASTERS
+        ],
+        "broadcastLexicon": [
+            {"id": r[0], "phrase": r[1], "theme": r[2], "situation": r[3], "meaning": r[4]}
+            for r in BROADCAST_LEXICON
         ],
     }
 

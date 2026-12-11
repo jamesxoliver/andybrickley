@@ -2577,5 +2577,91 @@ const CAREER_DATA = {
       "bruinsGp": 467,
       "note": "2\u00d7 Stanley Cup Champion \u00b7 WSBK-TV / NESN color analyst"
     }
+  ],
+  "broadcastLexicon": [
+    {
+      "id": "lex-01",
+      "phrase": "Get their skating game going",
+      "theme": "Pace & Transition",
+      "situation": "2nd-period lull / hemmed in own zone",
+      "meaning": "Core diagnostic phrase when the Bruins look heavy-legged and need speed through the neutral zone."
+    },
+    {
+      "id": "lex-02",
+      "phrase": "Establish a forecheck",
+      "theme": "Forecheck & Board Play",
+      "situation": "Offensive-zone entry / dump-and-chase",
+      "meaning": "Emphasizes putting pucks deep and wearing down opposing defensemen below the goal line."
+    },
+    {
+      "id": "lex-03",
+      "phrase": "Good stick / Sticks in lanes",
+      "theme": "Defensive Structure",
+      "situation": "Penalty kill / defensive-zone coverage",
+      "meaning": "Highlights subtle, unglamorous stick positioning that disrupts royal-road passing seams."
+    },
+    {
+      "id": "lex-04",
+      "phrase": "Heavy shift / Heavy sticks",
+      "theme": "Forecheck & Board Play",
+      "situation": "Sustained O-zone cycle along the boards",
+      "meaning": "Praises physical leverage, board-battle wins, and possession hockey in tight spaces."
+    },
+    {
+      "id": "lex-05",
+      "phrase": "Fighting through a screen",
+      "theme": "Goaltending Mechanics",
+      "situation": "Point-shot save replay",
+      "meaning": "Breaks down a goaltender's sightlines, depth, and tracking through net-front traffic."
+    },
+    {
+      "id": "lex-06",
+      "phrase": "Eating the rebound",
+      "theme": "Goaltending Mechanics",
+      "situation": "Whistle after a pad/chest save",
+      "meaning": "Credits clean rebound control that eliminates second-chance scoring opportunities."
+    },
+    {
+      "id": "lex-07",
+      "phrase": "Puck watching",
+      "theme": "Defensive Structure",
+      "situation": "Back-door goal breakdown",
+      "meaning": "Pinpoints defensive coverage lapses when skaters track the puck instead of their check."
+    },
+    {
+      "id": "lex-08",
+      "phrase": "Losing net-front presence",
+      "theme": "Defensive Structure",
+      "situation": "Goal-mouth scramble / tip-in",
+      "meaning": "Identifies failure to tie up sticks or box out forwards in front of the crease."
+    },
+    {
+      "id": "lex-09",
+      "phrase": "Worming his way out of trouble",
+      "theme": "Pace & Transition",
+      "situation": "Elusive escape along the half-wall",
+      "meaning": "Classic New England hockey vernacular for tight-space edgework under pressure."
+    },
+    {
+      "id": "lex-10",
+      "phrase": "Battling along the wall",
+      "theme": "Forecheck & Board Play",
+      "situation": "50/50 board scrum",
+      "meaning": "Focuses viewers on the wall exits and entries that tilt possession over 60 minutes."
+    },
+    {
+      "id": "lex-11",
+      "phrase": "Secondary scoring",
+      "theme": "Roster & Matchups",
+      "situation": "Middle-six goal / playoff series",
+      "meaning": "Tracks offensive depth beyond the top line as a bellwether for postseason contention."
+    },
+    {
+      "id": "lex-12",
+      "phrase": "Just good, hard hockey",
+      "theme": "Hockey Ethos",
+      "situation": "Complete 200-foot shift",
+      "meaning": "Brickley's signature stamp of approval for disciplined, high-compete team play."
+    }
   ]
 };

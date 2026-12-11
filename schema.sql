@@ -21,6 +21,7 @@ DROP TABLE IF EXISTS media_credits;
 DROP TABLE IF EXISTS on_course_guests;
 DROP TABLE IF EXISTS family_lineage;
 DROP TABLE IF EXISTS bruins_broadcasters;
+DROP TABLE IF EXISTS broadcast_lexicon;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -195,6 +196,14 @@ CREATE TABLE bruins_broadcasters (
   seasons INTEGER NOT NULL,
   bruins_nhl_gp INTEGER NOT NULL,
   note TEXT NOT NULL
+);
+
+CREATE TABLE broadcast_lexicon (
+  id TEXT PRIMARY KEY,
+  phrase TEXT NOT NULL,
+  theme TEXT NOT NULL,
+  situation TEXT NOT NULL,
+  meaning TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS

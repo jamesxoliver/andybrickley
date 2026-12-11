@@ -14,6 +14,9 @@ DROP TABLE IF EXISTS amateur_roots;
 DROP TABLE IF EXISTS honors_registry;
 DROP TABLE IF EXISTS quant_models;
 DROP TABLE IF EXISTS notable_eras;
+DROP TABLE IF EXISTS transactions;
+DROP TABLE IF EXISTS jersey_numbers;
+DROP TABLE IF EXISTS data_provenance;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -127,6 +130,29 @@ CREATE TABLE notable_eras (
   headline TEXT NOT NULL,
   legends TEXT NOT NULL,
   context TEXT NOT NULL
+);
+
+CREATE TABLE transactions (
+  id TEXT PRIMARY KEY,
+  event_date TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  team TEXT NOT NULL,
+  details TEXT NOT NULL
+);
+
+CREATE TABLE jersey_numbers (
+  team TEXT NOT NULL,
+  league TEXT NOT NULL,
+  seasons TEXT NOT NULL,
+  jersey_number TEXT NOT NULL,
+  PRIMARY KEY (team, seasons)
+);
+
+CREATE TABLE data_provenance (
+  table_name TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  sources TEXT NOT NULL,
+  methodology TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS

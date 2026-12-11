@@ -27,9 +27,9 @@
     },
     {
       "label": "Total Recorded PTS",
-      "value": 833,
+      "value": 865,
       "suffix": "",
-      "sub": "931 GP \u00b7 0.895 Career P/GP"
+      "sub": "959 GP \u00b7 0.902 Career P/GP"
     },
     {
       "label": "All-Time #210 Rank",
@@ -94,9 +94,9 @@
       "id": "qm-clutch-delta",
       "category": "Postseason Model",
       "metric": "Minor-Pro Playoff Scoring Elevation",
-      "observed": "1.333 P/GP (68 in 51 GP)",
+      "observed": "1.266 P/GP (100 in 79 GP)",
       "benchmark": "1.050 P/GP (399 in 380 GP)",
-      "delta": "+0.283 P/GP (+27.0%)",
+      "delta": "+0.216 P/GP (+20.6%)",
       "methodology": "Comparing AHL/IHL postseason scoring rate (peaking at 30 PTS in 16 GP during the 1995 Turner Cup run) against his minor-pro regular-season baseline."
     },
     {
@@ -124,7 +124,7 @@
       "observed": "~2,182 Bruins Games",
       "benchmark": "~7,500 All-Time Franchise Games (1924\u20132026)",
       "delta": "~29.1% of Franchise History",
-      "methodology": "Combining 187 NHL games played for Boston (reg + playoffs) with ~1,995 regional Bruins broadcasts across WBZ, UPN 38, and NESN (26.4\u00d7 broadcast-to-ice-time ratio)."
+      "methodology": "Combining 187 NHL games played for Boston (reg + playoffs) with ~1,995 regional Bruins broadcasts across WBZ, UPN 38, and NESN (25.6\u00d7 broadcast-to-ice-time ratio)."
     }
   ],
   "splits": {
@@ -132,12 +132,12 @@
     "nonBosPpg": 0.524,
     "hometownLiftPct": 21.8,
     "minorRegPpg": 1.05,
-    "minorPoPpg": 1.333,
-    "clutchLiftPct": 27.0,
-    "estIceHours": 232.8,
+    "minorPoPpg": 1.266,
+    "clutchLiftPct": 20.6,
+    "estIceHours": 239.8,
     "estBroadcastHours": 6145.0,
     "estBroadcastGames": 2040,
-    "bcToIceRatio": 26.4,
+    "bcToIceRatio": 25.6,
     "bruinsHistoryPct": 29.1,
     "eraAdjTotalPts": 179.9,
     "ppGoals": 25,
@@ -272,6 +272,29 @@
       "milestone": "83-point pro rookie season in AHL"
     },
     {
+      "id": "ahl-8283-po",
+      "season": "1982\u201383",
+      "startYear": 1982,
+      "age": 21,
+      "team": "Maine Mariners",
+      "teamShort": "MNE",
+      "league": "AHL",
+      "tier": "Minor Pro",
+      "competition": "Playoffs",
+      "gp": 17,
+      "g": 9,
+      "a": 5,
+      "pts": 14,
+      "pim": null,
+      "ppg": 0.824,
+      "gpg": 0.529,
+      "apg": 0.294,
+      "goalShare": 0.643,
+      "pace82": null,
+      "eraAdjPts": null,
+      "milestone": "1983 Calder Cup Playoffs"
+    },
+    {
       "id": "nhl-8283",
       "season": "1982\u201383",
       "startYear": 1982,
@@ -292,7 +315,7 @@
       "goalShare": 0.5,
       "pace82": null,
       "eraAdjPts": 1.6,
-      "milestone": "NHL Debut (Jersey #25)"
+      "milestone": "NHL Debut Mar 10, 1983 vs. MIN (#21)"
     },
     {
       "id": "nhl-8283-po",
@@ -361,7 +384,7 @@
       "goalShare": 0.474,
       "pace82": 62.3,
       "eraAdjPts": 29.0,
-      "milestone": "Career-high 18 NHL goals"
+      "milestone": "Career-high 18 NHL goals (#2)"
     },
     {
       "id": "nhl-8485",
@@ -408,6 +431,29 @@
       "pace82": null,
       "eraAdjPts": null,
       "milestone": "1.000 P/GP AHL campaign"
+    },
+    {
+      "id": "ahl-8586-po",
+      "season": "1985\u201386",
+      "startYear": 1985,
+      "age": 24,
+      "team": "Maine Mariners",
+      "teamShort": "MNE",
+      "league": "AHL",
+      "tier": "Minor Pro",
+      "competition": "Playoffs",
+      "gp": 5,
+      "g": 0,
+      "a": 4,
+      "pts": 4,
+      "pim": null,
+      "ppg": 0.8,
+      "gpg": 0.0,
+      "apg": 0.8,
+      "goalShare": 0.0,
+      "pace82": null,
+      "eraAdjPts": null,
+      "milestone": "1986 Calder Cup Playoffs"
     },
     {
       "id": "nhl-8687",
@@ -594,6 +640,29 @@
       "milestone": ""
     },
     {
+      "id": "ahl-9091-po",
+      "season": "1990\u201391",
+      "startYear": 1990,
+      "age": 29,
+      "team": "Maine Mariners",
+      "teamShort": "MNE",
+      "league": "AHL",
+      "tier": "Minor Pro",
+      "competition": "Playoffs",
+      "gp": 1,
+      "g": 0,
+      "a": 0,
+      "pts": 0,
+      "pim": 0,
+      "ppg": 0.0,
+      "gpg": 0.0,
+      "apg": 0.0,
+      "goalShare": null,
+      "pace82": null,
+      "eraAdjPts": null,
+      "milestone": "1991 Calder Cup Playoffs"
+    },
+    {
       "id": "nhl-9192",
       "season": "1991\u201392",
       "startYear": 1991,
@@ -660,7 +729,7 @@
       "goalShare": 0.0,
       "pace82": 13.7,
       "eraAdjPts": 1.7,
-      "milestone": "Teemu Sel\u00e4nne 76-goal rookie season in Winnipeg"
+      "milestone": "Teemu Sel\u00e4nne 76-goal rookie season in Winnipeg (#9)"
     },
     {
       "id": "ahl-9293",
@@ -686,6 +755,29 @@
       "milestone": "1.342 P/GP in Moncton"
     },
     {
+      "id": "ahl-9293-po",
+      "season": "1992\u201393",
+      "startYear": 1992,
+      "age": 31,
+      "team": "Moncton Hawks",
+      "teamShort": "MON",
+      "league": "AHL",
+      "tier": "Minor Pro",
+      "competition": "Playoffs",
+      "gp": 5,
+      "g": 4,
+      "a": 2,
+      "pts": 6,
+      "pim": 0,
+      "ppg": 1.2,
+      "gpg": 0.8,
+      "apg": 0.4,
+      "goalShare": 0.667,
+      "pace82": null,
+      "eraAdjPts": null,
+      "milestone": "1993 Calder Cup Playoffs (1.200 P/GP)"
+    },
+    {
       "id": "nhl-9394",
       "season": "1993\u201394",
       "startYear": 1993,
@@ -706,7 +798,7 @@
       "goalShare": null,
       "pace82": null,
       "eraAdjPts": 0.0,
-      "milestone": "Final NHL regular season appearance"
+      "milestone": "Final NHL regular season appearance (Apr 1994, #10)"
     },
     {
       "id": "ahl-9394",
@@ -743,16 +835,16 @@
       "competition": "Playoffs",
       "gp": 19,
       "g": 8,
-      "a": 11,
-      "pts": 19,
-      "pim": null,
-      "ppg": 1.0,
+      "a": 19,
+      "pts": 27,
+      "pim": 4,
+      "ppg": 1.421,
       "gpg": 0.421,
-      "apg": 0.579,
-      "goalShare": 0.421,
+      "apg": 1.0,
+      "goalShare": 0.296,
       "pace82": null,
       "eraAdjPts": null,
-      "milestone": "Calder Cup Playoffs surge (1.000 P/GP)"
+      "milestone": "1994 Calder Cup Playoffs surge (1.421 P/GP)"
     },
     {
       "id": "ihl-9495",
@@ -1960,7 +2052,7 @@
     },
     {
       "age": 21,
-      "allPpg": 1.061,
+      "allPpg": 1.02,
       "nhlPpg": null,
       "nhlBenchmark": 0.57
     },
@@ -1978,7 +2070,7 @@
     },
     {
       "age": 24,
-      "allPpg": 1.0,
+      "allPpg": 0.985,
       "nhlPpg": null,
       "nhlBenchmark": 0.7
     },
@@ -2008,7 +2100,7 @@
     },
     {
       "age": 29,
-      "allPpg": 0.598,
+      "allPpg": 0.591,
       "nhlPpg": 0.275,
       "nhlBenchmark": 0.54
     },
@@ -2020,13 +2112,13 @@
     },
     {
       "age": 31,
-      "allPpg": 1.06,
+      "allPpg": 1.073,
       "nhlPpg": 0.167,
       "nhlBenchmark": 0.43
     },
     {
       "age": 32,
-      "allPpg": 1.054,
+      "allPpg": 1.162,
       "nhlPpg": null,
       "nhlBenchmark": 0.38
     },
@@ -2159,6 +2251,134 @@
       "headline": "Three Decades Chronicling Modern Bruins History",
       "legends": "Patrice Bergeron \u00b7 Zdeno Ch\u00e1ra \u00b7 Brad Marchand \u00b7 David Pastr\u0148\u00e1k",
       "context": "Across 29 active seasons, covered 21 playoff appearances, 3 Stanley Cup Finals (2011, 2013, 2019), 3 Presidents' Trophies, the 2011 Cup, and the NHL-record 65-win 2022\u201323 season."
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-1980",
+      "date": "1980-06-11",
+      "type": "NHL Draft",
+      "team": "Philadelphia Flyers",
+      "details": "Drafted in Round 10, 210th overall (final pick of the 1980 NHL Entry Draft) out of UNH."
+    },
+    {
+      "id": "tx-1983a",
+      "date": "1983-03-10",
+      "type": "NHL Debut",
+      "team": "Philadelphia Flyers",
+      "details": "Made NHL debut vs. Minnesota North Stars wearing #21; scored first NHL goal in March 1983."
+    },
+    {
+      "id": "tx-1983b",
+      "date": "1983-10-23",
+      "type": "Trade",
+      "team": "Pittsburgh Penguins",
+      "details": "Traded by Philadelphia with Ron Flockhart, Mark Taylor, and draft picks to Pittsburgh for Rich Sutter and draft picks."
+    },
+    {
+      "id": "tx-1985",
+      "date": "1985",
+      "type": "Signing",
+      "team": "New Jersey Devils",
+      "details": "Joined New Jersey Devils organization; played 60 AHL games with Maine before 96 NHL games with NJD (1986\u201388)."
+    },
+    {
+      "id": "tx-1988",
+      "date": "1988-10-03",
+      "type": "Waiver Draft",
+      "team": "Boston Bruins",
+      "details": "Claimed by hometown Boston Bruins from New Jersey in the 1988 NHL Waiver Draft; wore #25 across four seasons."
+    },
+    {
+      "id": "tx-1992",
+      "date": "1992",
+      "type": "Signing",
+      "team": "Winnipeg Jets",
+      "details": "Joined Winnipeg Jets organization (1992\u201394); wore #9 and #10; played final NHL games in April 1994."
+    },
+    {
+      "id": "tx-1994",
+      "date": "1994",
+      "type": "Signing",
+      "team": "Denver / Utah Grizzlies",
+      "details": "Signed in the IHL; captured back-to-back Turner Cup Championships (1995, 1996) with 49 playoff points in 32 games."
+    },
+    {
+      "id": "tx-1996",
+      "date": "1996",
+      "type": "Broadcasting",
+      "team": "WBZ Radio / UPN 38 / NESN",
+      "details": "Retired as a player and entered the Boston Bruins broadcast booth; moved to NESN as lead TV color analyst in 2000."
+    }
+  ],
+  "jerseyNumbers": [
+    {
+      "team": "Philadelphia Flyers",
+      "league": "NHL",
+      "seasons": "1982\u201383",
+      "number": "#21"
+    },
+    {
+      "team": "Pittsburgh Penguins",
+      "league": "NHL",
+      "seasons": "1983\u201385",
+      "number": "#2"
+    },
+    {
+      "team": "New Jersey Devils",
+      "league": "NHL",
+      "seasons": "1986\u201388",
+      "number": "#4"
+    },
+    {
+      "team": "Boston Bruins",
+      "league": "NHL",
+      "seasons": "1988\u201392",
+      "number": "#25"
+    },
+    {
+      "team": "Winnipeg Jets",
+      "league": "NHL",
+      "seasons": "1992\u201393",
+      "number": "#9"
+    },
+    {
+      "team": "Winnipeg Jets",
+      "league": "NHL",
+      "seasons": "1993\u201394",
+      "number": "#10"
+    }
+  ],
+  "dataProvenance": [
+    {
+      "table": "playing_seasons",
+      "status": "Official Record",
+      "sources": "NHL.com, Hockey-Reference, EliteProspects, UNH Athletics",
+      "methodology": "Verified regular-season, playoff, NCAA, and Team USA statistics; 82-game pace and 2024\u201325 era-adjusted points computed deterministically from official NHL league G/GP."
+    },
+    {
+      "table": "bruins_booth_record",
+      "status": "Official Record",
+      "sources": "Hockey-Reference Boston Bruins Franchise Index (1996\u20132026)",
+      "methodology": "Exact Boston Bruins regular-season W\u2013L\u2013T\u2013OTL, Points, Points %, and playoff qualification across all 29 active seasons during Brickley's booth tenure."
+    },
+    {
+      "table": "draft_210_all_time / cohort",
+      "status": "Official Record",
+      "sources": "Hockey-Reference & EliteProspects NHL Draft History",
+      "methodology": "Verified career NHL games and points for 1980\u201389 #210 selections and top all-time #210 selections across 50+ NHL Drafts."
+    },
+    {
+      "table": "transactions / jersey_numbers",
+      "status": "Official Record",
+      "sources": "Hockey-Reference, NHL.com, Wikipedia",
+      "methodology": "Verified draft, trade, waiver-draft claim, debut dates, and sweater numbers worn across all five NHL franchises."
+    },
+    {
+      "table": "broadcast_seasons",
+      "status": "Modeled Estimate",
+      "sources": "NESN, WBZ, UPN 38, NBC regional/national carriage history",
+      "methodology": "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."
     }
   ]
 }

@@ -632,6 +632,12 @@
     document.getElementById("eras-tbody").innerHTML = CAREER_DATA.notableEras
       .map((e) => `<tr><td><strong>${e.years}</strong></td><td>${e.team}</td><td><strong>${e.headline}</strong></td><td>${e.legends}</td><td class="notes-col">${e.context}</td></tr>`)
       .join("");
+    document.getElementById("tx-tbody").innerHTML = CAREER_DATA.transactions
+      .map((t) => `<tr><td><strong>${t.date}</strong></td><td>${t.type}</td><td><strong>${t.team}</strong></td><td class="notes-col">${t.details}</td></tr>`)
+      .join("");
+    document.getElementById("prov-tbody").innerHTML = CAREER_DATA.dataProvenance
+      .map((p) => `<tr><td><code>${p.table}</code></td><td><strong>${p.status}</strong></td><td>${p.sources}</td><td class="notes-col">${p.methodology}</td></tr>`)
+      .join("");
   }
 
   function downloadFile(filename, content, mime) {

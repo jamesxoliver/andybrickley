@@ -42,6 +42,9 @@ DROP TABLE IF EXISTS amateur_roots;
 DROP TABLE IF EXISTS honors_registry;
 DROP TABLE IF EXISTS quant_models;
 DROP TABLE IF EXISTS notable_eras;
+DROP TABLE IF EXISTS transactions;
+DROP TABLE IF EXISTS jersey_numbers;
+DROP TABLE IF EXISTS data_provenance;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -157,6 +160,29 @@ CREATE TABLE notable_eras (
   context TEXT NOT NULL
 );
 
+CREATE TABLE transactions (
+  id TEXT PRIMARY KEY,
+  event_date TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  team TEXT NOT NULL,
+  details TEXT NOT NULL
+);
+
+CREATE TABLE jersey_numbers (
+  team TEXT NOT NULL,
+  league TEXT NOT NULL,
+  seasons TEXT NOT NULL,
+  jersey_number TEXT NOT NULL,
+  PRIMARY KEY (team, seasons)
+);
+
+CREATE TABLE data_provenance (
+  table_name TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  sources TEXT NOT NULL,
+  methodology TEXT NOT NULL
+);
+
 CREATE VIEW v_league_splits AS
 SELECT
   league, competition, COUNT(*) AS seasons,
@@ -210,13 +236,15 @@ RAW_PLAYING = [
   ("ncaa-8182", "1981–82", 1981, 20, "UNH Wildcats", "UNH", "NCAA", "NCAA", "Regular Season", 35, 26, 27, 53, None, "NCAA Frozen Four · 1st-Team All-American · Hobey Baker Finalist"),
 
   ("ahl-8283", "1982–83", 1982, 21, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 76, 29, 54, 83, 10, "83-point pro rookie season in AHL"),
-  ("nhl-8283", "1982–83", 1982, 21, "Philadelphia Flyers", "PHI", "NHL", "NHL", "Regular Season", 3, 1, 1, 2, 0, "NHL Debut (Jersey #25)"),
+  ("ahl-8283-po", "1982–83", 1982, 21, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Playoffs", 17, 9, 5, 14, None, "1983 Calder Cup Playoffs"),
+  ("nhl-8283", "1982–83", 1982, 21, "Philadelphia Flyers", "PHI", "NHL", "NHL", "Regular Season", 3, 1, 1, 2, 0, "NHL Debut Mar 10, 1983 vs. MIN (#21)"),
   ("nhl-8283-po", "1982–83", 1982, 21, "Philadelphia Flyers", "PHI", "NHL", "NHL", "Playoffs", 3, 1, 1, 2, 0, "NHL Playoff Debut"),
 
   ("ahl-8384", "1983–84", 1983, 22, "Springfield Indians", "SPR", "AHL", "Minor Pro", "Regular Season", 7, 1, 5, 6, 2, ""),
-  ("nhl-8384", "1983–84", 1983, 22, "Pittsburgh Penguins", "PIT", "NHL", "NHL", "Regular Season", 50, 18, 20, 38, 9, "Career-high 18 NHL goals"),
+  ("nhl-8384", "1983–84", 1983, 22, "Pittsburgh Penguins", "PIT", "NHL", "NHL", "Regular Season", 50, 18, 20, 38, 9, "Career-high 18 NHL goals (#2)"),
   ("nhl-8485", "1984–85", 1984, 23, "Pittsburgh Penguins", "PIT", "NHL", "NHL", "Regular Season", 45, 7, 15, 22, 10, "Mario Lemieux rookie season in Pittsburgh"),
   ("ahl-8586", "1985–86", 1985, 24, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 60, 26, 34, 60, 32, "1.000 P/GP AHL campaign"),
+  ("ahl-8586-po", "1985–86", 1985, 24, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Playoffs", 5, 0, 4, 4, None, "1986 Calder Cup Playoffs"),
 
   ("nhl-8687", "1986–87", 1986, 25, "New Jersey Devils", "NJD", "NHL", "NHL", "Regular Season", 51, 11, 12, 23, 8, ""),
   ("nhl-8788", "1987–88", 1987, 26, "New Jersey Devils", "NJD", "NHL", "NHL", "Regular Season", 45, 8, 14, 22, 14, ""),
@@ -227,14 +255,16 @@ RAW_PLAYING = [
   ("nhl-8990", "1989–90", 1989, 28, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 43, 12, 28, 40, 8, "Career-high 40 NHL points · 76.3-pt 82-GP pace"),
   ("nhl-9091", "1990–91", 1990, 29, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 40, 2, 9, 11, 8, ""),
   ("ahl-9091", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 52, 14, 30, 44, 14, ""),
+  ("ahl-9091-po", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Playoffs", 1, 0, 0, 0, 0, "1991 Calder Cup Playoffs"),
   ("nhl-9192", "1991–92", 1991, 30, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 23, 10, 17, 27, 2, "Peak NHL rate: 1.174 P/GP · 96.3-pt 82-GP pace"),
   ("intl-92wc", "1991–92", 1991, 30, "Team USA", "USA", "IIHF WC", "International", "International", None, None, None, None, None, "1992 IIHF World Championship (Senior Team USA · 7th Place)"),
 
-  ("nhl-9293", "1992–93", 1992, 31, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 12, 0, 2, 2, 2, "Teemu Selänne 76-goal rookie season in Winnipeg"),
+  ("nhl-9293", "1992–93", 1992, 31, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 12, 0, 2, 2, 2, "Teemu Selänne 76-goal rookie season in Winnipeg (#9)"),
   ("ahl-9293", "1992–93", 1992, 31, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Regular Season", 38, 15, 36, 51, 18, "1.342 P/GP in Moncton"),
-  ("nhl-9394", "1993–94", 1993, 32, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 2, 0, 0, 0, 0, "Final NHL regular season appearance"),
+  ("ahl-9293-po", "1992–93", 1992, 31, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Playoffs", 5, 4, 2, 6, 0, "1993 Calder Cup Playoffs (1.200 P/GP)"),
+  ("nhl-9394", "1993–94", 1993, 32, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 2, 0, 0, 0, 0, "Final NHL regular season appearance (Apr 1994, #10)"),
   ("ahl-9394", "1993–94", 1993, 32, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Regular Season", 53, 20, 39, 59, 20, "1.113 P/GP regular season"),
-  ("ahl-9394-po", "1993–94", 1993, 32, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Playoffs", 19, 8, 11, 19, None, "Calder Cup Playoffs surge (1.000 P/GP)"),
+  ("ahl-9394-po", "1993–94", 1993, 32, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Playoffs", 19, 8, 19, 27, 4, "1994 Calder Cup Playoffs surge (1.421 P/GP)"),
 
   ("ihl-9495", "1994–95", 1994, 33, "Denver Grizzlies", "DEN", "IHL", "Minor Pro", "Regular Season", 58, 15, 35, 50, 16, "Veteran playmaker in Denver"),
   ("ihl-9495-po", "1994–95", 1994, 33, "Denver Grizzlies", "DEN", "IHL", "Minor Pro", "Playoffs", 16, 5, 25, 30, None, "IHL Turner Cup Champion · Led playoffs with 30 PTS (1.875 P/GP)"),
@@ -381,6 +411,34 @@ NOTABLE_ERAS = [
     ),
 ]
 
+TRANSACTIONS = [
+    ("tx-1980", "1980-06-11", "NHL Draft", "Philadelphia Flyers", "Drafted in Round 10, 210th overall (final pick of the 1980 NHL Entry Draft) out of UNH."),
+    ("tx-1983a", "1983-03-10", "NHL Debut", "Philadelphia Flyers", "Made NHL debut vs. Minnesota North Stars wearing #21; scored first NHL goal in March 1983."),
+    ("tx-1983b", "1983-10-23", "Trade", "Pittsburgh Penguins", "Traded by Philadelphia with Ron Flockhart, Mark Taylor, and draft picks to Pittsburgh for Rich Sutter and draft picks."),
+    ("tx-1985", "1985", "Signing", "New Jersey Devils", "Joined New Jersey Devils organization; played 60 AHL games with Maine before 96 NHL games with NJD (1986–88)."),
+    ("tx-1988", "1988-10-03", "Waiver Draft", "Boston Bruins", "Claimed by hometown Boston Bruins from New Jersey in the 1988 NHL Waiver Draft; wore #25 across four seasons."),
+    ("tx-1992", "1992", "Signing", "Winnipeg Jets", "Joined Winnipeg Jets organization (1992–94); wore #9 and #10; played final NHL games in April 1994."),
+    ("tx-1994", "1994", "Signing", "Denver / Utah Grizzlies", "Signed in the IHL; captured back-to-back Turner Cup Championships (1995, 1996) with 49 playoff points in 32 games."),
+    ("tx-1996", "1996", "Broadcasting", "WBZ Radio / UPN 38 / NESN", "Retired as a player and entered the Boston Bruins broadcast booth; moved to NESN as lead TV color analyst in 2000."),
+]
+
+JERSEY_NUMBERS = [
+    ("Philadelphia Flyers", "NHL", "1982–83", "#21"),
+    ("Pittsburgh Penguins", "NHL", "1983–85", "#2"),
+    ("New Jersey Devils", "NHL", "1986–88", "#4"),
+    ("Boston Bruins", "NHL", "1988–92", "#25"),
+    ("Winnipeg Jets", "NHL", "1992–93", "#9"),
+    ("Winnipeg Jets", "NHL", "1993–94", "#10"),
+]
+
+DATA_PROVENANCE = [
+    ("playing_seasons", "Official Record", "NHL.com, Hockey-Reference, EliteProspects, UNH Athletics", "Verified regular-season, playoff, NCAA, and Team USA statistics; 82-game pace and 2024–25 era-adjusted points computed deterministically from official NHL league G/GP."),
+    ("bruins_booth_record", "Official Record", "Hockey-Reference Boston Bruins Franchise Index (1996–2026)", "Exact Boston Bruins regular-season W–L–T–OTL, Points, Points %, and playoff qualification across all 29 active seasons during Brickley's booth tenure."),
+    ("draft_210_all_time / cohort", "Official Record", "Hockey-Reference & EliteProspects NHL Draft History", "Verified career NHL games and points for 1980–89 #210 selections and top all-time #210 selections across 50+ NHL Drafts."),
+    ("transactions / jersey_numbers", "Official Record", "Hockey-Reference, NHL.com, Wikipedia", "Verified draft, trade, waiver-draft claim, debut dates, and sweater numbers worn across all five NHL franchises."),
+    ("broadcast_seasons", "Modeled Estimate", "NESN, WBZ, UPN 38, NBC regional/national carriage history", "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."),
+]
+
 
 def main():
     if DB_PATH.exists():
@@ -467,6 +525,12 @@ def main():
         conn.execute("INSERT INTO honors_registry VALUES (?,?,?,?,?,?)", r)
     for r in NOTABLE_ERAS:
         conn.execute("INSERT INTO notable_eras VALUES (?,?,?,?,?,?)", r)
+    for r in TRANSACTIONS:
+        conn.execute("INSERT INTO transactions VALUES (?,?,?,?,?)", r)
+    for r in JERSEY_NUMBERS:
+        conn.execute("INSERT INTO jersey_numbers VALUES (?,?,?,?)", r)
+    for r in DATA_PROVENANCE:
+        conn.execute("INSERT INTO data_provenance VALUES (?,?,?,?)", r)
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -673,6 +737,18 @@ def main():
         "notableEras": [
             {"id": r[0], "years": r[1], "team": r[2], "headline": r[3], "legends": r[4], "context": r[5]}
             for r in NOTABLE_ERAS
+        ],
+        "transactions": [
+            {"id": r[0], "date": r[1], "type": r[2], "team": r[3], "details": r[4]}
+            for r in TRANSACTIONS
+        ],
+        "jerseyNumbers": [
+            {"team": r[0], "league": r[1], "seasons": r[2], "number": r[3]}
+            for r in JERSEY_NUMBERS
+        ],
+        "dataProvenance": [
+            {"table": r[0], "status": r[1], "sources": r[2], "methodology": r[3]}
+            for r in DATA_PROVENANCE
         ],
     }
 

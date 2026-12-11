@@ -169,24 +169,26 @@
     renderReferenceTables();
   }
 
-  // Shared Sports-Reference Chart Palette & Font
+  // Editorial Sports-Analytics Chart Palette & Font
   const C = {
-    ink: "#111111",
-    barDark: "#222222",
-    gold: "#e0a100",
+    ink: "#0f172a",
+    subInk: "#475569",
+    barDark: "#1e293b",
+    gold: "#c78500",
     goldFill: "#ffb81c",
-    goldTint: "#fff8dc",
-    blue: "#2b5c8f",
-    blueTint: "#edf3f9",
-    muted: "#888888",
-    lightBar: "#cccccc",
-    grid: "#e4e4e4",
-    axis: "#444444",
-    zebra: "#f7f7f7",
-    font: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+    goldTint: "rgba(255, 184, 28, 0.14)",
+    goldRow: "rgba(255, 184, 28, 0.11)",
+    blue: "#3b6ea5",
+    blueTint: "rgba(59, 110, 165, 0.10)",
+    muted: "#94a3b8",
+    lightBar: "#cbd5e1",
+    grid: "#e2e8f0",
+    axis: "#94a3b8",
+    rowSep: "#f1f5f9",
+    font: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   };
 
-  // FIGURE 1: All-Time #210 OR 1980s Cohort (Zebra-striped Sports-Ref horizontal bars)
+  // FIGURE 1: All-Time Final Pick / All-Time #210 / 1980s #210 Cohort
   function renderCohortChart() {
     const titleEl = document.getElementById("cohort-fig-title");
     const noteEl = document.getElementById("cohort-fig-note");
@@ -197,39 +199,37 @@
         "Across 50+ NHL Drafts, over 80% of 210th overall picks never played an NHL game. Andy Brickley ranks #3 all-time in points behind only Dave Taylor and Henrik Zetterberg—and is the only top-3 #210 pick who was the final pick of his draft.";
 
       const data = CAREER_DATA.draft210AllTime;
-      const w = 540, rowH = 24, padL = 156, padR = 92, padT = 18, padB = 24;
+      const w = 560, rowH = 26, padL = 166, padR = 92, padT = 14, padB = 26;
       const h = padT + data.length * rowH + padB;
       const innerW = w - padL - padR;
       const maxPts = 1100;
 
       document.getElementById("svg-cohort-chart").innerHTML = `
         <svg viewBox="0 0 ${w} ${h}">
-          ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
           ${[0, 250, 500, 750, 1000]
             .map((v) => {
               const gx = padL + (v / maxPts) * innerW;
-              return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                      <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9.5">${v}</text>`;
+              return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                      <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v}</text>`;
             })
             .join("")}
           ${data
             .map((d, i) => {
               const y = padT + i * rowH;
-              const bw = Math.max((d.nhlPts / maxPts) * innerW, 3);
+              const bw = Math.max((d.nhlPts / maxPts) * innerW, 4);
               const isBrick = d.player === "Andy Brickley";
               const isBeers = d.player === "Bob Beers";
               const fill = isBrick ? C.goldFill : isBeers ? C.blue : C.barDark;
-              const stroke = isBrick ? C.ink : "none";
-              const weight = isBrick ? "700" : "400";
+              const weight = isBrick ? "700" : "500";
               return `
-                <text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${weight}">#${d.rank} ${d.player} ('${String(d.year).slice(2)})</text>
-                <rect x="${padL}" y="${y + 5}" width="${bw}" height="13" fill="${fill}" stroke="${stroke}" stroke-width="${isBrick ? 1 : 0}">
+                ${isBrick ? `<rect x="4" y="${y + 1}" width="${w - 8}" height="${rowH - 2}" rx="4" fill="${C.goldRow}" />` : ""}
+                <text x="${padL - 10}" y="${y + 16.5}" text-anchor="end" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${weight}">#${d.rank} ${d.player} ('${String(d.year).slice(2)})</text>
+                <rect x="${padL}" y="${y + 6}" width="${bw}" height="14" rx="3" fill="${fill}">
                   <title>#${d.rank} ${d.player} (${d.year} ${d.team}): ${d.nhlPts} PTS in ${d.nhlGp} GP</title>
                 </rect>
-                <text x="${padL + bw + 6}" y="${y + 15}" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="${weight}">${d.nhlPts.toLocaleString()} PTS</text>`;
+                <text x="${padL + bw + 7}" y="${y + 16.5}" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="10" font-weight="${isBrick ? "700" : "600"}">${d.nhlPts.toLocaleString()} PTS</text>`;
             })
             .join("")}
-          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
         </svg>`;
       return;
     }
@@ -240,33 +240,32 @@
         "Only 4 final-overall picks since 1963 have ever reached 200 NHL points. Andy Brickley is #1 all-time among U.S.-born final picks (1 of only 2 Americans to make the NHL) and #3 in the modern Entry Draft era (1979–Present).";
 
       const data = CAREER_DATA.finalPickAllTime;
-      const w = 560, rowH = 30, padL = 186, padR = 96, padT = 18, padB = 24;
+      const w = 560, rowH = 32, padL = 186, padR = 98, padT = 14, padB = 26;
       const h = padT + data.length * rowH + padB, innerW = w - padL - padR, maxPts = 560;
 
       document.getElementById("svg-cohort-chart").innerHTML = `
         <svg viewBox="0 0 ${w} ${h}">
-          ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
           ${[0, 150, 300, 450, 550]
             .map((v) => {
               const gx = padL + (v / maxPts) * innerW;
-              return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                      <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9.5">${v}</text>`;
+              return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                      <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v}</text>`;
             })
             .join("")}
           ${data
             .map((d, i) => {
-              const y = padT + i * rowH, bw = Math.max((d.nhlPts / maxPts) * innerW, 4);
+              const y = padT + i * rowH, bw = Math.max((d.nhlPts / maxPts) * innerW, 5);
               const isBrick = d.player === "Andy Brickley";
               const fill = isBrick ? C.goldFill : C.barDark;
               return `
-                <text x="${padL - 8}" y="${y + 18}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "400"}">#${d.rank} ${d.player} ('${String(d.year).slice(2)} #${d.pick})</text>
-                <rect x="${padL}" y="${y + 7}" width="${bw}" height="15" fill="${fill}" stroke="${isBrick ? C.ink : "none"}" stroke-width="${isBrick ? 1 : 0}">
+                ${isBrick ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
+                <text x="${padL - 10}" y="${y + 19.5}" text-anchor="end" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "500"}">#${d.rank} ${d.player} ('${String(d.year).slice(2)} #${d.pick})</text>
+                <rect x="${padL}" y="${y + 8}" width="${bw}" height="16" rx="3" fill="${fill}">
                   <title>#${d.rank} ${d.player} (${d.year} #${d.pick} ${d.team}): ${d.nhlPts} PTS in ${d.nhlGp} GP</title>
                 </rect>
-                <text x="${padL + bw + 6}" y="${y + 18}" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="${isBrick ? "700" : "400"}">${d.nhlPts} PTS (${d.nhlGp} GP)</text>`;
+                <text x="${padL + bw + 7}" y="${y + 19.5}" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="10" font-weight="${isBrick ? "700" : "600"}">${d.nhlPts} PTS (${d.nhlGp} GP)</text>`;
             })
             .join("")}
-          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
         </svg>`;
       return;
     }
@@ -276,52 +275,50 @@
       "8 of 10 players drafted 210th overall in the 1980s played 0 NHL games. The only two who reached the NHL—Andy Brickley (385 GP, 59.9% share) and Bob Beers (258 GP)—both became Bruins broadcasters.";
 
     const data = [...CAREER_DATA.draft210Cohort].sort((a, b) => b.nhlGp - a.nhlGp || a.year - b.year);
-    const w = 540, rowH = 20, padL = 148, padR = 96, padT = 12, padB = 22;
+    const w = 560, rowH = 22, padL = 156, padR = 98, padT = 10, padB = 24;
     const h = padT + data.length * rowH + padB;
     const innerW = w - padL - padR;
 
     document.getElementById("svg-cohort-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${[0, 100, 200, 300, 400]
           .map((v) => {
             const gx = padL + (v / 400) * innerW;
-            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v} GP</text>`;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v} GP</text>`;
           })
           .join("")}
         ${data
           .map((d, i) => {
             const y = padT + i * rowH;
-            const bw = d.nhlGp > 0 ? Math.max((d.nhlGp / 400) * innerW, 3) : 2;
+            const bw = d.nhlGp > 0 ? Math.max((d.nhlGp / 400) * innerW, 4) : 3;
             const isBrick = d.player === "Andy Brickley";
             const isBeers = d.player === "Bob Beers";
             const fill = isBrick ? C.goldFill : isBeers ? C.blue : C.lightBar;
             const weight = isBrick || isBeers ? "700" : "400";
             return `
-              <text x="${padL - 8}" y="${y + 13}" text-anchor="end" fill="${isBrick || isBeers ? C.ink : "#666"}" font-family="${C.font}" font-size="10.5" font-weight="${weight}">${d.year} ${d.player}</text>
-              <rect x="${padL}" y="${y + 4}" width="${bw}" height="12" fill="${fill}" stroke="${isBrick ? C.ink : "none"}" stroke-width="${isBrick ? 1 : 0}" />
-              <text x="${padL + bw + 6}" y="${y + 13}" fill="${isBrick || isBeers ? C.ink : "#666"}" font-family="${C.font}" font-size="10" font-weight="${weight}">${d.nhlGp} GP${isBrick ? " (NESN)" : isBeers ? " (98.5)" : ""}</text>`;
+              ${isBrick ? `<rect x="4" y="${y + 1}" width="${w - 8}" height="${rowH - 2}" rx="4" fill="${C.goldRow}" />` : ""}
+              <text x="${padL - 10}" y="${y + 14.5}" text-anchor="end" fill="${isBrick || isBeers ? C.ink : C.muted}" font-family="${C.font}" font-size="10.5" font-weight="${weight}">${d.year} ${d.player}</text>
+              <rect x="${padL}" y="${y + 5}" width="${bw}" height="12" rx="3" fill="${fill}" />
+              <text x="${padL + bw + 7}" y="${y + 14.5}" fill="${isBrick || isBeers ? C.ink : C.muted}" font-family="${C.font}" font-size="10" font-weight="${weight}">${d.nhlGp} GP${isBrick ? " (NESN)" : isBeers ? " (98.5)" : ""}</text>`;
           })
           .join("")}
-        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
       </svg>`;
   }
 
   // FIGURE 2: 82-Game Pace vs Actual NHL Points
   function renderPaceChart() {
     const rows = CAREER_DATA.playingRecords.filter((r) => r.league === "NHL" && r.competition === "Regular Season" && r.pace82 !== null);
-    const w = 540, h = 230, padL = 38, padR = 14, padT = 24, padB = 38;
+    const w = 540, h = 236, padL = 36, padR = 14, padT = 28, padB = 38;
     const innerW = w - padL - padR, innerH = h - padT - padB, maxV = 105, colW = innerW / rows.length;
 
     document.getElementById("svg-pace-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="#fcfcfc" stroke="${C.grid}" />
         ${[0, 25, 50, 75, 100]
           .map((g) => {
             const gy = padT + innerH - (g / maxV) * innerH;
-            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" />
-                    <text x="${padL - 6}" y="${gy + 3}" text-anchor="end" fill="#555" font-family="${C.font}" font-size="9.5">${g}</text>`;
+            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" stroke-dasharray="${g === 0 ? "none" : "2,3"}" />
+                    <text x="${padL - 7}" y="${gy + 3.5}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${g}</text>`;
           })
           .join("")}
         ${rows
@@ -331,30 +328,30 @@
             const paceY = padT + innerH - (r.pace82 / maxV) * innerH;
             const isBos = r.teamShort === "BOS";
             return `
-              <line x1="${cx}" y1="${paceY}" x2="${cx}" y2="${actY}" stroke="${isBos ? C.gold : "#999"}" stroke-width="1.5" stroke-dasharray="2,2" />
-              <rect x="${cx - 10}" y="${actY}" width="20" height="${actH}" fill="${isBos ? C.barDark : C.blue}">
+              <line x1="${cx}" y1="${paceY}" x2="${cx}" y2="${actY}" stroke="${isBos ? C.gold : C.muted}" stroke-width="1.6" stroke-dasharray="2,2" />
+              <rect x="${cx - 11}" y="${actY}" width="22" height="${actH}" rx="3" fill="${isBos ? C.barDark : C.blue}">
                 <title>${r.season} ${r.team} (${r.gp} GP): ${r.pts} PTS → ${r.pace82} PTS/82 pace</title>
               </rect>
-              <circle cx="${cx}" cy="${paceY}" r="4" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="1.2" />
-              ${r.pace82 >= 70 ? `<text x="${cx}" y="${paceY - 7}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="700">${Math.round(r.pace82)}</text>` : ""}
-              <text x="${cx}" y="${h - 21}" text-anchor="middle" fill="#333" font-family="${C.font}" font-size="9">${r.season.slice(2, 4)}-${r.season.slice(5, 7)}</text>
-              <text x="${cx}" y="${h - 8}" text-anchor="middle" fill="${isBos ? "#8a5e00" : "#666"}" font-family="${C.font}" font-size="9" font-weight="${isBos ? "700" : "400"}">${r.teamShort}</text>`;
+              <circle cx="${cx}" cy="${paceY}" r="4.5" fill="${C.goldFill}" stroke="#ffffff" stroke-width="1.5" />
+              <circle cx="${cx}" cy="${paceY}" r="4.5" fill="none" stroke="${C.gold}" stroke-width="1" />
+              ${r.pace82 >= 70 ? `<text x="${cx}" y="${paceY - 8}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="700">${Math.round(r.pace82)}</text>` : ""}
+              <text x="${cx}" y="${h - 21}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9">${r.season.slice(2, 4)}–${r.season.slice(5, 7)}</text>
+              <text x="${cx}" y="${h - 8}" text-anchor="middle" fill="${isBos ? C.gold : C.muted}" font-family="${C.font}" font-size="9" font-weight="${isBos ? "700" : "500"}">${r.teamShort}</text>`;
           })
           .join("")}
-        <!-- Real SVG Legend -->
-        <rect x="${w - 220}" y="6" width="9" height="9" fill="${C.barDark}" />
-        <text x="${w - 208}" y="14" fill="#333" font-family="${C.font}" font-size="9.5">BOS Actual</text>
-        <rect x="${w - 148}" y="6" width="9" height="9" fill="${C.blue}" />
-        <text x="${w - 136}" y="14" fill="#333" font-family="${C.font}" font-size="9.5">Other NHL</text>
-        <circle cx="${w - 72}" cy="10.5" r="3.8" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="1.1" />
-        <text x="${w - 64}" y="14" fill="#333" font-family="${C.font}" font-size="9.5">82-GP Pace</text>
+        <rect x="${w - 226}" y="6" width="10" height="10" rx="2" fill="${C.barDark}" />
+        <text x="${w - 212}" y="14.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">BOS Actual</text>
+        <rect x="${w - 150}" y="6" width="10" height="10" rx="2" fill="${C.blue}" />
+        <text x="${w - 136}" y="14.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">Other NHL</text>
+        <circle cx="${w - 72}" cy="11" r="4" fill="${C.goldFill}" stroke="${C.gold}" stroke-width="1" />
+        <text x="${w - 64}" y="14.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">82-GP Pace</text>
       </svg>`;
   }
 
   // FIGURE 3: Aging Curve
   function renderAgingChart() {
     const data = CAREER_DATA.agingSeries;
-    const w = 540, h = 220, padL = 38, padR = 20, padT = 24, padB = 30;
+    const w = 540, h = 224, padL = 36, padR = 20, padT = 26, padB = 30;
     const innerW = w - padL - padR, innerH = h - padT - padB, maxV = 1.65;
     const xOf = (age) => padL + ((age - 18) / 16) * innerW;
     const yOf = (val) => padT + innerH - (val / maxV) * innerH;
@@ -367,25 +364,24 @@
 
     document.getElementById("svg-aging-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="#fcfcfc" stroke="${C.grid}" />
         ${[0, 0.5, 1.0, 1.5]
-          .map((g) => `<line x1="${padL}" y1="${yOf(g)}" x2="${w - padR}" y2="${yOf(g)}" stroke="${g === 0 ? C.axis : C.grid}" />
-                       <text x="${padL - 6}" y="${yOf(g) + 3}" text-anchor="end" fill="#555" font-family="${C.font}" font-size="9.5">${g.toFixed(1)}</text>`)
+          .map((g) => `<line x1="${padL}" y1="${yOf(g)}" x2="${w - padR}" y2="${yOf(g)}" stroke="${g === 0 ? C.axis : C.grid}" stroke-dasharray="${g === 0 ? "none" : "2,3"}" />
+                       <text x="${padL - 7}" y="${yOf(g) + 3.5}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${g.toFixed(1)}</text>`)
           .join("")}
         <path d="${benchPath}" fill="none" stroke="${C.muted}" stroke-width="1.5" stroke-dasharray="4,3" />
-        <path d="${allPath}" fill="none" stroke="${C.blue}" stroke-width="1.6" opacity="0.75" />
-        <path d="${nhlPath}" fill="none" stroke="${C.barDark}" stroke-width="2.2" />
+        <path d="${allPath}" fill="none" stroke="${C.blue}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.7" />
+        <path d="${nhlPath}" fill="none" stroke="${C.barDark}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
         ${nhlPts
-          .map((d) => `<circle cx="${xOf(d.age).toFixed(1)}" cy="${yOf(d.nhlPpg).toFixed(1)}" r="${d.age === 30 ? 4.5 : 3}" fill="${d.age === 30 ? C.goldFill : C.barDark}" stroke="${C.ink}" stroke-width="1"><title>Age ${d.age}: ${d.nhlPpg.toFixed(3)} NHL P/GP</title></circle>`)
+          .map((d) => `<circle cx="${xOf(d.age).toFixed(1)}" cy="${yOf(d.nhlPpg).toFixed(1)}" r="${d.age === 30 ? 5.2 : 3.4}" fill="${d.age === 30 ? C.goldFill : C.barDark}" stroke="#ffffff" stroke-width="1.4"><title>Age ${d.age}: ${d.nhlPpg.toFixed(3)} NHL P/GP</title></circle>`)
           .join("")}
-        <text x="${xOf(30)}" y="${yOf(1.174) - 8}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="700">Age 30 Peak: 1.174</text>
-        ${[18, 20, 22, 24, 26, 28, 30, 32, 34].map((age) => `<text x="${xOf(age)}" y="${h - 8}" text-anchor="middle" fill="#444" font-family="${C.font}" font-size="9.5">${age}</text>`).join("")}
-        <line x1="${w - 236}" y1="10" x2="${w - 222}" y2="10" stroke="${C.barDark}" stroke-width="2.2" />
-        <text x="${w - 218}" y="13.5" fill="#333" font-family="${C.font}" font-size="9.5">NHL P/GP</text>
-        <line x1="${w - 160}" y1="10" x2="${w - 146}" y2="10" stroke="${C.blue}" stroke-width="1.8" />
-        <text x="${w - 142}" y="13.5" fill="#333" font-family="${C.font}" font-size="9.5">All Levels</text>
-        <line x1="${w - 86}" y1="10" x2="${w - 72}" y2="10" stroke="${C.muted}" stroke-width="1.6" stroke-dasharray="3,2" />
-        <text x="${w - 68}" y="13.5" fill="#333" font-family="${C.font}" font-size="9.5">Avg Winger</text>
+        <text x="${xOf(30)}" y="${yOf(1.174) - 10}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="700">Age 30 Peak: 1.174</text>
+        ${[18, 20, 22, 24, 26, 28, 30, 32, 34].map((age) => `<text x="${xOf(age)}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${age}</text>`).join("")}
+        <line x1="${w - 240}" y1="10" x2="${w - 224}" y2="10" stroke="${C.barDark}" stroke-width="2.4" stroke-linecap="round" />
+        <text x="${w - 219}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">NHL P/GP</text>
+        <line x1="${w - 160}" y1="10" x2="${w - 144}" y2="10" stroke="${C.blue}" stroke-width="2" stroke-linecap="round" />
+        <text x="${w - 139}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">All Levels</text>
+        <line x1="${w - 84}" y1="10" x2="${w - 68}" y2="10" stroke="${C.muted}" stroke-width="1.6" stroke-dasharray="3,2" />
+        <text x="${w - 63}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">Avg Winger</text>
       </svg>`;
   }
 
@@ -393,35 +389,34 @@
   function renderSplitsChart() {
     const s = CAREER_DATA.splits;
     const bars = [
-      { label: "Other NHL", sub: "208 GP", val: s.nonBosPpg, color: C.blue, stroke: "none" },
-      { label: "Boston (BOS)", sub: "177 GP", val: s.bosPpg, color: C.barDark, stroke: "none" },
-      { label: "Minor Reg.", sub: "380 GP", val: s.minorRegPpg, color: C.blue, stroke: "none" },
-      { label: "Minor Playoffs", sub: "51 GP", val: s.minorPoPpg, color: C.goldFill, stroke: C.ink },
+      { label: "Other NHL", sub: "208 GP", val: s.nonBosPpg, color: C.blue },
+      { label: "Boston (BOS)", sub: "177 GP", val: s.bosPpg, color: C.barDark },
+      { label: "Minor Reg.", sub: "380 GP", val: s.minorRegPpg, color: C.blue },
+      { label: "Minor Playoffs", sub: "51 GP", val: s.minorPoPpg, color: C.goldFill },
     ];
-    const w = 540, h = 220, padL = 36, padR = 16, padB = 38, padT = 26, maxVal = 1.5;
+    const w = 540, h = 224, padL = 36, padR = 16, padB = 38, padT = 28, maxVal = 1.5;
     const innerH = h - padB - padT;
     const positions = [96, 186, 344, 434];
 
     document.getElementById("svg-splits-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="${padL}" y="${padT}" width="${w - padL - padR}" height="${innerH}" fill="#fcfcfc" stroke="${C.grid}" />
         ${[0, 0.5, 1.0, 1.5]
           .map((g) => {
             const gy = padT + innerH - (g / maxVal) * innerH;
-            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" />
-                    <text x="${padL - 5}" y="${gy + 3}" text-anchor="end" fill="#555" font-family="${C.font}" font-size="9.5">${g.toFixed(1)}</text>`;
+            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" stroke-dasharray="${g === 0 ? "none" : "2,3"}" />
+                    <text x="${padL - 7}" y="${gy + 3.5}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${g.toFixed(1)}</text>`;
           })
           .join("")}
-        <line x1="265" y1="${padT}" x2="265" y2="${h - padB}" stroke="#cccccc" stroke-dasharray="4,3" />
-        <text x="141" y="16" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="700">NHL HOMETOWN (+${s.hometownLiftPct}%)</text>
-        <text x="389" y="16" text-anchor="middle" fill="#8a5e00" font-family="${C.font}" font-size="10" font-weight="700">POSTSEASON LIFT (+${s.clutchLiftPct}%)</text>
+        <line x1="265" y1="${padT}" x2="265" y2="${h - padB}" stroke="${C.grid}" stroke-dasharray="4,3" />
+        <text x="141" y="16" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="700" letter-spacing="0.03em">NHL HOMETOWN (+${s.hometownLiftPct}%)</text>
+        <text x="389" y="16" text-anchor="middle" fill="${C.gold}" font-family="${C.font}" font-size="10" font-weight="700" letter-spacing="0.03em">POSTSEASON LIFT (+${s.clutchLiftPct}%)</text>
         ${bars
           .map((b, i) => {
             const x = positions[i], barH = (b.val / maxVal) * (innerH - 8), y = h - padB - barH;
-            return `<rect x="${x - 26}" y="${y}" width="52" height="${barH}" fill="${b.color}" stroke="${b.stroke}" stroke-width="${b.stroke !== "none" ? 1 : 0}" />
-                    <text x="${x}" y="${y - 5}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">${b.val.toFixed(3)}</text>
-                    <text x="${x}" y="${h - 20}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10">${b.label}</text>
-                    <text x="${x}" y="${h - 7}" text-anchor="middle" fill="#666" font-family="${C.font}" font-size="9">${b.sub}</text>`;
+            return `<rect x="${x - 26}" y="${y}" width="52" height="${barH}" rx="4" fill="${b.color}" />
+                    <text x="${x}" y="${y - 6}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="700">${b.val.toFixed(3)}</text>
+                    <text x="${x}" y="${h - 20}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="600">${b.label}</text>
+                    <text x="${x}" y="${h - 7}" text-anchor="middle" fill="${C.muted}" font-family="${C.font}" font-size="9">${b.sub}</text>`;
           })
           .join("")}
       </svg>`;
@@ -430,49 +425,47 @@
   // FIGURE 5: Era-Adjusted NHL Points
   function renderEraChart() {
     const rows = CAREER_DATA.playingRecords.filter((r) => r.league === "NHL" && r.competition === "Regular Season" && r.pts > 0);
-    const w = 540, h = 215, padL = 34, padR = 14, padT = 24, padB = 30;
+    const w = 540, h = 218, padL = 34, padR = 14, padT = 26, padB = 30;
     const innerW = w - padL - padR, innerH = h - padT - padB, maxV = 44, colW = innerW / rows.length;
 
     document.getElementById("svg-era-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="#fcfcfc" stroke="${C.grid}" />
         ${[0, 10, 20, 30, 40]
           .map((g) => {
             const gy = padT + innerH - (g / maxV) * innerH;
-            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" />
-                    <text x="${padL - 5}" y="${gy + 3}" text-anchor="end" fill="#555" font-family="${C.font}" font-size="9.5">${g}</text>`;
+            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" stroke-dasharray="${g === 0 ? "none" : "2,3"}" />
+                    <text x="${padL - 7}" y="${gy + 3.5}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${g}</text>`;
           })
           .join("")}
         ${rows
           .map((r, i) => {
             const x0 = padL + i * colW + colW * 0.14, bw = colW * 0.34;
             const hAct = (r.pts / maxV) * innerH, hAdj = (r.eraAdjPts / maxV) * innerH;
-            return `<rect x="${x0}" y="${padT + innerH - hAct}" width="${bw}" height="${hAct}" fill="${C.barDark}"><title>${r.season}: ${r.pts} Actual PTS</title></rect>
-                    <rect x="${x0 + bw + 2}" y="${padT + innerH - hAdj}" width="${bw}" height="${hAdj}" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="0.7"><title>${r.season}: ${r.eraAdjPts} Era-Adj PTS</title></rect>
-                    <text x="${x0 + bw}" y="${h - 10}" text-anchor="middle" fill="#444" font-family="${C.font}" font-size="9">${r.season.slice(2, 4)}-${r.season.slice(5, 7)}</text>`;
+            return `<rect x="${x0}" y="${padT + innerH - hAct}" width="${bw}" height="${hAct}" rx="2.5" fill="${C.barDark}"><title>${r.season}: ${r.pts} Actual PTS</title></rect>
+                    <rect x="${x0 + bw + 2}" y="${padT + innerH - hAdj}" width="${bw}" height="${hAdj}" rx="2.5" fill="${C.goldFill}"><title>${r.season}: ${r.eraAdjPts} Era-Adj PTS</title></rect>
+                    <text x="${x0 + bw}" y="${h - 10}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9">${r.season.slice(2, 4)}–${r.season.slice(5, 7)}</text>`;
           })
           .join("")}
-        <rect x="${w - 235}" y="6" width="9" height="9" fill="${C.barDark}" />
-        <text x="${w - 223}" y="14" fill="#333" font-family="${C.font}" font-size="9.5">Actual (222)</text>
-        <rect x="${w - 150}" y="6" width="9" height="9" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="0.8" />
-        <text x="${w - 138}" y="14" fill="#333" font-family="${C.font}" font-size="9.5">2024–25 Era-Adj (179.9)</text>
+        <rect x="${w - 238}" y="6" width="10" height="10" rx="2" fill="${C.barDark}" />
+        <text x="${w - 224}" y="14.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">Actual (222)</text>
+        <rect x="${w - 150}" y="6" width="10" height="10" rx="2" fill="${C.goldFill}" />
+        <text x="${w - 136}" y="14.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">2024–25 Era-Adj (179.9)</text>
       </svg>`;
   }
 
   // FIGURE 6: Bruins Record by Broadcast Partner
   function renderPartnerChart() {
     const data = CAREER_DATA.partnerSplits;
-    const w = 540, h = 215, padL = 180, padR = 64, padT = 16, padB = 26;
-    const innerW = w - padL - padR, rowH = 42;
+    const w = 540, h = 218, padL = 184, padR = 64, padT = 14, padB = 26;
+    const innerW = w - padL - padR, rowH = 44;
 
     document.getElementById("svg-partner-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${[0, 0.25, 0.5, 0.75]
           .map((v) => {
             const gx = padL + (v / 0.75) * innerW;
-            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : v === 0.5 ? "#999" : C.grid}" stroke-dasharray="${v === 0.5 ? "3,3" : "none"}" />
-                    <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v === 0 ? ".000" : "." + String(Math.round(v * 1000))}</text>`;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : v === 0.5 ? C.muted : C.grid}" stroke-dasharray="${v === 0 ? "none" : v === 0.5 ? "4,3" : "2,3"}" />
+                    <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v === 0 ? ".000" : "." + String(Math.round(v * 1000))}</text>`;
           })
           .join("")}
         ${data
@@ -480,13 +473,13 @@
             const y = padT + i * rowH, bw = (d.ptsPct / 0.75) * innerW;
             const isJE = d.eraGroup.includes("Jack Edwards");
             const rec = d.t > 0 ? `${d.w}-${d.l}-${d.t}T` : `${d.w}-${d.l}-${d.otl}`;
-            return `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isJE ? "700" : "400"}">${d.eraGroup}</text>
-                    <text x="${padL - 8}" y="${y + 28}" text-anchor="end" fill="#666" font-family="${C.font}" font-size="9.5">${rec} (${d.seasons} yrs)</text>
-                    <rect x="${padL}" y="${y + 8}" width="${bw}" height="18" fill="${isJE ? C.goldFill : C.blue}" stroke="${isJE ? C.ink : "none"}" stroke-width="${isJE ? 1 : 0}" />
-                    <text x="${padL + bw + 6}" y="${y + 21}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">${d.ptsPct.toFixed(3)}</text>`;
+            return `${isJE ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
+                    <text x="${padL - 10}" y="${y + 17}" text-anchor="end" fill="${isJE ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isJE ? "700" : "600"}">${d.eraGroup}</text>
+                    <text x="${padL - 10}" y="${y + 30}" text-anchor="end" fill="${C.muted}" font-family="${C.font}" font-size="9.5">${rec} (${d.seasons} yrs)</text>
+                    <rect x="${padL}" y="${y + 11}" width="${bw}" height="18" rx="3" fill="${isJE ? C.goldFill : C.blue}" />
+                    <text x="${padL + bw + 7}" y="${y + 24}" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="700">${d.ptsPct.toFixed(3)}</text>`;
           })
           .join("")}
-        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
       </svg>`;
   }
 
@@ -501,28 +494,27 @@
       { label: "IHL (Reg. Season)", g: 27, a: 69 },
       { label: "IHL Playoffs ('95–96)", g: 11, a: 38 },
     ];
-    const w = 540, rowH = 26, padL = 136, padR = 54, padT = 22, padB = 14;
+    const w = 540, rowH = 28, padL = 138, padR = 58, padT = 24, padB = 12;
     const h = padT + stops.length * rowH + padB, innerW = w - padL - padR;
 
     document.getElementById("svg-playmaker-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="${w - 175}" y="5" width="9" height="9" fill="${C.barDark}" />
-        <text x="${w - 163}" y="13" fill="#333" font-family="${C.font}" font-size="9.5">Goals %</text>
-        <rect x="${w - 108}" y="5" width="9" height="9" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="0.7" />
-        <text x="${w - 96}" y="13" fill="#333" font-family="${C.font}" font-size="9.5">Assists %</text>
+        <rect x="${w - 178}" y="5" width="10" height="10" rx="2" fill="${C.barDark}" />
+        <text x="${w - 164}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">Goals %</text>
+        <rect x="${w - 108}" y="5" width="10" height="10" rx="2" fill="${C.goldFill}" />
+        <text x="${w - 94}" y="13.5" fill="${C.subInk}" font-family="${C.font}" font-size="9.5" font-weight="500">Assists %</text>
         ${stops
           .map((s, i) => {
             const y = padT + i * rowH, tot = s.g + s.a;
             const gPct = s.g / tot, aPct = s.a / tot;
             const gW = gPct * innerW, aW = aPct * innerW;
             return `
-              ${i % 2 === 1 ? `<rect x="0" y="${y}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : ""}
-              <text x="${padL - 8}" y="${y + 16}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5">${s.label}</text>
-              <rect x="${padL}" y="${y + 5}" width="${gW}" height="15" fill="${C.barDark}"><title>${s.label}: ${s.g}G (${Math.round(gPct * 100)}%)</title></rect>
-              <rect x="${padL + gW}" y="${y + 5}" width="${aW}" height="15" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="0.6"><title>${s.label}: ${s.a}A (${Math.round(aPct * 100)}%)</title></rect>
-              <text x="${padL + gW / 2}" y="${y + 15.5}" text-anchor="middle" fill="#fff" font-family="${C.font}" font-size="9" font-weight="700">${Math.round(gPct * 100)}%</text>
-              <text x="${padL + gW + aW / 2}" y="${y + 15.5}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9" font-weight="700">${Math.round(aPct * 100)}%</text>
-              <text x="${padL + innerW + 6}" y="${y + 15.5}" fill="#555" font-family="${C.font}" font-size="9.5">${s.g}G/${s.a}A</text>`;
+              <text x="${padL - 10}" y="${y + 17}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="500">${s.label}</text>
+              <rect x="${padL}" y="${y + 5}" width="${Math.max(gW - 1, 2)}" height="16" rx="3" fill="${C.barDark}"><title>${s.label}: ${s.g}G (${Math.round(gPct * 100)}%)</title></rect>
+              <rect x="${padL + gW + 1}" y="${y + 5}" width="${Math.max(aW - 1, 2)}" height="16" rx="3" fill="${C.goldFill}"><title>${s.label}: ${s.a}A (${Math.round(aPct * 100)}%)</title></rect>
+              <text x="${padL + gW / 2}" y="${y + 16.5}" text-anchor="middle" fill="#ffffff" font-family="${C.font}" font-size="9.5" font-weight="700">${Math.round(gPct * 100)}%</text>
+              <text x="${padL + gW + aW / 2}" y="${y + 16.5}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="700">${Math.round(aPct * 100)}%</text>
+              <text x="${padL + innerW + 8}" y="${y + 16.5}" fill="${C.muted}" font-family="${C.font}" font-size="9.5" font-weight="500">${s.g}G/${s.a}A</text>`;
           })
           .join("")}
       </svg>`;
@@ -531,96 +523,95 @@
   // FIGURE 10: NHL Points by Sweater Number
   function renderSweaterChart() {
     const sweaters = [
-      { num: "#25", team: "Boston Bruins", gp: 177, pts: 113, color: C.goldFill, stroke: C.ink },
-      { num: "#2", team: "Pittsburgh Penguins", gp: 95, pts: 60, color: C.barDark, stroke: "none" },
-      { num: "#4", team: "New Jersey Devils", gp: 96, pts: 45, color: C.blue, stroke: "none" },
-      { num: "#21", team: "Philadelphia Flyers", gp: 3, pts: 2, color: "#777", stroke: "none" },
-      { num: "#9/#10", team: "Winnipeg Jets", gp: 14, pts: 2, color: "#999", stroke: "none" },
+      { num: "#25", team: "Boston Bruins", gp: 177, pts: 113, color: C.goldFill },
+      { num: "#2", team: "Pittsburgh Penguins", gp: 95, pts: 60, color: C.barDark },
+      { num: "#4", team: "New Jersey Devils", gp: 96, pts: 45, color: C.blue },
+      { num: "#21", team: "Philadelphia Flyers", gp: 3, pts: 2, color: C.muted },
+      { num: "#9/#10", team: "Winnipeg Jets", gp: 14, pts: 2, color: C.lightBar },
     ];
-    const w = 540, rowH = 34, padL = 162, padR = 96, padT = 16, padB = 22;
+    const w = 540, rowH = 36, padL = 166, padR = 98, padT = 14, padB = 24;
     const h = padT + sweaters.length * rowH + padB, innerW = w - padL - padR, maxPts = 120;
 
     document.getElementById("svg-sweater-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${sweaters.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${[0, 30, 60, 90, 120]
           .map((v) => {
             const gx = padL + (v / maxPts) * innerW;
-            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                    <text x="${gx}" y="${h - 6}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v} PTS</text>`;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v} PTS</text>`;
           })
           .join("")}
         ${sweaters
           .map((s, i) => {
-            const y = padT + i * rowH, bw = Math.max((s.pts / maxPts) * innerW, 4);
+            const y = padT + i * rowH, bw = Math.max((s.pts / maxPts) * innerW, 5);
             const pct = ((s.pts / 222) * 100).toFixed(1);
+            const isBos = s.num === "#25";
             return `
-              <rect x="8" y="${y + 6}" width="40" height="20" fill="${s.color}" stroke="${s.stroke === "none" ? "#333" : s.stroke}" stroke-width="0.8" />
-              <text x="28" y="${y + 19.5}" text-anchor="middle" fill="${s.color === C.goldFill ? C.ink : "#fff"}" font-family="${C.font}" font-size="10" font-weight="700">${s.num}</text>
-              <text x="56" y="${y + 19.5}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${s.num === "#25" ? "700" : "400"}">${s.team}</text>
-              <rect x="${padL}" y="${y + 8}" width="${bw}" height="16" fill="${s.color}" stroke="${s.stroke}" stroke-width="${s.stroke !== "none" ? 1 : 0}" />
-              <text x="${padL + bw + 6}" y="${y + 19.5}" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="${s.num === "#25" ? "700" : "400"}">${s.pts} PTS (${pct}%)</text>`;
+              ${isBos ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
+              <rect x="8" y="${y + 7}" width="42" height="22" rx="4" fill="${s.color}" />
+              <text x="29" y="${y + 21.5}" text-anchor="middle" fill="${isBos || s.color === C.lightBar ? C.ink : "#ffffff"}" font-family="${C.font}" font-size="10" font-weight="700">${s.num}</text>
+              <text x="58" y="${y + 21.5}" fill="${isBos ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isBos ? "700" : "500"}">${s.team}</text>
+              <rect x="${padL}" y="${y + 10}" width="${bw}" height="16" rx="3" fill="${s.color}" />
+              <text x="${padL + bw + 7}" y="${y + 21.5}" fill="${isBos ? C.ink : C.subInk}" font-family="${C.font}" font-size="10" font-weight="${isBos ? "700" : "600"}">${s.pts} PTS (${pct}%)</text>`;
           })
           .join("")}
-        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
       </svg>`;
   }
 
   // FIGURE 11: 1980s Discipline Benchmark (PTS per PIM)
   function renderDisciplineChart() {
     const bars = [
-      { label: "1980s Avg NHL Forward", sub: "~0.80 PTS/PIM", val: 0.80, color: C.muted, stroke: "none" },
-      { label: "Brickley · Other NHL", sub: "109 PTS / 43 PIM", val: 2.53, color: C.blue, stroke: "none" },
-      { label: "Brickley · NHL Career", sub: "222 PTS / 81 PIM", val: 2.74, color: C.barDark, stroke: "none" },
-      { label: "Brickley · Boston Bruins", sub: "113 PTS / 38 PIM", val: 2.97, color: C.goldFill, stroke: C.ink },
+      { label: "1980s Avg NHL Forward", sub: "~0.80 PTS/PIM", val: 0.80, color: C.lightBar },
+      { label: "Brickley · Other NHL", sub: "109 PTS / 43 PIM", val: 2.53, color: C.blue },
+      { label: "Brickley · NHL Career", sub: "222 PTS / 81 PIM", val: 2.74, color: C.barDark },
+      { label: "Brickley · Boston Bruins", sub: "113 PTS / 38 PIM", val: 2.97, color: C.goldFill },
     ];
-    const w = 540, rowH = 38, padL = 166, padR = 72, padT = 18, padB = 24;
+    const w = 540, rowH = 40, padL = 170, padR = 72, padT = 14, padB = 24;
     const h = padT + bars.length * rowH + padB, innerW = w - padL - padR, maxV = 3.2;
 
     document.getElementById("svg-discipline-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${bars.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${[0, 1, 2, 3]
           .map((v) => {
             const gx = padL + (v / maxV) * innerW;
-            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v}.0</text>`;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v}.0</text>`;
           })
           .join("")}
         ${bars
           .map((b, i) => {
             const y = padT + i * rowH, bw = (b.val / maxV) * innerW;
+            const isBos = i === 3;
             return `
-              <text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${i >= 2 ? "700" : "400"}">${b.label}</text>
-              <text x="${padL - 8}" y="${y + 27}" text-anchor="end" fill="#666" font-family="${C.font}" font-size="9">${b.sub}</text>
-              <rect x="${padL}" y="${y + 8}" width="${bw}" height="17" fill="${b.color}" stroke="${b.stroke}" stroke-width="${b.stroke !== "none" ? 1 : 0}" />
-              <text x="${padL + bw + 6}" y="${y + 20}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">${b.val.toFixed(2)}</text>`;
+              ${isBos ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
+              <text x="${padL - 10}" y="${y + 16}" text-anchor="end" fill="${i >= 2 ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${i >= 2 ? "700" : "500"}">${b.label}</text>
+              <text x="${padL - 10}" y="${y + 29}" text-anchor="end" fill="${C.muted}" font-family="${C.font}" font-size="9">${b.sub}</text>
+              <rect x="${padL}" y="${y + 10}" width="${bw}" height="18" rx="3" fill="${b.color}" />
+              <text x="${padL + bw + 7}" y="${y + 22.5}" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="700">${b.val.toFixed(2)}</text>`;
           })
           .join("")}
-        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
       </svg>`;
   }
 
   // FIGURE 11B: Career NHL Shooting Percentage Benchmark
   function renderShootingChart() {
     const bars = [
-      { label: "NHL Forward Avg", sub: "Historical baseline", val: 11.0, color: C.muted, stroke: "none" },
-      { label: "Alex Ovechkin", sub: "Career NHL S%", val: 12.9, color: C.blue, stroke: "none" },
-      { label: "Sidney Crosby", sub: "Career NHL S%", val: 14.6, color: C.blue, stroke: "none" },
-      { label: "Andy Brickley", sub: "82 G / 484 SOG", val: 16.94, color: C.goldFill, stroke: C.ink },
-      { label: "Wayne Gretzky", sub: "894 G / 5,088 SOG", val: 17.57, color: C.barDark, stroke: "none" },
+      { label: "NHL Forward Avg", sub: "Historical baseline", val: 11.0, color: C.lightBar },
+      { label: "Alex Ovechkin", sub: "Career NHL S%", val: 12.9, color: C.blue },
+      { label: "Sidney Crosby", sub: "Career NHL S%", val: 14.6, color: C.blue },
+      { label: "Andy Brickley", sub: "82 G / 484 SOG", val: 16.94, color: C.goldFill },
+      { label: "Wayne Gretzky", sub: "894 G / 5,088 SOG", val: 17.57, color: C.barDark },
     ];
-    const w = 540, rowH = 34, padL = 148, padR = 76, padT = 16, padB = 22;
+    const w = 540, rowH = 38, padL = 152, padR = 76, padT = 14, padB = 24;
     const h = padT + bars.length * rowH + padB, innerW = w - padL - padR, maxV = 20.0;
 
     document.getElementById("svg-shooting-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${bars.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${[0, 5, 10, 15, 20]
           .map((v) => {
             const gx = padL + (v / maxV) * innerW;
-            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                    <text x="${gx}" y="${h - 6}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v}%</text>`;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${v}%</text>`;
           })
           .join("")}
         ${bars
@@ -628,30 +619,29 @@
             const y = padT + i * rowH, bw = (b.val / maxV) * innerW;
             const isBrick = b.label === "Andy Brickley";
             return `
-              <text x="${padL - 8}" y="${y + 14}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "400"}">${b.label}</text>
-              <text x="${padL - 8}" y="${y + 25}" text-anchor="end" fill="#666" font-family="${C.font}" font-size="9">${b.sub}</text>
-              <rect x="${padL}" y="${y + 7}" width="${bw}" height="16" fill="${b.color}" stroke="${b.stroke}" stroke-width="${b.stroke !== "none" ? 1 : 0}" />
-              <text x="${padL + bw + 6}" y="${y + 18.5}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "600"}">${b.val.toFixed(2)}%</text>`;
+              ${isBrick ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
+              <text x="${padL - 10}" y="${y + 15.5}" text-anchor="end" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "600"}">${b.label}</text>
+              <text x="${padL - 10}" y="${y + 28}" text-anchor="end" fill="${C.muted}" font-family="${C.font}" font-size="9">${b.sub}</text>
+              <rect x="${padL}" y="${y + 9}" width="${bw}" height="18" rx="3" fill="${b.color}" />
+              <text x="${padL + bw + 7}" y="${y + 21.5}" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="11" font-weight="${isBrick ? "700" : "600"}">${b.val.toFixed(2)}%</text>`;
           })
           .join("")}
-        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
       </svg>`;
   }
 
   // FIGURE 12: All-Time Boston Bruins Broadcaster Longevity
   function renderLongevityChart() {
     const data = CAREER_DATA.bruinsBroadcasters;
-    const w = 540, rowH = 26, padL = 144, padR = 112, padT = 14, padB = 22;
+    const w = 1080, rowH = 30, padL = 165, padR = 125, padT = 14, padB = 26;
     const h = padT + data.length * rowH + padB, innerW = w - padL - padR, maxYrs = 46;
 
     document.getElementById("svg-longevity-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${[0, 10, 20, 30, 40]
           .map((v) => {
             const gx = padL + (v / maxYrs) * innerW;
-            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
-                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v} yrs</text>`;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${gx}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="10">${v} yrs</text>`;
           })
           .join("")}
         ${data
@@ -660,14 +650,14 @@
             const isBrick = d.name === "Andy Brickley";
             const fill = isBrick ? C.goldFill : d.role.includes("TV") ? C.barDark : C.blue;
             return `
-              <text x="${padL - 8}" y="${y + 16}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "400"}">${d.name}</text>
-              <rect x="${padL}" y="${y + 5}" width="${bw}" height="14" fill="${fill}" stroke="${isBrick ? C.ink : "none"}" stroke-width="${isBrick ? 1 : 0}">
+              ${isBrick ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
+              <text x="${padL - 12}" y="${y + 19}" text-anchor="end" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="11.5" font-weight="${isBrick ? "700" : "500"}">${d.name}</text>
+              <rect x="${padL}" y="${y + 7}" width="${bw}" height="16" rx="3" fill="${fill}">
                 <title>${d.name} (${d.years}, ${d.role}): ${d.seasons} seasons. ${d.note}</title>
               </rect>
-              <text x="${padL + bw + 6}" y="${y + 15.5}" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="${isBrick ? "700" : "400"}">${d.seasons} yrs (${d.role.split(" ")[0]})</text>`;
+              <text x="${padL + bw + 9}" y="${y + 19}" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="11" font-weight="${isBrick ? "700" : "600"}">${d.seasons} yrs · ${d.role.split(" ")[0]}</text>`;
           })
           .join("")}
-        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
       </svg>`;
   }
 
@@ -697,30 +687,30 @@
     }
 
     const styles = {
-      cup: { bg: C.goldFill, fg: C.ink, border: C.ink },
-      final: { bg: "#e5c063", fg: C.ink, border: "#8a5e00" },
-      pres: { bg: "#d9e6f2", fg: C.ink, border: C.blue },
-      playoffs: { bg: "#2b2b2b", fg: "#ffffff", border: "#111111" },
-      missed: { bg: "#f0f0f0", fg: "#666666", border: "#cccccc" },
-      lockout: { bg: "#ffffff", fg: "#999999", border: "#cccccc" },
+      cup: { bg: "#ffb81c", fg: "#111317", border: "#d99000", dash: "none" },
+      final: { bg: "#fde68a", fg: "#111317", border: "#eab308", dash: "none" },
+      pres: { bg: "#dbeafe", fg: "#1e3a8a", border: "#93c5fd", dash: "none" },
+      playoffs: { bg: "#1e293b", fg: "#f8fafc", border: "#0f172a", dash: "none" },
+      missed: { bg: "#f1f5f9", fg: "#64748b", border: "#cbd5e1", dash: "none" },
+      lockout: { bg: "#ffffff", fg: "#94a3b8", border: "#cbd5e1", dash: "3,2" },
     };
 
-    const cols = 10, tileW = 98, tileH = 44, gap = 6, padL = 16, padT = 28;
+    const cols = 10, tileW = 98, tileH = 46, gap = 7, padL = 12, padT = 30;
     const w = padL * 2 + cols * tileW + (cols - 1) * gap;
     const h = padT + 3 * tileH + 2 * gap + 12;
 
     document.getElementById("svg-heatmap-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="16" y="6" width="11" height="11" fill="${styles.cup.bg}" stroke="${styles.cup.border}" />
-        <text x="31" y="15" fill="#222" font-family="${C.font}" font-size="10" font-weight="700">Stanley Cup ('11)</text>
-        <rect x="135" y="6" width="11" height="11" fill="${styles.final.bg}" stroke="${styles.final.border}" />
-        <text x="150" y="15" fill="#222" font-family="${C.font}" font-size="10">Cup Final ('13, '19)</text>
-        <rect x="260" y="6" width="11" height="11" fill="${styles.pres.bg}" stroke="${styles.pres.border}" />
-        <text x="275" y="15" fill="#222" font-family="${C.font}" font-size="10">Presidents' Trophy ('14, '20, '23)</text>
-        <rect x="445" y="6" width="11" height="11" fill="${styles.playoffs.bg}" />
-        <text x="460" y="15" fill="#222" font-family="${C.font}" font-size="10">Playoffs (21 total)</text>
-        <rect x="565" y="6" width="11" height="11" fill="${styles.missed.bg}" stroke="${styles.missed.border}" />
-        <text x="580" y="15" fill="#222" font-family="${C.font}" font-size="10">Missed Playoffs</text>
+        <rect x="12" y="6" width="12" height="12" rx="3" fill="${styles.cup.bg}" stroke="${styles.cup.border}" />
+        <text x="29" y="15.5" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">Stanley Cup ('11)</text>
+        <rect x="142" y="6" width="12" height="12" rx="3" fill="${styles.final.bg}" stroke="${styles.final.border}" />
+        <text x="159" y="15.5" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="500">Cup Final ('13, '19)</text>
+        <rect x="278" y="6" width="12" height="12" rx="3" fill="${styles.pres.bg}" stroke="${styles.pres.border}" />
+        <text x="295" y="15.5" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="500">Presidents' Trophy ('14, '20, '23)</text>
+        <rect x="478" y="6" width="12" height="12" rx="3" fill="${styles.playoffs.bg}" />
+        <text x="495" y="15.5" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="500">Playoffs (21 total)</text>
+        <rect x="612" y="6" width="12" height="12" rx="3" fill="${styles.missed.bg}" stroke="${styles.missed.border}" />
+        <text x="629" y="15.5" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="500">Missed Playoffs</text>
 
         ${years
           .map((item, idx) => {
@@ -730,10 +720,10 @@
             return `
               <g>
                 <title>${item.tip}</title>
-                <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" fill="${st.bg}" stroke="${st.border}" stroke-width="1" />
-                <text x="${x + 6}" y="${y + 15}" fill="${st.fg}" font-family="${C.font}" font-size="10" font-weight="700">${item.shortYr || item.season}</text>
-                <text x="${x + tileW - 6}" y="${y + 15}" text-anchor="end" fill="${st.fg}" font-family="${C.font}" font-size="9" font-weight="700">${item.badge || item.label}</text>
-                <text x="${x + 6}" y="${y + 33}" fill="${st.fg}" font-family="${C.font}" font-size="10" opacity="0.88">${item.ptsPct ? item.ptsPct + " PTS%" : "Lockout"}</text>
+                <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="6" fill="${st.bg}" stroke="${st.border}" stroke-width="1" stroke-dasharray="${st.dash}" />
+                <text x="${x + 8}" y="${y + 17}" fill="${st.fg}" font-family="${C.font}" font-size="10.5" font-weight="700">${item.shortYr || item.season}</text>
+                <text x="${x + tileW - 8}" y="${y + 17}" text-anchor="end" fill="${st.fg}" font-family="${C.font}" font-size="9" font-weight="700" opacity="0.85">${item.badge || item.label}</text>
+                <text x="${x + 8}" y="${y + 35}" fill="${st.fg}" font-family="${C.font}" font-size="10" opacity="0.82">${item.ptsPct ? item.ptsPct + " PTS%" : "Lockout"}</text>
               </g>`;
           })
           .join("")}
@@ -743,16 +733,16 @@
   // FIGURE 7: 30-Season Bruins Points % Timeline
   function renderBruinsTimeline() {
     const data = CAREER_DATA.bruinsBoothRecord;
-    const w = 1080, h = 225, padL = 44, padR = 22, padT = 26, padB = 30;
+    const w = 1080, h = 232, padL = 44, padR = 22, padT = 28, padB = 30;
     const innerW = w - padL - padR, innerH = h - padT - padB, minY = 0.30, maxY = 0.88;
     const xOf = (i) => padL + (i / (data.length - 1)) * innerW;
     const yOf = (v) => padT + innerH - ((v - minY) / (maxY - minY)) * innerH;
 
     const bands = [
-      { label: "WBZ / UPN 38", start: 0, end: 3.5, fill: "#f4f4f4" },
+      { label: "WBZ / UPN 38", start: 0, end: 3.5, fill: "rgba(148, 163, 184, 0.08)" },
       { label: "NESN · Dale Arnold", start: 3.5, end: 7.5, fill: C.blueTint },
       { label: "NESN · Jack Edwards (19 Seasons · .627 PTS%)", start: 7.5, end: 26.5, fill: C.goldTint },
-      { label: "Judd Sirott", start: 26.5, end: 28, fill: "#f4f4f4" },
+      { label: "Judd Sirott", start: 26.5, end: 28, fill: "rgba(148, 163, 184, 0.08)" },
     ];
     const line = "M " + data.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.ptsPct).toFixed(1)}`).join(" L ");
 
@@ -762,26 +752,25 @@
           .map((b) => {
             const x1 = xOf(Math.max(0, b.start)), x2 = xOf(Math.min(data.length - 1, b.end));
             return `<rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${innerH}" fill="${b.fill}" />
-                    <text x="${(x1 + x2) / 2}" y="${padT - 7}" text-anchor="middle" fill="#333" font-family="${C.font}" font-size="10" font-weight="700">${b.label}</text>`;
+                    <text x="${(x1 + x2) / 2}" y="${padT - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="700">${b.label}</text>`;
           })
           .join("")}
-        <rect x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="none" stroke="${C.grid}" />
         ${[0.4, 0.5, 0.6, 0.7, 0.8]
-          .map((g) => `<line x1="${padL}" y1="${yOf(g)}" x2="${w - padR}" y2="${yOf(g)}" stroke="${g === 0.5 ? "#888" : C.grid}" stroke-dasharray="${g === 0.5 ? "4,3" : "none"}" />
-                       <text x="${padL - 6}" y="${yOf(g) + 3}" text-anchor="end" fill="#555" font-family="${C.font}" font-size="9.5">.${Math.round(g * 1000)}</text>`)
+          .map((g) => `<line x1="${padL}" y1="${yOf(g)}" x2="${w - padR}" y2="${yOf(g)}" stroke="${g === 0.5 ? C.muted : C.grid}" stroke-dasharray="${g === 0.5 ? "4,3" : "2,3"}" />
+                       <text x="${padL - 7}" y="${yOf(g) + 3.5}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">.${Math.round(g * 1000)}</text>`)
           .join("")}
         <line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="${C.axis}" />
-        <path d="${line}" fill="none" stroke="${C.barDark}" stroke-width="2" />
+        <path d="${line}" fill="none" stroke="${C.barDark}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
         ${data
           .map((d, i) => {
             const cx = xOf(i), cy = yOf(d.ptsPct);
             const isHi = d.season === "2010–11" || d.season === "2013–14" || d.season === "2022–23";
-            return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isHi ? 4.8 : 3.2}" fill="${isHi ? C.goldFill : d.madePlayoffs ? C.barDark : "#fff"}" stroke="${C.ink}" stroke-width="1.2">
+            return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isHi ? 5.2 : 3.5}" fill="${isHi ? C.goldFill : d.madePlayoffs ? C.barDark : "#ffffff"}" stroke="${isHi ? C.ink : d.madePlayoffs ? "#ffffff" : C.barDark}" stroke-width="1.4">
                       <title>${d.season} (${d.partner}): ${d.w}-${d.l}-${d.t ? d.t + "T" : d.otl} (${d.ptsPct.toFixed(3)})</title>
                     </circle>
-                    ${d.season === "2010–11" ? `<text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="700">'11 CUP</text>` : ""}
-                    ${d.season === "2022–23" ? `<text x="${cx - 12}" y="${cy - 9}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="700">65W (.823)</text>` : ""}
-                    ${i % 3 === 0 || i === data.length - 1 ? `<text x="${cx}" y="${h - 9}" text-anchor="middle" fill="#444" font-family="${C.font}" font-size="9.5">${d.season.slice(0, 4)}</text>` : ""}`;
+                    ${d.season === "2010–11" ? `<text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="700">'11 CUP</text>` : ""}
+                    ${d.season === "2022–23" ? `<text x="${cx - 14}" y="${cy - 10}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="700">65W (.823)</text>` : ""}
+                    ${i % 3 === 0 || i === data.length - 1 ? `<text x="${cx}" y="${h - 9}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${d.season.slice(0, 4)}</text>` : ""}`;
           })
           .join("")}
       </svg>`;
@@ -789,7 +778,7 @@
 
   // FIGURE 8: Cumulative Trajectory
   function renderTimeSeries() {
-    const w = 1080, h = 200, padL = 48, padR = 24, padT = 18, padB = 30;
+    const w = 1080, h = 205, padL = 48, padR = 24, padT = 18, padB = 30;
     const innerW = w - padL - padR, innerH = h - padT - padB;
     let series = [], strokeColor = C.barDark, fillTint = C.goldTint, unit = "PTS";
 
@@ -813,19 +802,18 @@
 
     document.getElementById("svg-timeseries-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        <rect x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="#fcfcfc" stroke="${C.grid}" />
         ${[0, 0.25, 0.5, 0.75, 1]
           .map((g) => {
             const gy = padT + innerH - g * innerH;
-            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" />
-                    <text x="${padL - 7}" y="${gy + 3}" text-anchor="end" fill="#555" font-family="${C.font}" font-size="9.5">${Math.round(g * maxV).toLocaleString()}</text>`;
+            return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${g === 0 ? C.axis : C.grid}" stroke-dasharray="${g === 0 ? "none" : "2,3"}" />
+                    <text x="${padL - 8}" y="${gy + 3.5}" text-anchor="end" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${Math.round(g * maxV).toLocaleString()}</text>`;
           })
           .join("")}
         <path d="${area}" fill="${fillTint}" />
-        <path d="${line}" fill="none" stroke="${strokeColor}" stroke-width="2" />
+        <path d="${line}" fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
         ${coords
-          .map((c, i) => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="${strokeColor}"><title>${c.label}: +${c.inc} ${unit} (${c.val.toLocaleString()} total)</title></circle>
-                          ${i % step === 0 || i === coords.length - 1 ? `<text x="${c.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#444" font-family="${C.font}" font-size="9.5">${c.label}</text>` : ""}`)
+          .map((c, i) => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="${strokeColor}" stroke="#ffffff" stroke-width="1.3"><title>${c.label}: +${c.inc} ${unit} (${c.val.toLocaleString()} total)</title></circle>
+                          ${i % step === 0 || i === coords.length - 1 ? `<text x="${c.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${c.label}</text>` : ""}`)
           .join("")}
       </svg>`;
   }
@@ -836,7 +824,7 @@
       { scope: "playing", label: "Amateur & NCAA", start: 1974, end: 1982, text: "Melrose High → UNH Wildcats (All-American)", color: C.blue, darkText: false },
       { scope: "playing", label: "NHL Playing", start: 1982, end: 1994, text: "PHI · PIT (Lemieux) · NJD · BOS (Bourque/Neely) · WPG (Selänne)", color: C.barDark, darkText: false },
       { scope: "playing", label: "AHL / IHL Pro", start: 1982, end: 1996, text: "Mariners · Hawks · Denver/Utah Grizzlies (2× Turner Cup)", color: "#5b7a9e", darkText: false },
-      { scope: "broadcast", label: "WBZ / UPN 38", start: 1996, end: 2000, text: "Bruins Radio & Regional TV", color: "#888888", darkText: false },
+      { scope: "broadcast", label: "WBZ / UPN 38", start: 1996, end: 2000, text: "Bruins Radio & Regional TV", color: C.muted, darkText: false },
       { scope: "broadcast", label: "NESN & NBC Booth", start: 2000, end: 2026, text: "26+ Seasons Lead Color Analyst · 2011 Cup · 2018 Emmy", color: C.goldFill, darkText: true },
     ];
     const tracks = allTracks.filter((t) => state.careerMode === "all" || t.scope === state.careerMode);
@@ -848,25 +836,24 @@
       ? [1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024, 2026]
       : [1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
 
-    const w = 1080, padL = 135, padR = 24, padT = 12, rowH = 30, padB = 26;
+    const w = 1080, padL = 138, padR = 24, padT = 12, rowH = 34, padB = 26;
     const h = padT + tracks.length * rowH + padB, innerW = w - padL - padR;
     const xOf = (yr) => padL + ((yr - minYr) / (maxYr - minYr)) * innerW;
 
     document.getElementById("svg-gantt-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
-        ${tracks.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
         ${ticks
-          .map((yr) => `<line x1="${xOf(yr)}" y1="${padT}" x2="${xOf(yr)}" y2="${h - padB}" stroke="${C.grid}" />
-                        <text x="${xOf(yr)}" y="${h - 8}" text-anchor="middle" fill="#444" font-family="${C.font}" font-size="9.5">${yr}</text>`)
+          .map((yr) => `<line x1="${xOf(yr)}" y1="${padT}" x2="${xOf(yr)}" y2="${h - padB}" stroke="${C.grid}" stroke-dasharray="2,3" />
+                        <text x="${xOf(yr)}" y="${h - 8}" text-anchor="middle" fill="${C.subInk}" font-family="${C.font}" font-size="9.5">${yr}</text>`)
           .join("")}
         ${tracks
           .map((t, i) => {
             const y = padT + i * rowH, x1 = xOf(t.start), x2 = xOf(t.end), barW = x2 - x1;
             const inside = barW > 340;
-            const textFill = inside ? (t.darkText ? C.ink : "#ffffff") : C.ink;
-            return `<text x="${padL - 8}" y="${y + 18}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">${t.label}</text>
-                    <rect x="${x1}" y="${y + 6}" width="${barW}" height="17" fill="${t.color}" stroke="${t.darkText ? C.ink : "none"}" stroke-width="${t.darkText ? 1 : 0}" />
-                    <text x="${inside ? x1 + 8 : x2 + 8}" y="${y + 18}" fill="${textFill}" font-family="${C.font}" font-size="10" font-weight="${inside && t.darkText ? "700" : "400"}">${t.text}</text>`;
+            const textFill = inside ? (t.darkText ? C.ink : "#ffffff") : C.subInk;
+            return `<text x="${padL - 10}" y="${y + 21}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="600">${t.label}</text>
+                    <rect x="${x1}" y="${y + 6}" width="${barW}" height="21" rx="4" fill="${t.color}" />
+                    <text x="${inside ? x1 + 10 : x2 + 10}" y="${y + 20}" fill="${textFill}" font-family="${C.font}" font-size="10.5" font-weight="${inside && t.darkText ? "700" : "500"}">${t.text}</text>`;
           })
           .join("")}
         <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />

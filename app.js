@@ -444,6 +444,219 @@
       </svg>`;
   }
 
+  // FIGURE 9: Playmaker Evolution (100% Stacked Goals vs Assists by Stop)
+  function renderPlaymakerChart() {
+    const stops = [
+      { label: "UNH (NCAA)", g: 68, a: 69 },
+      { label: "Pittsburgh (NHL)", g: 25, a: 35 },
+      { label: "New Jersey (NHL)", g: 19, a: 26 },
+      { label: "AHL (Reg. Season)", g: 105, a: 198 },
+      { label: "Boston (NHL)", g: 37, a: 76 },
+      { label: "IHL (Reg. Season)", g: 27, a: 69 },
+      { label: "IHL Playoffs ('95–96)", g: 11, a: 38 },
+    ];
+    const w = 540, rowH = 26, padL = 136, padR = 54, padT = 22, padB = 14;
+    const h = padT + stops.length * rowH + padB, innerW = w - padL - padR;
+
+    document.getElementById("svg-playmaker-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        <rect x="${w - 175}" y="5" width="9" height="9" fill="${C.barDark}" />
+        <text x="${w - 163}" y="13" fill="#333" font-family="${C.font}" font-size="9.5">Goals %</text>
+        <rect x="${w - 108}" y="5" width="9" height="9" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="0.7" />
+        <text x="${w - 96}" y="13" fill="#333" font-family="${C.font}" font-size="9.5">Assists %</text>
+        ${stops
+          .map((s, i) => {
+            const y = padT + i * rowH, tot = s.g + s.a;
+            const gPct = s.g / tot, aPct = s.a / tot;
+            const gW = gPct * innerW, aW = aPct * innerW;
+            return `
+              ${i % 2 === 1 ? `<rect x="0" y="${y}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : ""}
+              <text x="${padL - 8}" y="${y + 16}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5">${s.label}</text>
+              <rect x="${padL}" y="${y + 5}" width="${gW}" height="15" fill="${C.barDark}"><title>${s.label}: ${s.g}G (${Math.round(gPct * 100)}%)</title></rect>
+              <rect x="${padL + gW}" y="${y + 5}" width="${aW}" height="15" fill="${C.goldFill}" stroke="${C.ink}" stroke-width="0.6"><title>${s.label}: ${s.a}A (${Math.round(aPct * 100)}%)</title></rect>
+              <text x="${padL + gW / 2}" y="${y + 15.5}" text-anchor="middle" fill="#fff" font-family="${C.font}" font-size="9" font-weight="700">${Math.round(gPct * 100)}%</text>
+              <text x="${padL + gW + aW / 2}" y="${y + 15.5}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="9" font-weight="700">${Math.round(aPct * 100)}%</text>
+              <text x="${padL + innerW + 6}" y="${y + 15.5}" fill="#555" font-family="${C.font}" font-size="9.5">${s.g}G/${s.a}A</text>`;
+          })
+          .join("")}
+      </svg>`;
+  }
+
+  // FIGURE 10: NHL Points by Sweater Number
+  function renderSweaterChart() {
+    const sweaters = [
+      { num: "#25", team: "Boston Bruins", gp: 177, pts: 113, color: C.goldFill, stroke: C.ink },
+      { num: "#2", team: "Pittsburgh Penguins", gp: 95, pts: 60, color: C.barDark, stroke: "none" },
+      { num: "#4", team: "New Jersey Devils", gp: 96, pts: 45, color: C.blue, stroke: "none" },
+      { num: "#21", team: "Philadelphia Flyers", gp: 3, pts: 2, color: "#777", stroke: "none" },
+      { num: "#9/#10", team: "Winnipeg Jets", gp: 14, pts: 2, color: "#999", stroke: "none" },
+    ];
+    const w = 540, rowH = 34, padL = 162, padR = 96, padT = 16, padB = 22;
+    const h = padT + sweaters.length * rowH + padB, innerW = w - padL - padR, maxPts = 120;
+
+    document.getElementById("svg-sweater-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        ${sweaters.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
+        ${[0, 30, 60, 90, 120]
+          .map((v) => {
+            const gx = padL + (v / maxPts) * innerW;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
+                    <text x="${gx}" y="${h - 6}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v} PTS</text>`;
+          })
+          .join("")}
+        ${sweaters
+          .map((s, i) => {
+            const y = padT + i * rowH, bw = Math.max((s.pts / maxPts) * innerW, 4);
+            const pct = ((s.pts / 222) * 100).toFixed(1);
+            return `
+              <rect x="8" y="${y + 6}" width="40" height="20" fill="${s.color}" stroke="${s.stroke === "none" ? "#333" : s.stroke}" stroke-width="0.8" />
+              <text x="28" y="${y + 19.5}" text-anchor="middle" fill="${s.color === C.goldFill ? C.ink : "#fff"}" font-family="${C.font}" font-size="10" font-weight="700">${s.num}</text>
+              <text x="56" y="${y + 19.5}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${s.num === "#25" ? "700" : "400"}">${s.team}</text>
+              <rect x="${padL}" y="${y + 8}" width="${bw}" height="16" fill="${s.color}" stroke="${s.stroke}" stroke-width="${s.stroke !== "none" ? 1 : 0}" />
+              <text x="${padL + bw + 6}" y="${y + 19.5}" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="${s.num === "#25" ? "700" : "400"}">${s.pts} PTS (${pct}%)</text>`;
+          })
+          .join("")}
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
+      </svg>`;
+  }
+
+  // FIGURE 11: 1980s Discipline Benchmark (PTS per PIM)
+  function renderDisciplineChart() {
+    const bars = [
+      { label: "1980s Avg NHL Forward", sub: "~0.80 PTS/PIM", val: 0.80, color: C.muted, stroke: "none" },
+      { label: "Brickley · Other NHL", sub: "109 PTS / 43 PIM", val: 2.53, color: C.blue, stroke: "none" },
+      { label: "Brickley · NHL Career", sub: "222 PTS / 81 PIM", val: 2.74, color: C.barDark, stroke: "none" },
+      { label: "Brickley · Boston Bruins", sub: "113 PTS / 38 PIM", val: 2.97, color: C.goldFill, stroke: C.ink },
+    ];
+    const w = 540, rowH = 38, padL = 166, padR = 72, padT = 18, padB = 24;
+    const h = padT + bars.length * rowH + padB, innerW = w - padL - padR, maxV = 3.2;
+
+    document.getElementById("svg-discipline-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        ${bars.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
+        ${[0, 1, 2, 3]
+          .map((v) => {
+            const gx = padL + (v / maxV) * innerW;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
+                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v}.0</text>`;
+          })
+          .join("")}
+        ${bars
+          .map((b, i) => {
+            const y = padT + i * rowH, bw = (b.val / maxV) * innerW;
+            return `
+              <text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${i >= 2 ? "700" : "400"}">${b.label}</text>
+              <text x="${padL - 8}" y="${y + 27}" text-anchor="end" fill="#666" font-family="${C.font}" font-size="9">${b.sub}</text>
+              <rect x="${padL}" y="${y + 8}" width="${bw}" height="17" fill="${b.color}" stroke="${b.stroke}" stroke-width="${b.stroke !== "none" ? 1 : 0}" />
+              <text x="${padL + bw + 6}" y="${y + 20}" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">${b.val.toFixed(2)}</text>`;
+          })
+          .join("")}
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
+      </svg>`;
+  }
+
+  // FIGURE 12: All-Time Boston Bruins Broadcaster Longevity
+  function renderLongevityChart() {
+    const data = CAREER_DATA.bruinsBroadcasters;
+    const w = 540, rowH = 26, padL = 144, padR = 112, padT = 14, padB = 22;
+    const h = padT + data.length * rowH + padB, innerW = w - padL - padR, maxYrs = 46;
+
+    document.getElementById("svg-longevity-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        ${data.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
+        ${[0, 10, 20, 30, 40]
+          .map((v) => {
+            const gx = padL + (v / maxYrs) * innerW;
+            return `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${v === 0 ? C.axis : C.grid}" />
+                    <text x="${gx}" y="${h - 7}" text-anchor="middle" fill="#555" font-family="${C.font}" font-size="9">${v} yrs</text>`;
+          })
+          .join("")}
+        ${data
+          .map((d, i) => {
+            const y = padT + i * rowH, bw = (d.seasons / maxYrs) * innerW;
+            const isBrick = d.name === "Andy Brickley";
+            const fill = isBrick ? C.goldFill : d.role.includes("TV") ? C.barDark : C.blue;
+            return `
+              <text x="${padL - 8}" y="${y + 16}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "400"}">${d.name}</text>
+              <rect x="${padL}" y="${y + 5}" width="${bw}" height="14" fill="${fill}" stroke="${isBrick ? C.ink : "none"}" stroke-width="${isBrick ? 1 : 0}">
+                <title>${d.name} (${d.years}, ${d.role}): ${d.seasons} seasons. ${d.note}</title>
+              </rect>
+              <text x="${padL + bw + 6}" y="${y + 15.5}" fill="${C.ink}" font-family="${C.font}" font-size="9.5" font-weight="${isBrick ? "700" : "400"}">${d.seasons} yrs (${d.role.split(" ")[0]})</text>`;
+          })
+          .join("")}
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${C.axis}" />
+      </svg>`;
+  }
+
+  // FIGURE 13: 30-Season Bruins Booth Calendar Heatmap (1996–2026)
+  function renderHeatmapChart() {
+    const map = new Map(CAREER_DATA.bruinsBoothRecord.map((r) => [r.startYear, r]));
+    const years = [];
+    for (let yr = 1996; yr <= 2025; yr++) {
+      if (yr === 2004) {
+        years.push({ season: "2004–05", status: "lockout", label: "LO", tip: "2004–05: NHL Lockout (Season Cancelled)" });
+        continue;
+      }
+      const r = map.get(yr);
+      let status = r.madePlayoffs ? "playoffs" : "missed";
+      let badge = r.madePlayoffs ? "PO" : "—";
+      if (r.season === "2010–11") { status = "cup"; badge = "CUP"; }
+      else if (r.season === "2012–13" || r.season === "2018–19") { status = "final"; badge = "SCF"; }
+      else if (r.season === "2013–14" || r.season === "2019–20" || r.season === "2022–23") { status = "pres"; badge = "PRES"; }
+      years.push({
+        season: r.season,
+        shortYr: `'${String(yr).slice(2)}–${String(yr + 1).slice(2)}`,
+        status,
+        badge,
+        ptsPct: r.ptsPct.toFixed(3),
+        tip: `${r.season} (${r.partner}): ${r.w}-${r.l}-${r.t ? r.t + "T" : r.otl} (${r.pts} PTS, ${r.ptsPct.toFixed(3)})${r.note ? " — " + r.note : ""}`,
+      });
+    }
+
+    const styles = {
+      cup: { bg: C.goldFill, fg: C.ink, border: C.ink },
+      final: { bg: "#e5c063", fg: C.ink, border: "#8a5e00" },
+      pres: { bg: "#d9e6f2", fg: C.ink, border: C.blue },
+      playoffs: { bg: "#2b2b2b", fg: "#ffffff", border: "#111111" },
+      missed: { bg: "#f0f0f0", fg: "#666666", border: "#cccccc" },
+      lockout: { bg: "#ffffff", fg: "#999999", border: "#cccccc" },
+    };
+
+    const cols = 10, tileW = 98, tileH = 44, gap = 6, padL = 16, padT = 28;
+    const w = padL * 2 + cols * tileW + (cols - 1) * gap;
+    const h = padT + 3 * tileH + 2 * gap + 12;
+
+    document.getElementById("svg-heatmap-chart").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        <rect x="16" y="6" width="11" height="11" fill="${styles.cup.bg}" stroke="${styles.cup.border}" />
+        <text x="31" y="15" fill="#222" font-family="${C.font}" font-size="10" font-weight="700">Stanley Cup ('11)</text>
+        <rect x="135" y="6" width="11" height="11" fill="${styles.final.bg}" stroke="${styles.final.border}" />
+        <text x="150" y="15" fill="#222" font-family="${C.font}" font-size="10">Cup Final ('13, '19)</text>
+        <rect x="260" y="6" width="11" height="11" fill="${styles.pres.bg}" stroke="${styles.pres.border}" />
+        <text x="275" y="15" fill="#222" font-family="${C.font}" font-size="10">Presidents' Trophy ('14, '20, '23)</text>
+        <rect x="445" y="6" width="11" height="11" fill="${styles.playoffs.bg}" />
+        <text x="460" y="15" fill="#222" font-family="${C.font}" font-size="10">Playoffs (21 total)</text>
+        <rect x="565" y="6" width="11" height="11" fill="${styles.missed.bg}" stroke="${styles.missed.border}" />
+        <text x="580" y="15" fill="#222" font-family="${C.font}" font-size="10">Missed Playoffs</text>
+
+        ${years
+          .map((item, idx) => {
+            const col = idx % cols, row = Math.floor(idx / cols);
+            const x = padL + col * (tileW + gap), y = padT + row * (tileH + gap);
+            const st = styles[item.status];
+            return `
+              <g>
+                <title>${item.tip}</title>
+                <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" fill="${st.bg}" stroke="${st.border}" stroke-width="1" />
+                <text x="${x + 6}" y="${y + 15}" fill="${st.fg}" font-family="${C.font}" font-size="10" font-weight="700">${item.shortYr || item.season}</text>
+                <text x="${x + tileW - 6}" y="${y + 15}" text-anchor="end" fill="${st.fg}" font-family="${C.font}" font-size="9" font-weight="700">${item.badge || item.label}</text>
+                <text x="${x + 6}" y="${y + 33}" fill="${st.fg}" font-family="${C.font}" font-size="10" opacity="0.88">${item.ptsPct ? item.ptsPct + " PTS%" : "Lockout"}</text>
+              </g>`;
+          })
+          .join("")}
+      </svg>`;
+  }
+
   // FIGURE 7: 30-Season Bruins Points % Timeline
   function renderBruinsTimeline() {
     const data = CAREER_DATA.bruinsBoothRecord;
@@ -870,6 +1083,11 @@
   renderSplitsChart();
   renderEraChart();
   renderPartnerChart();
+  renderPlaymakerChart();
+  renderSweaterChart();
+  renderDisciplineChart();
+  renderLongevityChart();
+  renderHeatmapChart();
   renderBruinsTimeline();
   renderTimeSeries();
   renderGantt();

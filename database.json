@@ -2511,5 +2511,70 @@
       "era": "2018\u2013Present",
       "highlights": "Defenseman who signed with and played in the NHL for the Los Angeles Kings before continuing his pro career in Europe."
     }
+  ],
+  "bruinsBroadcasters": [
+    {
+      "id": "bb-cusick",
+      "name": "Fred Cusick",
+      "role": "Radio / TV PBP",
+      "years": "1952\u20132002",
+      "seasons": 44,
+      "bruinsGp": 0,
+      "note": "Hockey Hall of Fame (1984) \u00b7 #1 all-time Bruins seasons"
+    },
+    {
+      "id": "bb-brick",
+      "name": "Andy Brickley",
+      "role": "TV Color (1 yr Radio)",
+      "years": "1996\u2013Present",
+      "seasons": 30,
+      "bruinsGp": 187,
+      "note": "#1 all-time Bruins TV color analyst (29 TV yrs) \u00b7 187 Bruins NHL GP"
+    },
+    {
+      "id": "bb-wilson",
+      "name": "Bob Wilson",
+      "role": "Radio PBP",
+      "years": "1964\u20131994",
+      "seasons": 29,
+      "bruinsGp": 0,
+      "note": "Hockey Hall of Fame (1987) \u00b7 Voice of 1970 & 1972 Cups"
+    },
+    {
+      "id": "bb-beers",
+      "name": "Bob Beers",
+      "role": "Radio Color",
+      "years": "1997\u2013Present",
+      "seasons": 29,
+      "bruinsGp": 57,
+      "note": "Longtime 98.5 Radio analyst \u00b7 Also drafted #210 overall (1985)"
+    },
+    {
+      "id": "bb-edwards",
+      "name": "Jack Edwards",
+      "role": "TV PBP",
+      "years": "2005\u20132024",
+      "seasons": 19,
+      "bruinsGp": 0,
+      "note": "NESN play-by-play voice alongside Brickley for 19 seasons"
+    },
+    {
+      "id": "bb-peirson",
+      "name": "Johnny Peirson",
+      "role": "TV Color",
+      "years": "1969\u20131988",
+      "seasons": 19,
+      "bruinsGp": 545,
+      "note": "Former Bruins forward \u00b7 Longtime WSBK-TV color analyst"
+    },
+    {
+      "id": "bb-sanderson",
+      "name": "Derek Sanderson",
+      "role": "TV Color",
+      "years": "1990\u20131997",
+      "seasons": 7,
+      "bruinsGp": 467,
+      "note": "2\u00d7 Stanley Cup Champion \u00b7 WSBK-TV / NESN color analyst"
+    }
   ]
 }

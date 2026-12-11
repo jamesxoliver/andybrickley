@@ -48,6 +48,7 @@ DROP TABLE IF EXISTS data_provenance;
 DROP TABLE IF EXISTS media_credits;
 DROP TABLE IF EXISTS on_course_guests;
 DROP TABLE IF EXISTS family_lineage;
+DROP TABLE IF EXISTS bruins_broadcasters;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -212,6 +213,16 @@ CREATE TABLE family_lineage (
   sport TEXT NOT NULL,
   era TEXT NOT NULL,
   highlights TEXT NOT NULL
+);
+
+CREATE TABLE bruins_broadcasters (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  years TEXT NOT NULL,
+  seasons INTEGER NOT NULL,
+  bruins_nhl_gp INTEGER NOT NULL,
+  note TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS
@@ -494,6 +505,16 @@ FAMILY_LINEAGE = [
     ("fam-daniel", "Daniel Brickley", "Nephew / Cousin", "Hockey (MSU / NHL)", "2018–Present", "Defenseman who signed with and played in the NHL for the Los Angeles Kings before continuing his pro career in Europe."),
 ]
 
+BRUINS_BROADCASTERS = [
+    ("bb-cusick", "Fred Cusick", "Radio / TV PBP", "1952–2002", 44, 0, "Hockey Hall of Fame (1984) · #1 all-time Bruins seasons"),
+    ("bb-brick", "Andy Brickley", "TV Color (1 yr Radio)", "1996–Present", 30, 187, "#1 all-time Bruins TV color analyst (29 TV yrs) · 187 Bruins NHL GP"),
+    ("bb-wilson", "Bob Wilson", "Radio PBP", "1964–1994", 29, 0, "Hockey Hall of Fame (1987) · Voice of 1970 & 1972 Cups"),
+    ("bb-beers", "Bob Beers", "Radio Color", "1997–Present", 29, 57, "Longtime 98.5 Radio analyst · Also drafted #210 overall (1985)"),
+    ("bb-edwards", "Jack Edwards", "TV PBP", "2005–2024", 19, 0, "NESN play-by-play voice alongside Brickley for 19 seasons"),
+    ("bb-peirson", "Johnny Peirson", "TV Color", "1969–1988", 19, 545, "Former Bruins forward · Longtime WSBK-TV color analyst"),
+    ("bb-sanderson", "Derek Sanderson", "TV Color", "1990–1997", 7, 467, "2× Stanley Cup Champion · WSBK-TV / NESN color analyst"),
+]
+
 
 def main():
     if DB_PATH.exists():
@@ -592,6 +613,8 @@ def main():
         conn.execute("INSERT INTO on_course_guests VALUES (?,?,?,?,?,?)", r)
     for r in FAMILY_LINEAGE:
         conn.execute("INSERT INTO family_lineage VALUES (?,?,?,?,?,?)", r)
+    for r in BRUINS_BROADCASTERS:
+        conn.execute("INSERT INTO bruins_broadcasters VALUES (?,?,?,?,?,?,?)", r)
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -822,6 +845,10 @@ def main():
         "familyLineage": [
             {"id": r[0], "name": r[1], "relation": r[2], "sport": r[3], "era": r[4], "highlights": r[5]}
             for r in FAMILY_LINEAGE
+        ],
+        "bruinsBroadcasters": [
+            {"id": r[0], "name": r[1], "role": r[2], "years": r[3], "seasons": r[4], "bruinsGp": r[5], "note": r[6]}
+            for r in BRUINS_BROADCASTERS
         ],
     }
 

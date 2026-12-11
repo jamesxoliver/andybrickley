@@ -20,6 +20,7 @@ DROP TABLE IF EXISTS data_provenance;
 DROP TABLE IF EXISTS media_credits;
 DROP TABLE IF EXISTS on_course_guests;
 DROP TABLE IF EXISTS family_lineage;
+DROP TABLE IF EXISTS bruins_broadcasters;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -184,6 +185,16 @@ CREATE TABLE family_lineage (
   sport TEXT NOT NULL,
   era TEXT NOT NULL,
   highlights TEXT NOT NULL
+);
+
+CREATE TABLE bruins_broadcasters (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  years TEXT NOT NULL,
+  seasons INTEGER NOT NULL,
+  bruins_nhl_gp INTEGER NOT NULL,
+  note TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS

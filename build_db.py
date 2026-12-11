@@ -449,6 +449,7 @@ AMATEUR_ROOTS = [
     ("root-peewee", "1974", "Youth Hockey", "Quebec International Pee-Wee Tournament", "Quebec City, QC", "Competed on hockey's premier international youth stage."),
     ("root-melrose", "1975–1979", "High School", "Melrose High School", "Melrose, MA", "Multi-sport standout in hockey & baseball; baseball captain and Middlesex League / D1 North All-Star. Inducted into Melrose High Athletics Hall of Fame (1988)."),
     ("root-unh", "1979–1982", "NCAA Division I", "University of New Hampshire (UNH)", "Durham, NH", "Arrived as an unrecruited D1 walk-on under Charlie Holt. Recorded 68G, 69A, 137 PTS in 93 GP (1.473 P/GP), led UNH to the 1982 Frozen Four, earned First-Team All-American & Hobey Baker Finalist honors, and 1998 UNH Hall of Fame enshrinement."),
+    ("root-baseball", "1980s", "Semi-Pro Baseball", "Augustine A's / Melrose Rams (Intercity League)", "Greater Boston, MA", "Continued playing high-level summer baseball during his early pro hockey career, helping the Augustine A's win 5 Intercity League championships in 7 years (individual box scores unarchived online)."),
 ]
 
 HONORS = [
@@ -532,7 +533,8 @@ ON_COURSE_GUESTS = [
 
 FAMILY_LINEAGE = [
     ("fam-charlie", "Charlie Brickley", "Great-Uncle", "Football (Harvard / NFL)", "1911–1921", "2× Consensus All-American & 2× National Champion at Harvard (1912–13); famously beat Yale 15–5 with 5 field goals in 1913; coached Boston College (1916–17) & the 1921 NFL New York Brickley Giants; Harvard Varsity Club HOF."),
-    ("fam-andy", "Andy Brickley", "Subject", "Hockey (UNH / NHL / NESN)", "1979–Present", "UNH Walk-On All-American, 385 NHL GP (#3 all-time in PTS among #210 picks), 2× IHL Turner Cup Champion, 30 seasons in the Bruins booth, 2018 New England Emmy Winner, regular Boston Bruins Alumni charity skater."),
+    ("fam-george", "George Brickley", "Grandfather", "MLB & NFL (A's / Tigers / Giants)", "1913–1921", "Played Major League Baseball for the 1913 Philadelphia Athletics (5 G, 13 PA, 2 H incl. 1 triple, .167 BA, 0 errors) and played in the inaugural 1920 NFL (APFA) season for the Cleveland Tigers & 1921 NY Brickley Giants."),
+    ("fam-andy", "Andy Brickley", "Subject", "Hockey & Baseball (UNH / NHL / NESN)", "1979–Present", "UNH Walk-On All-American, 385 NHL GP (#3 all-time in PTS among #210 picks), 2× IHL Turner Cup Champion, 5× Intercity League baseball champion (Augustine A's), 30 seasons in the Bruins booth, 2018 New England Emmy Winner."),
     ("fam-connor", "Connor Brickley", "Nephew / Cousin", "Hockey (UVM / NHL)", "2010–2020", "Drafted 50th overall (2nd round) by the Florida Panthers in 2010; played in the NHL for the Florida Panthers and New York Rangers."),
     ("fam-daniel", "Daniel Brickley", "Nephew / Cousin", "Hockey (MSU / NHL)", "2018–Present", "Defenseman who signed with and played in the NHL for the Los Angeles Kings before continuing his pro career in Europe."),
 ]

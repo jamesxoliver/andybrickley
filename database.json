@@ -2216,6 +2216,14 @@
       "organization": "University of New Hampshire (UNH)",
       "location": "Durham, NH",
       "details": "Arrived as an unrecruited D1 walk-on under Charlie Holt. Recorded 68G, 69A, 137 PTS in 93 GP (1.473 P/GP), led UNH to the 1982 Frozen Four, earned First-Team All-American & Hobey Baker Finalist honors, and 1998 UNH Hall of Fame enshrinement."
+    },
+    {
+      "id": "root-baseball",
+      "years": "1980s",
+      "level": "Semi-Pro Baseball",
+      "organization": "Augustine A's / Melrose Rams (Intercity League)",
+      "location": "Greater Boston, MA",
+      "details": "Continued playing high-level summer baseball during his early pro hockey career, helping the Augustine A's win 5 Intercity League championships in 7 years (individual box scores unarchived online)."
     }
   ],
   "honors": [
@@ -2552,12 +2560,20 @@
       "highlights": "2\u00d7 Consensus All-American & 2\u00d7 National Champion at Harvard (1912\u201313); famously beat Yale 15\u20135 with 5 field goals in 1913; coached Boston College (1916\u201317) & the 1921 NFL New York Brickley Giants; Harvard Varsity Club HOF."
     },
     {
+      "id": "fam-george",
+      "name": "George Brickley",
+      "relation": "Grandfather",
+      "sport": "MLB & NFL (A's / Tigers / Giants)",
+      "era": "1913\u20131921",
+      "highlights": "Played Major League Baseball for the 1913 Philadelphia Athletics (5 G, 13 PA, 2 H incl. 1 triple, .167 BA, 0 errors) and played in the inaugural 1920 NFL (APFA) season for the Cleveland Tigers & 1921 NY Brickley Giants."
+    },
+    {
       "id": "fam-andy",
       "name": "Andy Brickley",
       "relation": "Subject",
-      "sport": "Hockey (UNH / NHL / NESN)",
+      "sport": "Hockey & Baseball (UNH / NHL / NESN)",
       "era": "1979\u2013Present",
-      "highlights": "UNH Walk-On All-American, 385 NHL GP (#3 all-time in PTS among #210 picks), 2\u00d7 IHL Turner Cup Champion, 30 seasons in the Bruins booth, 2018 New England Emmy Winner, regular Boston Bruins Alumni charity skater."
+      "highlights": "UNH Walk-On All-American, 385 NHL GP (#3 all-time in PTS among #210 picks), 2\u00d7 IHL Turner Cup Champion, 5\u00d7 Intercity League baseball champion (Augustine A's), 30 seasons in the Bruins booth, 2018 New England Emmy Winner."
     },
     {
       "id": "fam-connor",

@@ -73,7 +73,7 @@
   // 2. Crisp 1-Line Highlights (no paragraph walls — tailored to active careerMode)
   function renderNotes() {
     const playingItems = [
-      "<strong>#1 U.S.-born “Mr. Irrelevant” in NHL history</strong> (222 PTS) — held the all-time NHL last-pick scoring record for ~20 years, and still ranks #3 all-time among both #210 picks and literal final picks.",
+      "<strong>#1 U.S.-born “Mr. Irrelevant” in NHL history</strong> (222 PTS; 1 of only 2 American final picks ever to play in the NHL) — #3 all-time among #210 picks and #3 in the modern Entry Draft era (1979–Present).",
       "<strong>16.94% career NHL shooting percentage</strong> (82 goals on 484 shots — 1 goal every 5.9 shots, within 0.63% of Wayne Gretzky).",
       "<strong>Peaked at age 30 in Boston:</strong> 96.3-pt 82-game pace in 1991–92, +21.8% hometown Bruins lift, and 1995 IHL Playoff Scoring Champion (30 PTS in 16 GP at age 33).",
     ];
@@ -237,7 +237,7 @@
     if (state.cohortMode === "finalpick") {
       titleEl.textContent = "All-Time NHL Final Draft Picks (“Mr. Irrelevant”) — Career Points";
       noteEl.textContent =
-        "Only 3 final-overall picks in 60+ years of NHL Drafts have ever reached 200 NHL points. Andy Brickley was the first—holding the all-time NHL last-pick scoring record for ~20 years and remaining #1 all-time among U.S.-born final picks.";
+        "Only 4 final-overall picks since 1963 have ever reached 200 NHL points. Andy Brickley is #1 all-time among U.S.-born final picks (1 of only 2 Americans to make the NHL) and #3 in the modern Entry Draft era (1979–Present).";
 
       const data = CAREER_DATA.finalPickAllTime;
       const w = 540, rowH = 30, padL = 164, padR = 96, padT = 18, padB = 24;
@@ -1017,7 +1017,7 @@
       tfoot.innerHTML = "";
     } else if (state.view === "final-pick") {
       sqlEl.textContent = `SELECT * FROM final_pick_all_time ORDER BY rank_pts ASC;`;
-      totalsEl.innerHTML = `<span>All-Time Final Pick Leaders: <strong>${rows.length}</strong></span><span>Brickley: <strong>#1 U.S.-Born · #3 All-Time PTS</strong></span>`;
+      totalsEl.innerHTML = `<span>All-Time Final Pick Leaders: <strong>${rows.length}</strong></span><span>Brickley: <strong>#1 U.S.-Born · #3 Modern Era (1979+)</strong></span>`;
       thead.innerHTML = `<tr><th class="num">Rk</th><th>Year</th><th class="num">Pick</th><th>Player</th><th>Pos</th><th>Team</th><th class="num">GP</th><th class="num">PTS</th><th class="notes-col">Notes</th></tr>`;
       tbody.innerHTML = rows.map((c) => `<tr><td class="num pts-bold">${c.rank}</td><td>${c.year}</td><td class="num">#${c.pick}</td><td><strong>${c.player}</strong></td><td>${c.pos}</td><td>${c.team}</td><td class="num">${c.nhlGp.toLocaleString()}</td><td class="num pts-bold">${c.nhlPts.toLocaleString()}</td><td class="notes-col">${c.note}</td></tr>`).join("");
       tfoot.innerHTML = "";

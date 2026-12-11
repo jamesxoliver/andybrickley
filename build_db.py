@@ -364,11 +364,12 @@ DRAFT_210_ALL_TIME = [
 # Top NHL players ever selected with the literal FINAL overall pick of any NHL Draft ("Mr. Irrelevant")
 FINAL_PICK_ALL_TIME = [
   (1, 2005, 230, "Patric Hornqvist", "RW", "Nashville Predators", 901, 543, "Sweden · 2× Stanley Cup Champion (PIT) · #1 all-time final draft pick"),
-  (2, 1994, 286, "Kim Johnsson", "D", "New York Rangers", 739, 406, "Sweden · Top-pairing NHL defenseman (NYR, PHI, MIN, CHI)"),
-  (3, 1980, 210, "Andy Brickley", "LW", "Philadelphia Flyers", 385, 222, "USA · #1 all-time U.S.-born final pick · Held NHL final-pick PTS record for ~20 yrs"),
-  (4, 2002, 291, "Jonathan Ericsson", "D", "Detroit Red Wings", 680, 125, "Sweden · 13-season Detroit defenseman"),
-  (5, 2014, 210, "Jake Middleton", "D", "Los Angeles Kings", 415, 78, "Canada · Active stay-at-home NHL defenseman"),
-  (6, 2010, 210, "Zach Trotman", "D", "Boston Bruins", 83, 13, "USA · Defenseman drafted by Boston Bruins"),
+  (2, 1963, 21, "Gerry Meehan", "LW", "Toronto Maple Leafs", 670, 423, "Canada · Final pick of the original 21-pick 1963 NHL Amateur Draft"),
+  (3, 1994, 286, "Kim Johnsson", "D", "New York Rangers", 739, 284, "Sweden · 67 G, 217 A across 10 NHL seasons (NYR, PHI, MIN, CHI)"),
+  (4, 1980, 210, "Andy Brickley", "LW", "Philadelphia Flyers", 385, 222, "USA · #1 all-time U.S.-born final pick · #3 in modern Entry Draft era (1979–Present)"),
+  (5, 2002, 291, "Jonathan Ericsson", "D", "Detroit Red Wings", 680, 125, "Sweden · 13-season Detroit defenseman"),
+  (6, 2014, 210, "Jake Middleton", "D", "Los Angeles Kings", 415, 78, "Canada · Active stay-at-home NHL defenseman"),
+  (7, 2010, 210, "Zach Trotman", "D", "Boston Bruins", 91, 13, "USA · Only other U.S.-born final pick to play in NHL (also #210 & Bruins)"),
 ]
 
 # Boston Bruins season-by-season regular season record during Brickley's broadcast tenure (1996-97 to 2025-26)
@@ -736,8 +737,8 @@ def main():
     quant_models = [
         (
             "qm-draft-cohort", "All-Time Draft Slot", "Pick #210 & NHL Mr. Irrelevant Record",
-            "#1 U.S.-Born Final Pick · #3 All-Time (222 PTS)", "Held NHL Last-Pick PTS Record ~20 Yrs", "Only 3 Final Picks Ever Hit 200 PTS",
-            "Only 2nd final pick ever to reach the NHL, #1 all-time U.S.-born Mr. Irrelevant (trailing only Swedes Patric Hornqvist and Kim Johnsson), #3 all-time among #210 picks, and within 54 PTS of 1980 #1 pick Doug Wickenheiser."
+            "#1 U.S.-Born Final Pick · #3 Modern Era (222 PTS)", "Only 2 U.S.-Born Final Picks Ever Made NHL", "222 PTS vs. 13 PTS (#2 U.S.)",
+            "Only 1 of 2 U.S.-born final-overall picks to ever reach the NHL (with Zach Trotman), #3 in modern Entry Draft era (1979–Present) behind Swedes Hornqvist & Johnsson, #3 all-time among #210 picks, and within 54 PTS of 1980 #1 pick Doug Wickenheiser."
         ),
         (
             "qm-injury-pace", "Injury-Adjusted Pace", "Full-Health 82-Game Bruins Projection",

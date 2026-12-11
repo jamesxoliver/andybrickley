@@ -431,12 +431,14 @@ h3 {
 /* Utility Chart Boxes */
 .chart-grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 14px;
 }
 
 .chart-box {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid #cccccc;
   background: #ffffff;
 }
@@ -500,7 +502,7 @@ h3 {
 }
 
 @media (max-width: 900px) {
-  .chart-grid-2 { grid-template-columns: 1fr; }
+  .chart-grid-2 { grid-template-columns: minmax(0, 1fr); }
   .notes-list { columns: 1; }
   .summary-box { flex: 1 1 100%; }
 }

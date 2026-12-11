@@ -46,6 +46,7 @@ DROP TABLE IF EXISTS transactions;
 DROP TABLE IF EXISTS jersey_numbers;
 DROP TABLE IF EXISTS data_provenance;
 DROP TABLE IF EXISTS media_credits;
+DROP TABLE IF EXISTS on_course_guests;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -192,6 +193,15 @@ CREATE TABLE media_credits (
   role TEXT NOT NULL,
   recognition TEXT NOT NULL,
   details TEXT NOT NULL
+);
+
+CREATE TABLE on_course_guests (
+  id TEXT PRIMARY KEY,
+  guest TEXT NOT NULL,
+  sport TEXT NOT NULL,
+  affiliation TEXT NOT NULL,
+  major_titles INTEGER NOT NULL,
+  accolades TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS
@@ -458,6 +468,13 @@ MEDIA_CREDITS = [
     ("mc-wbz", "1996–1997", "Boston Bruins Radio Network", "WBZ Radio (1030 AM)", "Radio Color Analyst", "Broadcast Debut", "Debut season behind the microphone alongside Bob Neumeier immediately following back-to-back IHL Turner Cup championships."),
 ]
 
+ON_COURSE_GUESTS = [
+    ("oc-cassidy", "Bruce Cassidy", "NHL", "Boston Bruins Head Coach", 1, "Stanley Cup Champion (2023), Jack Adams Award Winner (2020)"),
+    ("oc-andrews", "David Andrews", "NFL", "New England Patriots Center", 2, "2× Super Bowl Champion (LI, LIII), Patriots Team Captain"),
+    ("oc-knight", "Hilary Knight", "Hockey", "Team USA Women's National Team", 10, "Olympic Gold Medalist (2018), 3× Olympic Silver, 9× IIHF World Gold"),
+    ("oc-caron", "Tom Caron", "Media", "NESN Studio Host", 0, "Longtime NESN Red Sox & Hockey East Host, Multi-time New England Emmy Winner"),
+]
+
 
 def main():
     if DB_PATH.exists():
@@ -552,6 +569,8 @@ def main():
         conn.execute("INSERT INTO data_provenance VALUES (?,?,?,?)", r)
     for r in MEDIA_CREDITS:
         conn.execute("INSERT INTO media_credits VALUES (?,?,?,?,?,?,?)", r)
+    for r in ON_COURSE_GUESTS:
+        conn.execute("INSERT INTO on_course_guests VALUES (?,?,?,?,?,?)", r)
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -774,6 +793,10 @@ def main():
         "mediaCredits": [
             {"id": r[0], "years": r[1], "program": r[2], "network": r[3], "role": r[4], "recognition": r[5], "details": r[6]}
             for r in MEDIA_CREDITS
+        ],
+        "onCourseGuests": [
+            {"id": r[0], "guest": r[1], "sport": r[2], "affiliation": r[3], "majorTitles": r[4], "accolades": r[5]}
+            for r in ON_COURSE_GUESTS
         ],
     }
 

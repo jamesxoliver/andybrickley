@@ -2428,5 +2428,39 @@ const CAREER_DATA = {
       "recognition": "Broadcast Debut",
       "details": "Debut season behind the microphone alongside Bob Neumeier immediately following back-to-back IHL Turner Cup championships."
     }
+  ],
+  "onCourseGuests": [
+    {
+      "id": "oc-cassidy",
+      "guest": "Bruce Cassidy",
+      "sport": "NHL",
+      "affiliation": "Boston Bruins Head Coach",
+      "majorTitles": 1,
+      "accolades": "Stanley Cup Champion (2023), Jack Adams Award Winner (2020)"
+    },
+    {
+      "id": "oc-andrews",
+      "guest": "David Andrews",
+      "sport": "NFL",
+      "affiliation": "New England Patriots Center",
+      "majorTitles": 2,
+      "accolades": "2\u00d7 Super Bowl Champion (LI, LIII), Patriots Team Captain"
+    },
+    {
+      "id": "oc-knight",
+      "guest": "Hilary Knight",
+      "sport": "Hockey",
+      "affiliation": "Team USA Women's National Team",
+      "majorTitles": 10,
+      "accolades": "Olympic Gold Medalist (2018), 3\u00d7 Olympic Silver, 9\u00d7 IIHF World Gold"
+    },
+    {
+      "id": "oc-caron",
+      "guest": "Tom Caron",
+      "sport": "Media",
+      "affiliation": "NESN Studio Host",
+      "majorTitles": 0,
+      "accolades": "Longtime NESN Red Sox & Hockey East Host, Multi-time New England Emmy Winner"
+    }
   ]
 };

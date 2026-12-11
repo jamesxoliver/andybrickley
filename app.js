@@ -677,6 +677,12 @@
     document.getElementById("media-tbody").innerHTML = CAREER_DATA.mediaCredits
       .map((m) => `<tr><td><strong>${m.years}</strong></td><td><strong>${m.program}</strong></td><td>${m.network}</td><td>${m.role}</td><td>${m.recognition}</td><td class="notes-col">${m.details}</td></tr>`)
       .join("");
+    const oc = CAREER_DATA.onCourseGuests;
+    const totTitles = oc.reduce((s, g) => s + g.majorTitles, 0);
+    document.getElementById("oncourse-tbody").innerHTML = oc
+      .map((g) => `<tr><td><strong>${g.guest}</strong></td><td>${g.sport}</td><td>${g.affiliation}</td><td class="num pts-bold">${g.majorTitles || "—"}</td><td class="notes-col">${g.accolades}</td></tr>`)
+      .join("");
+    document.getElementById("oncourse-tfoot").innerHTML = `<tr><td colspan="3">Documented Playing Partners (${oc.length} verified · 2018 New England Emmy)</td><td class="num">${totTitles}</td><td class="notes-col">Per-hole scores &amp; handicaps unarchived in public NESN logs (pending host verification).</td></tr>`;
     document.getElementById("honors-tbody").innerHTML = CAREER_DATA.honors
       .map((h) => `<tr><td><strong>${h.year}</strong></td><td>${h.category}</td><td><strong>${h.title}</strong></td><td>${h.organization}</td><td class="notes-col">${h.details}</td></tr>`)
       .join("");

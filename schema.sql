@@ -19,6 +19,7 @@ DROP TABLE IF EXISTS jersey_numbers;
 DROP TABLE IF EXISTS data_provenance;
 DROP TABLE IF EXISTS media_credits;
 DROP TABLE IF EXISTS on_course_guests;
+DROP TABLE IF EXISTS family_lineage;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -174,6 +175,15 @@ CREATE TABLE on_course_guests (
   affiliation TEXT NOT NULL,
   major_titles INTEGER NOT NULL,
   accolades TEXT NOT NULL
+);
+
+CREATE TABLE family_lineage (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  relation TEXT NOT NULL,
+  sport TEXT NOT NULL,
+  era TEXT NOT NULL,
+  highlights TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS

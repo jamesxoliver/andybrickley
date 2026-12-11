@@ -47,6 +47,7 @@ DROP TABLE IF EXISTS jersey_numbers;
 DROP TABLE IF EXISTS data_provenance;
 DROP TABLE IF EXISTS media_credits;
 DROP TABLE IF EXISTS on_course_guests;
+DROP TABLE IF EXISTS family_lineage;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -202,6 +203,15 @@ CREATE TABLE on_course_guests (
   affiliation TEXT NOT NULL,
   major_titles INTEGER NOT NULL,
   accolades TEXT NOT NULL
+);
+
+CREATE TABLE family_lineage (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  relation TEXT NOT NULL,
+  sport TEXT NOT NULL,
+  era TEXT NOT NULL,
+  highlights TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS
@@ -434,6 +444,7 @@ NOTABLE_ERAS = [
 
 TRANSACTIONS = [
     ("tx-1980", "1980-06-11", "NHL Draft", "Philadelphia Flyers", "Drafted in Round 10, 210th overall (final pick of the 1980 NHL Entry Draft) out of UNH."),
+    ("tx-1982", "1982", "Pro Signing", "Philadelphia Flyers", "Weighed trying out for the 1984 U.S. Olympic Team after his All-American UNH season before signing pro with Philadelphia."),
     ("tx-1983a", "1983-03-10", "NHL Debut", "Philadelphia Flyers", "Made NHL debut vs. Minnesota North Stars wearing #21; scored first NHL goal in March 1983."),
     ("tx-1983b", "1983-10-23", "Trade", "Pittsburgh Penguins", "Traded by Philadelphia with Ron Flockhart, Mark Taylor, and draft picks to Pittsburgh for Rich Sutter and draft picks."),
     ("tx-1985", "1985", "Signing", "New Jersey Devils", "Joined New Jersey Devils organization; played 60 AHL games with Maine before 96 NHL games with NJD (1986–88)."),
@@ -464,6 +475,7 @@ MEDIA_CREDITS = [
     ("mc-oncourse", "2017–2018+", "On Course With Andy Brickley", "NESN", "Host / Interviewer", "2018 New England Emmy Winner (Sports Interview / Discussion)", "Original NESN golf and one-on-one interview series shot on New England courses; featured guests including Bruce Cassidy, David Andrews, Hilary Knight, and Tom Caron."),
     ("mc-nesn", "2000–Present", "Boston Bruins on NESN", "NESN", "Lead TV Color Analyst", "Multiple New England Emmy Wins & Nominations", "26+ seasons anchoring regional Bruins television broadcasts alongside Dale Arnold (2000–04), Jack Edwards (2005–24), and Judd Sirott (2024–Present)."),
     ("mc-nbc", "2006–2019", "NHL on NBC / Versus", "NBC / Versus", "National Game Analyst", "National NHL Coverage", "Selected national regular-season and Stanley Cup Playoff telecasts across the United States."),
+    ("mc-wjc", "Broadcast", "IIHF World Junior Championships", "Television", "Game Analyst", "Played (1981) & Called WJC", "Served as a broadcast commentator for the World Junior Championships, having previously skated for Team USA at the 1981 WJC."),
     ("mc-upn38", "1997–2000", "Boston Bruins on UPN 38", "WSBK-TV (UPN 38)", "TV Color Analyst", "Regional Over-the-Air TV", "Three seasons calling regional Bruins television games alongside Fred Cusick and Dale Arnold before moving to NESN."),
     ("mc-wbz", "1996–1997", "Boston Bruins Radio Network", "WBZ Radio (1030 AM)", "Radio Color Analyst", "Broadcast Debut", "Debut season behind the microphone alongside Bob Neumeier immediately following back-to-back IHL Turner Cup championships."),
 ]
@@ -473,6 +485,13 @@ ON_COURSE_GUESTS = [
     ("oc-andrews", "David Andrews", "NFL", "New England Patriots Center", 2, "2× Super Bowl Champion (LI, LIII), Patriots Team Captain"),
     ("oc-knight", "Hilary Knight", "Hockey", "Team USA Women's National Team", 10, "Olympic Gold Medalist (2018), 3× Olympic Silver, 9× IIHF World Gold"),
     ("oc-caron", "Tom Caron", "Media", "NESN Studio Host", 0, "Longtime NESN Red Sox & Hockey East Host, Multi-time New England Emmy Winner"),
+]
+
+FAMILY_LINEAGE = [
+    ("fam-charlie", "Charlie Brickley", "Great-Uncle", "Football (Harvard / NFL)", "1911–1921", "2× Consensus All-American & 2× National Champion at Harvard (1912–13); famously beat Yale 15–5 with 5 field goals in 1913; coached Boston College (1916–17) & the 1921 NFL New York Brickley Giants; Harvard Varsity Club HOF."),
+    ("fam-andy", "Andy Brickley", "Subject", "Hockey (UNH / NHL / NESN)", "1979–Present", "UNH Walk-On All-American, 385 NHL GP (#3 all-time in PTS among #210 picks), 2× IHL Turner Cup Champion, 30 seasons in the Bruins booth, 2018 New England Emmy Winner, regular Boston Bruins Alumni charity skater."),
+    ("fam-connor", "Connor Brickley", "Nephew / Cousin", "Hockey (UVM / NHL)", "2010–2020", "Drafted 50th overall (2nd round) by the Florida Panthers in 2010; played in the NHL for the Florida Panthers and New York Rangers."),
+    ("fam-daniel", "Daniel Brickley", "Nephew / Cousin", "Hockey (MSU / NHL)", "2018–Present", "Defenseman who signed with and played in the NHL for the Los Angeles Kings before continuing his pro career in Europe."),
 ]
 
 
@@ -571,6 +590,8 @@ def main():
         conn.execute("INSERT INTO media_credits VALUES (?,?,?,?,?,?,?)", r)
     for r in ON_COURSE_GUESTS:
         conn.execute("INSERT INTO on_course_guests VALUES (?,?,?,?,?,?)", r)
+    for r in FAMILY_LINEAGE:
+        conn.execute("INSERT INTO family_lineage VALUES (?,?,?,?,?,?)", r)
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -797,6 +818,10 @@ def main():
         "onCourseGuests": [
             {"id": r[0], "guest": r[1], "sport": r[2], "affiliation": r[3], "majorTitles": r[4], "accolades": r[5]}
             for r in ON_COURSE_GUESTS
+        ],
+        "familyLineage": [
+            {"id": r[0], "name": r[1], "relation": r[2], "sport": r[3], "era": r[4], "highlights": r[5]}
+            for r in FAMILY_LINEAGE
         ],
     }
 

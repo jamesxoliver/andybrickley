@@ -2263,6 +2263,13 @@ const CAREER_DATA = {
       "details": "Drafted in Round 10, 210th overall (final pick of the 1980 NHL Entry Draft) out of UNH."
     },
     {
+      "id": "tx-1982",
+      "date": "1982",
+      "type": "Pro Signing",
+      "team": "Philadelphia Flyers",
+      "details": "Weighed trying out for the 1984 U.S. Olympic Team after his All-American UNH season before signing pro with Philadelphia."
+    },
+    {
       "id": "tx-1983a",
       "date": "1983-03-10",
       "type": "NHL Debut",
@@ -2411,6 +2418,15 @@ const CAREER_DATA = {
       "details": "Selected national regular-season and Stanley Cup Playoff telecasts across the United States."
     },
     {
+      "id": "mc-wjc",
+      "years": "Broadcast",
+      "program": "IIHF World Junior Championships",
+      "network": "Television",
+      "role": "Game Analyst",
+      "recognition": "Played (1981) & Called WJC",
+      "details": "Served as a broadcast commentator for the World Junior Championships, having previously skated for Team USA at the 1981 WJC."
+    },
+    {
       "id": "mc-upn38",
       "years": "1997\u20132000",
       "program": "Boston Bruins on UPN 38",
@@ -2461,6 +2477,40 @@ const CAREER_DATA = {
       "affiliation": "NESN Studio Host",
       "majorTitles": 0,
       "accolades": "Longtime NESN Red Sox & Hockey East Host, Multi-time New England Emmy Winner"
+    }
+  ],
+  "familyLineage": [
+    {
+      "id": "fam-charlie",
+      "name": "Charlie Brickley",
+      "relation": "Great-Uncle",
+      "sport": "Football (Harvard / NFL)",
+      "era": "1911\u20131921",
+      "highlights": "2\u00d7 Consensus All-American & 2\u00d7 National Champion at Harvard (1912\u201313); famously beat Yale 15\u20135 with 5 field goals in 1913; coached Boston College (1916\u201317) & the 1921 NFL New York Brickley Giants; Harvard Varsity Club HOF."
+    },
+    {
+      "id": "fam-andy",
+      "name": "Andy Brickley",
+      "relation": "Subject",
+      "sport": "Hockey (UNH / NHL / NESN)",
+      "era": "1979\u2013Present",
+      "highlights": "UNH Walk-On All-American, 385 NHL GP (#3 all-time in PTS among #210 picks), 2\u00d7 IHL Turner Cup Champion, 30 seasons in the Bruins booth, 2018 New England Emmy Winner, regular Boston Bruins Alumni charity skater."
+    },
+    {
+      "id": "fam-connor",
+      "name": "Connor Brickley",
+      "relation": "Nephew / Cousin",
+      "sport": "Hockey (UVM / NHL)",
+      "era": "2010\u20132020",
+      "highlights": "Drafted 50th overall (2nd round) by the Florida Panthers in 2010; played in the NHL for the Florida Panthers and New York Rangers."
+    },
+    {
+      "id": "fam-daniel",
+      "name": "Daniel Brickley",
+      "relation": "Nephew / Cousin",
+      "sport": "Hockey (MSU / NHL)",
+      "era": "2018\u2013Present",
+      "highlights": "Defenseman who signed with and played in the NHL for the Los Angeles Kings before continuing his pro career in Europe."
     }
   ]
 };

@@ -695,6 +695,9 @@
     document.getElementById("tx-tbody").innerHTML = CAREER_DATA.transactions
       .map((t) => `<tr><td><strong>${t.date}</strong></td><td>${t.type}</td><td><strong>${t.team}</strong></td><td class="notes-col">${t.details}</td></tr>`)
       .join("");
+    document.getElementById("family-tbody").innerHTML = CAREER_DATA.familyLineage
+      .map((f) => `<tr><td><strong>${f.name}</strong></td><td>${f.relation}</td><td>${f.sport}</td><td>${f.era}</td><td class="notes-col">${f.highlights}</td></tr>`)
+      .join("");
     document.getElementById("prov-tbody").innerHTML = CAREER_DATA.dataProvenance
       .map((p) => `<tr><td><code>${p.table}</code></td><td><strong>${p.status}</strong></td><td>${p.sources}</td><td class="notes-col">${p.methodology}</td></tr>`)
       .join("");

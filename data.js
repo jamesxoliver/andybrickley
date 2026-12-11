@@ -59,10 +59,10 @@ const CAREER_DATA = {
       "id": "qm-draft-cohort",
       "category": "All-Time Draft Slot",
       "metric": "Pick #210 All-Time NHL Leaderboard",
-      "observed": "#3 All-Time in PTS (222) \u00b7 #1 of 1980s",
-      "benchmark": "80%+ of #210 Picks: 0 NHL GP",
-      "delta": "Behind Only Taylor & Zetterberg",
-      "methodology": "Across 50+ NHL Drafts, Brickley ranks #3 all-time in NHL points among 210th overall picks\u2014trailing only Dave Taylor (1,069) and Henrik Zetterberg (960)\u2014and is the only one of the top 3 who was literally the final pick of his draft."
+      "observed": "#3 All-Time #210 (222 PTS) \u00b7 #2 Final Pick",
+      "benchmark": "1980 #1 Overall: 276 PTS (54 ahead)",
+      "delta": "Drafted 209 Spots Later",
+      "methodology": "Ranks #3 all-time in NHL points among #210 picks (behind Taylor & Zetterberg), #2 all-time among literal final picks (behind Hornqvist), and finished within 54 NHL points of 1980 #1 overall pick Doug Wickenheiser."
     },
     {
       "id": "qm-injury-pace",
@@ -684,7 +684,7 @@ const CAREER_DATA = {
       "goalShare": 0.37,
       "pace82": 96.3,
       "eraAdjPts": 23.4,
-      "milestone": "Peak NHL rate: 1.174 P/GP \u00b7 96.3-pt 82-GP pace"
+      "milestone": "Peak NHL rate: 1.174 P/GP \u00b7 96.3-pt pace \u00b7 4-pt night at PIT (Dec 5, 1991)"
     },
     {
       "id": "intl-92wc",
@@ -2256,9 +2256,9 @@ const CAREER_DATA = {
       "id": "hon-1995",
       "year": "1995 & 1996",
       "category": "Championship",
-      "title": "2\u00d7 IHL Turner Cup Champion",
+      "title": "2\u00d7 IHL Turner Cup Champion & 1995 Playoff Scoring Leader",
       "organization": "Denver / Utah Grizzlies",
-      "details": "Back-to-back pro championships; 49 points in 32 combined playoff games (1.531 P/GP)."
+      "details": "Back-to-back titles; led the entire 1995 IHL playoffs in points (30) and assists (25) in 16 games at age 33."
     },
     {
       "id": "hon-1998",
@@ -2353,6 +2353,13 @@ const CAREER_DATA = {
       "type": "Waiver Draft",
       "team": "Boston Bruins",
       "details": "Claimed by hometown Boston Bruins from New Jersey in the 1988 NHL Waiver Draft; wore #25 across four seasons."
+    },
+    {
+      "id": "tx-1991",
+      "date": "1991-12-05",
+      "type": "Career-Best Game",
+      "team": "Boston Bruins",
+      "details": "Recorded a 4-point NHL game (1 goal, 3 assists) in a 5\u20135 tie at Pittsburgh against the defending Stanley Cup Champions."
     },
     {
       "id": "tx-1992",

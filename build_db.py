@@ -320,7 +320,7 @@ RAW_PLAYING = [
   ("nhl-9091", "1990–91", 1990, 29, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 40, 2, 9, 11, 8, ""),
   ("ahl-9091", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 52, 14, 30, 44, 14, ""),
   ("ahl-9091-po", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Playoffs", 1, 0, 0, 0, 0, "1991 Calder Cup Playoffs"),
-  ("nhl-9192", "1991–92", 1991, 30, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 23, 10, 17, 27, 2, "Peak NHL rate: 1.174 P/GP · 96.3-pt 82-GP pace"),
+  ("nhl-9192", "1991–92", 1991, 30, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 23, 10, 17, 27, 2, "Peak NHL rate: 1.174 P/GP · 96.3-pt pace · 4-pt night at PIT (Dec 5, 1991)"),
   ("intl-92wc", "1991–92", 1991, 30, "Team USA", "USA", "IIHF WC", "International", "International", None, None, None, None, None, "1992 IIHF World Championship (Senior Team USA · 7th Place)"),
 
   ("nhl-9293", "1992–93", 1992, 31, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 12, 0, 2, 2, 2, "Teemu Selänne 76-goal rookie season in Winnipeg (#9)"),
@@ -456,7 +456,7 @@ HONORS = [
     ("hon-1982a", "1982", "College", "NCAA (East) First-Team All-American", "University of New Hampshire", "53 points in 35 games; anchored UNH's 1982 NCAA Frozen Four run."),
     ("hon-1982b", "1982", "College", "Hobey Baker Award Finalist", "NCAA Division I", "Recognized among college hockey's elite individual performers."),
     ("hon-1988", "1988", "Hall of Fame", "Melrose High School Athletics Hall of Fame", "Melrose, MA", "Honored for multi-sport excellence in hockey and baseball."),
-    ("hon-1995", "1995 & 1996", "Championship", "2× IHL Turner Cup Champion", "Denver / Utah Grizzlies", "Back-to-back pro championships; 49 points in 32 combined playoff games (1.531 P/GP)."),
+    ("hon-1995", "1995 & 1996", "Championship", "2× IHL Turner Cup Champion & 1995 Playoff Scoring Leader", "Denver / Utah Grizzlies", "Back-to-back titles; led the entire 1995 IHL playoffs in points (30) and assists (25) in 16 games at age 33."),
     ("hon-1998", "1998", "Hall of Fame", "UNH Athletics Hall of Fame", "University of New Hampshire", "Enshrined as one of the Wildcats' all-time great forwards (137 PTS in 93 GP)."),
     ("hon-2018", "2018", "Broadcasting", "Boston / New England Emmy Award Winner", "NATAS New England", "Winner for On Course With Andy Brickley, alongside multiple NESN Bruins Emmy honors."),
 ]
@@ -491,6 +491,7 @@ TRANSACTIONS = [
     ("tx-1983b", "1983-10-23", "Trade", "Pittsburgh Penguins", "Traded by Philadelphia with Ron Flockhart, Mark Taylor, and draft picks to Pittsburgh for Rich Sutter and draft picks."),
     ("tx-1985", "1985", "Signing", "New Jersey Devils", "Joined New Jersey Devils organization; played 60 AHL games with Maine before 96 NHL games with NJD (1986–88)."),
     ("tx-1988", "1988-10-03", "Waiver Draft", "Boston Bruins", "Claimed by hometown Boston Bruins from New Jersey in the 1988 NHL Waiver Draft; wore #25 across four seasons."),
+    ("tx-1991", "1991-12-05", "Career-Best Game", "Boston Bruins", "Recorded a 4-point NHL game (1 goal, 3 assists) in a 5–5 tie at Pittsburgh against the defending Stanley Cup Champions."),
     ("tx-1992", "1992", "Signing", "Winnipeg Jets", "Joined Winnipeg Jets organization (1992–94); wore #9 and #10; played final NHL games in April 1994."),
     ("tx-1994", "1994", "Signing", "Denver / Utah Grizzlies", "Signed in the IHL; captured back-to-back Turner Cup Championships (1995, 1996) with 49 playoff points in 32 games."),
     ("tx-1996", "1996", "Broadcasting", "WBZ Radio / UPN 38 / NESN", "Retired as a player and entered the Boston Bruins broadcast booth; moved to NESN as lead TV color analyst in 2000."),
@@ -730,8 +731,8 @@ def main():
     quant_models = [
         (
             "qm-draft-cohort", "All-Time Draft Slot", "Pick #210 All-Time NHL Leaderboard",
-            "#3 All-Time in PTS (222) · #1 of 1980s", "80%+ of #210 Picks: 0 NHL GP", "Behind Only Taylor & Zetterberg",
-            "Across 50+ NHL Drafts, Brickley ranks #3 all-time in NHL points among 210th overall picks—trailing only Dave Taylor (1,069) and Henrik Zetterberg (960)—and is the only one of the top 3 who was literally the final pick of his draft."
+            "#3 All-Time #210 (222 PTS) · #2 Final Pick", "1980 #1 Overall: 276 PTS (54 ahead)", "Drafted 209 Spots Later",
+            "Ranks #3 all-time in NHL points among #210 picks (behind Taylor & Zetterberg), #2 all-time among literal final picks (behind Hornqvist), and finished within 54 NHL points of 1980 #1 overall pick Doug Wickenheiser."
         ),
         (
             "qm-injury-pace", "Injury-Adjusted Pace", "Full-Health 82-Game Bruins Projection",

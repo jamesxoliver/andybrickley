@@ -18,9 +18,39 @@
   const fmtNum = (n) => (n === null || n === undefined ? "—" : n.toLocaleString());
   const fmtRate = (n, d = 3) => (n === null || n === undefined ? "—" : Number(n).toFixed(d));
 
-  // 1. Compact Hockey-Reference Summary Box
+  // 1. Dynamic Hockey-Reference Summary Box (updates per careerMode)
   function renderSummaryBox() {
-    const k = CAREER_DATA.kpis;
+    const titleEl = document.getElementById("summary-title");
+    let k = CAREER_DATA.kpis;
+
+    if (state.careerMode === "playing") {
+      titleEl.textContent = "CAREER SUMMARY — PLAYING (1974–1996)";
+      const allTotals = sumPlaying(CAREER_DATA.playingRecords);
+      const minorPo = sumPlaying(CAREER_DATA.playingRecords.filter((r) => r.tier === "Minor Pro" && r.competition === "Playoffs"));
+      k = [
+        { label: "NHL Games Played", value: 385, sub: "+17 Playoff GP · 5 Franchises" },
+        { label: "NHL Career Points", value: 222, sub: "82G · 140A · 179.9 Era-Adj" },
+        { label: "All-Levels Points", value: allTotals.pts, sub: `${allTotals.gp} GP · ${(allTotals.pts / allTotals.gp).toFixed(3)} P/GP` },
+        { label: "All-Time #210 Rank", value: "#3 PTS", sub: "Behind Only Taylor & Zetterberg" },
+        { label: "Peak 82-GP Pace", value: "96.3", sub: "1991–92 BOS (27 PTS / 23 GP)" },
+        { label: "Minor-Pro Playoffs", value: `${minorPo.pts} PTS`, sub: `${minorPo.gp} GP · 2× Turner Cup` },
+      ];
+    } else if (state.careerMode === "broadcast") {
+      titleEl.textContent = "CAREER SUMMARY — BROADCAST (1996–2026)";
+      const bb = CAREER_DATA.splits.allBruinsBooth;
+      const je = CAREER_DATA.partnerSplits.find((p) => p.eraGroup.includes("Jack Edwards"));
+      k = [
+        { label: "Booth Seasons", value: "30", sub: "1 Radio · 29 TV (WBZ/UPN/NESN)" },
+        { label: "Est. Games Called", value: `${CAREER_DATA.splits.estBroadcastGames.toLocaleString()}+`, sub: `${Math.round(CAREER_DATA.splits.estBroadcastHours).toLocaleString()} Est. On-Air Hrs` },
+        { label: "Bruins Booth PTS%", value: `.${Math.round(bb.ptsPct * 1000)}`, sub: `${bb.w}-${bb.l}-${bb.t}T-${bb.otl}OTL (29 yrs)` },
+        { label: "Edwards Era PTS%", value: `.${Math.round(je.ptsPct * 1000)}`, sub: `${je.w}-${je.l}-${je.otl} · 19 Seasons` },
+        { label: "Playoff Runs", value: bb.playoffAppearances, sub: "2011 Cup · 3 Finals · 3 Pres. Trophies" },
+        { label: "Bruins History Share", value: `~${CAREER_DATA.splits.bruinsHistoryPct}%`, sub: "Played + Called Since 1924" },
+      ];
+    } else {
+      titleEl.textContent = "CAREER SUMMARY — FULL ARCHIVE (1974–2026)";
+    }
+
     document.getElementById("summary-grid").innerHTML = `
       <tr>
         <th>${k[0].label}</th><th>${k[1].label}</th><th>${k[2].label}</th>
@@ -76,6 +106,29 @@
       el.classList.toggle("scope-hidden", !show);
     });
 
+    // Show/hide scoped preset links
+    document.querySelectorAll("[data-preset-scope]").forEach((el) => {
+      const scope = el.dataset.presetScope;
+      const show = mode === "all" || scope === mode;
+      el.classList.toggle("scope-hidden", !show);
+    });
+    const midSep = document.querySelector("[data-preset-sep='mid']");
+    if (midSep) midSep.style.display = mode === "all" ? "inline" : "none";
+
+    // Update section headings
+    const ledgerHeading = document.getElementById("ledger-heading");
+    const timelineHeading = document.getElementById("timeline-heading");
+    if (mode === "playing") {
+      ledgerHeading.textContent = "Playing Career Statistics (1979–1996)";
+      timelineHeading.textContent = "Playing Career Timeline (1974–1996)";
+    } else if (mode === "broadcast") {
+      ledgerHeading.textContent = "Broadcast Career & Bruins Booth Record (1996–2026)";
+      timelineHeading.textContent = "Broadcast Career Timeline (1996–2026)";
+    } else {
+      ledgerHeading.textContent = "Career Playing & Broadcast Statistics (1979–2026)";
+      timelineHeading.textContent = "Five-Decade Career Timeline (1974–2026)";
+    }
+
     // Switch default table view & cumulative chart mode to match tab
     resetFilters();
     if (mode === "broadcast") {
@@ -92,14 +145,19 @@
       el.classList.toggle("active", el.dataset.preset === targetPreset);
     });
 
-    // Sync cumulative trajectory toggle highlight
+    // Sync cumulative trajectory toggle highlight & visibility
+    const tsTabs = document.getElementById("ts-mode-tabs");
+    if (tsTabs) tsTabs.style.display = mode === "all" ? "inline" : "none";
     document.querySelectorAll("#ts-mode-tabs a").forEach((el) => {
       el.classList.toggle("active", el.dataset.mode === state.tsMode);
     });
 
+    renderSummaryBox();
     renderNotes();
     renderTimeSeries();
+    renderGantt();
     renderWorkbench();
+    renderReferenceTables();
   }
 
   // Shared Sports-Reference Chart Palette & Font
@@ -476,30 +534,39 @@
       </svg>`;
   }
 
-  // 5-Decade Timeline Gantt (Zebra-striped Sports-Ref style)
+  // 5-Decade Timeline Gantt (dynamically scoped to careerMode)
   function renderGantt() {
-    const tracks = [
-      { label: "Amateur & NCAA", start: 1974, end: 1982, text: "Melrose High → UNH Wildcats (All-American)", color: C.blue, darkText: false },
-      { label: "NHL Playing", start: 1982, end: 1994, text: "PHI · PIT (Lemieux) · NJD · BOS (Bourque/Neely) · WPG (Selänne)", color: C.barDark, darkText: false },
-      { label: "AHL / IHL Pro", start: 1982, end: 1996, text: "Mariners · Hawks · Denver/Utah Grizzlies (2× Turner Cup)", color: "#5b7a9e", darkText: false },
-      { label: "WBZ / UPN 38", start: 1996, end: 2000, text: "Bruins Radio & Regional TV", color: "#888888", darkText: false },
-      { label: "NESN & NBC Booth", start: 2000, end: 2026, text: "26+ Seasons Lead Color Analyst · 2011 Cup · 2018 Emmy", color: C.goldFill, darkText: true },
+    const allTracks = [
+      { scope: "playing", label: "Amateur & NCAA", start: 1974, end: 1982, text: "Melrose High → UNH Wildcats (All-American)", color: C.blue, darkText: false },
+      { scope: "playing", label: "NHL Playing", start: 1982, end: 1994, text: "PHI · PIT (Lemieux) · NJD · BOS (Bourque/Neely) · WPG (Selänne)", color: C.barDark, darkText: false },
+      { scope: "playing", label: "AHL / IHL Pro", start: 1982, end: 1996, text: "Mariners · Hawks · Denver/Utah Grizzlies (2× Turner Cup)", color: "#5b7a9e", darkText: false },
+      { scope: "broadcast", label: "WBZ / UPN 38", start: 1996, end: 2000, text: "Bruins Radio & Regional TV", color: "#888888", darkText: false },
+      { scope: "broadcast", label: "NESN & NBC Booth", start: 2000, end: 2026, text: "26+ Seasons Lead Color Analyst · 2011 Cup · 2018 Emmy", color: C.goldFill, darkText: true },
     ];
+    const tracks = allTracks.filter((t) => state.careerMode === "all" || t.scope === state.careerMode);
+    const minYr = state.careerMode === "broadcast" ? 1996 : 1974;
+    const maxYr = state.careerMode === "playing" ? 1996 : 2026;
+    const ticks = state.careerMode === "playing"
+      ? [1974, 1976, 1978, 1980, 1982, 1984, 1986, 1988, 1990, 1992, 1994, 1996]
+      : state.careerMode === "broadcast"
+      ? [1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024, 2026]
+      : [1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
+
     const w = 1080, padL = 135, padR = 24, padT = 12, rowH = 30, padB = 26;
     const h = padT + tracks.length * rowH + padB, innerW = w - padL - padR;
-    const xOf = (yr) => padL + ((yr - 1974) / (2026 - 1974)) * innerW;
+    const xOf = (yr) => padL + ((yr - minYr) / (maxYr - minYr)) * innerW;
 
     document.getElementById("svg-gantt-chart").innerHTML = `
       <svg viewBox="0 0 ${w} ${h}">
         ${tracks.map((_, i) => i % 2 === 1 ? `<rect x="0" y="${padT + i * rowH}" width="${w}" height="${rowH}" fill="${C.zebra}" />` : "").join("")}
-        ${[1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]
+        ${ticks
           .map((yr) => `<line x1="${xOf(yr)}" y1="${padT}" x2="${xOf(yr)}" y2="${h - padB}" stroke="${C.grid}" />
                         <text x="${xOf(yr)}" y="${h - 8}" text-anchor="middle" fill="#444" font-family="${C.font}" font-size="9.5">${yr}</text>`)
           .join("")}
         ${tracks
           .map((t, i) => {
             const y = padT + i * rowH, x1 = xOf(t.start), x2 = xOf(t.end), barW = x2 - x1;
-            const inside = barW > 360;
+            const inside = barW > 340;
             const textFill = inside ? (t.darkText ? C.ink : "#ffffff") : C.ink;
             return `<text x="${padL - 8}" y="${y + 18}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="10.5" font-weight="700">${t.label}</text>
                     <rect x="${x1}" y="${y + 6}" width="${barW}" height="17" fill="${t.color}" stroke="${t.darkText ? C.ink : "none"}" stroke-width="${t.darkText ? 1 : 0}" />
@@ -683,13 +750,23 @@
       .map((g) => `<tr><td><strong>${g.guest}</strong></td><td>${g.sport}</td><td>${g.affiliation}</td><td class="num pts-bold">${g.majorTitles || "—"}</td><td class="notes-col">${g.accolades}</td></tr>`)
       .join("");
     document.getElementById("oncourse-tfoot").innerHTML = `<tr><td colspan="3">Documented Playing Partners (${oc.length} verified · 2018 New England Emmy)</td><td class="num">${totTitles}</td><td class="notes-col">Per-hole scores &amp; handicaps unarchived in public NESN logs (pending host verification).</td></tr>`;
-    document.getElementById("honors-tbody").innerHTML = CAREER_DATA.honors
+    const honors = CAREER_DATA.honors.filter((h) => {
+      if (state.careerMode === "playing") return h.category !== "Broadcasting";
+      if (state.careerMode === "broadcast") return h.category === "Broadcasting";
+      return true;
+    });
+    document.getElementById("honors-tbody").innerHTML = honors
       .map((h) => `<tr><td><strong>${h.year}</strong></td><td>${h.category}</td><td><strong>${h.title}</strong></td><td>${h.organization}</td><td class="notes-col">${h.details}</td></tr>`)
       .join("");
     document.getElementById("roots-tbody").innerHTML = CAREER_DATA.amateurRoots
       .map((r) => `<tr><td><strong>${r.years}</strong></td><td>${r.level}</td><td><strong>${r.organization}</strong></td><td>${r.location}</td><td class="notes-col">${r.details}</td></tr>`)
       .join("");
-    document.getElementById("eras-tbody").innerHTML = CAREER_DATA.notableEras
+    const eras = CAREER_DATA.notableEras.filter((e) => {
+      if (state.careerMode === "playing") return e.id !== "era-nesn";
+      if (state.careerMode === "broadcast") return e.id === "era-nesn";
+      return true;
+    });
+    document.getElementById("eras-tbody").innerHTML = eras
       .map((e) => `<tr><td><strong>${e.years}</strong></td><td>${e.team}</td><td><strong>${e.headline}</strong></td><td>${e.legends}</td><td class="notes-col">${e.context}</td></tr>`)
       .join("");
     document.getElementById("tx-tbody").innerHTML = CAREER_DATA.transactions

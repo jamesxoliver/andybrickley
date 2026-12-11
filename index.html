@@ -43,7 +43,7 @@
 
       <!-- Compact Summary Stat Box -->
       <div class="summary-box">
-        <div class="summary-title">CAREER SUMMARY</div>
+        <div class="summary-title" id="summary-title">CAREER SUMMARY — FULL ARCHIVE</div>
         <table class="summary-grid" id="summary-grid"></table>
       </div>
     </header>
@@ -77,7 +77,7 @@
     <!-- Main Interactive Playing Ledger -->
     <section class="db-section" id="sec-playing">
       <div class="sec-head">
-        <h2>Career Playing Statistics (NCAA, International, AHL, NHL, IHL)</h2>
+        <h2 id="ledger-heading">Career Playing Statistics (NCAA, International, AHL, NHL, IHL)</h2>
         <div class="sec-tools">
           <button type="button" class="util-btn" id="export-csv-btn">Export Filtered CSV</button>
           <button type="button" class="util-btn" id="export-json-btn">Export JSON</button>
@@ -87,17 +87,17 @@
       <div class="controls-strip">
         <div class="preset-links" id="preset-links">
           <strong>Views:</strong>
-          <a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a> |
-          <a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a> |
-          <a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a> |
-          <a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a> |
-          <a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a> |
-          <a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a> |
-          <a href="#" class="preset-tab" data-preset="league-view">By League</a> |
-          <a href="#" class="preset-tab" data-preset="broadcast">Broadcast Ledger (31)</a> |
-          <a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a> |
-          <a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a> |
-          <a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="league-view">By League</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a> | </span>
+          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a><span data-preset-sep="mid"> | </span></span>
+          <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a> | </span>
+          <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="broadcast">Broadcast Ledger (31)</a></span>
         </div>
 
         <div class="filter-inputs" id="playing-filters">
@@ -226,7 +226,7 @@
     <!-- 5-Decade Timeline -->
     <section class="db-section" id="sec-timeline">
       <div class="sec-head">
-        <h2>Five-Decade Career Timeline (1974–2026)</h2>
+        <h2 id="timeline-heading">Five-Decade Career Timeline (1974–2026)</h2>
       </div>
       <div class="chart-box chart-full">
         <div id="svg-gantt-chart" class="svg-wrap"></div>

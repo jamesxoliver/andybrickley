@@ -70,23 +70,32 @@
       </tr>`;
   }
 
-  const BROADCAST_MODEL_IDS = new Set(["qm-edwards-booth", "qm-bruins-footprint"]);
-
-  // 2. Plain Bulleted Analytical Notes (filtered by careerMode)
+  // 2. Crisp 1-Line Highlights (no paragraph walls — tailored to active careerMode)
   function renderNotes() {
-    const models = CAREER_DATA.quantModels.filter((m) => {
-      if (state.careerMode === "playing") return !BROADCAST_MODEL_IDS.has(m.id);
-      if (state.careerMode === "broadcast") return BROADCAST_MODEL_IDS.has(m.id);
-      return true;
-    });
-    document.getElementById("notes-list").innerHTML = models
-      .map(
-        (m) => `
-      <li>
-        <strong>${m.metric}:</strong> ${m.observed} (${m.delta}; benchmark: ${m.benchmark}). ${m.methodology}
-      </li>`
-      )
-      .join("");
+    const playingItems = [
+      "<strong>#3 all-time in NHL points (222)</strong> among every 210th overall pick in NHL history — behind only Dave Taylor and Henrik Zetterberg (#2 all-time among literal final picks).",
+      "<strong>16.94% career NHL shooting percentage</strong> (82 goals on 484 shots — 1 goal every 5.9 shots, within 0.63% of Wayne Gretzky).",
+      "<strong>Peaked at age 30 in Boston:</strong> 96.3-pt 82-game pace in 1991–92, +21.8% hometown Bruins lift, and 1995 IHL Playoff Scoring Champion (30 PTS in 16 GP at age 33).",
+    ];
+    const broadcastItems = [
+      "<strong>~29.1% of Boston Bruins franchise history:</strong> played in 187 games and called ~2,000+ regional broadcasts across 30 seasons and 13+ Bruins head coaches.",
+      "<strong>.627 Bruins PTS% (840–464–182)</strong> across 19 seasons alongside Jack Edwards — 15 playoff runs, 3 Stanley Cup Finals, 2011 Cup, and the NHL-record 65-win 2022–23 season.",
+      "<strong>Longest-tenured TV color analyst in Bruins history</strong> (29 TV seasons) and 2018 New England Emmy Winner for <em>On Course With Andy Brickley</em>.",
+    ];
+    const allItems = [
+      playingItems[0],
+      playingItems[1],
+      broadcastItems[0],
+      broadcastItems[1],
+    ];
+    const items =
+      state.careerMode === "playing"
+        ? playingItems
+        : state.careerMode === "broadcast"
+        ? broadcastItems
+        : allItems;
+
+    document.getElementById("notes-list").innerHTML = items.map((line) => `<li>${line}</li>`).join("");
   }
 
   function applyCareerMode(mode) {

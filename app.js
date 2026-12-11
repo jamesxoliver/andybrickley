@@ -674,6 +674,9 @@
   }
 
   function renderReferenceTables() {
+    document.getElementById("media-tbody").innerHTML = CAREER_DATA.mediaCredits
+      .map((m) => `<tr><td><strong>${m.years}</strong></td><td><strong>${m.program}</strong></td><td>${m.network}</td><td>${m.role}</td><td>${m.recognition}</td><td class="notes-col">${m.details}</td></tr>`)
+      .join("");
     document.getElementById("honors-tbody").innerHTML = CAREER_DATA.honors
       .map((h) => `<tr><td><strong>${h.year}</strong></td><td>${h.category}</td><td><strong>${h.title}</strong></td><td>${h.organization}</td><td class="notes-col">${h.details}</td></tr>`)
       .join("");

@@ -2381,5 +2381,52 @@ const CAREER_DATA = {
       "sources": "NESN, WBZ, UPN 38, NBC regional/national carriage history",
       "methodology": "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."
     }
+  ],
+  "mediaCredits": [
+    {
+      "id": "mc-oncourse",
+      "years": "2017\u20132018+",
+      "program": "On Course With Andy Brickley",
+      "network": "NESN",
+      "role": "Host / Interviewer",
+      "recognition": "2018 New England Emmy Winner (Sports Interview / Discussion)",
+      "details": "Original NESN golf and one-on-one interview series shot on New England courses; featured guests including Bruce Cassidy, David Andrews, Hilary Knight, and Tom Caron."
+    },
+    {
+      "id": "mc-nesn",
+      "years": "2000\u2013Present",
+      "program": "Boston Bruins on NESN",
+      "network": "NESN",
+      "role": "Lead TV Color Analyst",
+      "recognition": "Multiple New England Emmy Wins & Nominations",
+      "details": "26+ seasons anchoring regional Bruins television broadcasts alongside Dale Arnold (2000\u201304), Jack Edwards (2005\u201324), and Judd Sirott (2024\u2013Present)."
+    },
+    {
+      "id": "mc-nbc",
+      "years": "2006\u20132019",
+      "program": "NHL on NBC / Versus",
+      "network": "NBC / Versus",
+      "role": "National Game Analyst",
+      "recognition": "National NHL Coverage",
+      "details": "Selected national regular-season and Stanley Cup Playoff telecasts across the United States."
+    },
+    {
+      "id": "mc-upn38",
+      "years": "1997\u20132000",
+      "program": "Boston Bruins on UPN 38",
+      "network": "WSBK-TV (UPN 38)",
+      "role": "TV Color Analyst",
+      "recognition": "Regional Over-the-Air TV",
+      "details": "Three seasons calling regional Bruins television games alongside Fred Cusick and Dale Arnold before moving to NESN."
+    },
+    {
+      "id": "mc-wbz",
+      "years": "1996\u20131997",
+      "program": "Boston Bruins Radio Network",
+      "network": "WBZ Radio (1030 AM)",
+      "role": "Radio Color Analyst",
+      "recognition": "Broadcast Debut",
+      "details": "Debut season behind the microphone alongside Bob Neumeier immediately following back-to-back IHL Turner Cup championships."
+    }
   ]
 };

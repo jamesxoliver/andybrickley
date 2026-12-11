@@ -45,6 +45,7 @@ DROP TABLE IF EXISTS notable_eras;
 DROP TABLE IF EXISTS transactions;
 DROP TABLE IF EXISTS jersey_numbers;
 DROP TABLE IF EXISTS data_provenance;
+DROP TABLE IF EXISTS media_credits;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -181,6 +182,16 @@ CREATE TABLE data_provenance (
   status TEXT NOT NULL,
   sources TEXT NOT NULL,
   methodology TEXT NOT NULL
+);
+
+CREATE TABLE media_credits (
+  id TEXT PRIMARY KEY,
+  years TEXT NOT NULL,
+  program TEXT NOT NULL,
+  network TEXT NOT NULL,
+  role TEXT NOT NULL,
+  recognition TEXT NOT NULL,
+  details TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS
@@ -439,6 +450,14 @@ DATA_PROVENANCE = [
     ("broadcast_seasons", "Modeled Estimate", "NESN, WBZ, UPN 38, NBC regional/national carriage history", "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."),
 ]
 
+MEDIA_CREDITS = [
+    ("mc-oncourse", "2017–2018+", "On Course With Andy Brickley", "NESN", "Host / Interviewer", "2018 New England Emmy Winner (Sports Interview / Discussion)", "Original NESN golf and one-on-one interview series shot on New England courses; featured guests including Bruce Cassidy, David Andrews, Hilary Knight, and Tom Caron."),
+    ("mc-nesn", "2000–Present", "Boston Bruins on NESN", "NESN", "Lead TV Color Analyst", "Multiple New England Emmy Wins & Nominations", "26+ seasons anchoring regional Bruins television broadcasts alongside Dale Arnold (2000–04), Jack Edwards (2005–24), and Judd Sirott (2024–Present)."),
+    ("mc-nbc", "2006–2019", "NHL on NBC / Versus", "NBC / Versus", "National Game Analyst", "National NHL Coverage", "Selected national regular-season and Stanley Cup Playoff telecasts across the United States."),
+    ("mc-upn38", "1997–2000", "Boston Bruins on UPN 38", "WSBK-TV (UPN 38)", "TV Color Analyst", "Regional Over-the-Air TV", "Three seasons calling regional Bruins television games alongside Fred Cusick and Dale Arnold before moving to NESN."),
+    ("mc-wbz", "1996–1997", "Boston Bruins Radio Network", "WBZ Radio (1030 AM)", "Radio Color Analyst", "Broadcast Debut", "Debut season behind the microphone alongside Bob Neumeier immediately following back-to-back IHL Turner Cup championships."),
+]
+
 
 def main():
     if DB_PATH.exists():
@@ -531,6 +550,8 @@ def main():
         conn.execute("INSERT INTO jersey_numbers VALUES (?,?,?,?)", r)
     for r in DATA_PROVENANCE:
         conn.execute("INSERT INTO data_provenance VALUES (?,?,?,?)", r)
+    for r in MEDIA_CREDITS:
+        conn.execute("INSERT INTO media_credits VALUES (?,?,?,?,?,?,?)", r)
 
     # SQL Assertions & Analytics
     cur = conn.cursor()
@@ -749,6 +770,10 @@ def main():
         "dataProvenance": [
             {"table": r[0], "status": r[1], "sources": r[2], "methodology": r[3]}
             for r in DATA_PROVENANCE
+        ],
+        "mediaCredits": [
+            {"id": r[0], "years": r[1], "program": r[2], "network": r[3], "role": r[4], "recognition": r[5], "details": r[6]}
+            for r in MEDIA_CREDITS
         ],
     }
 

@@ -17,6 +17,7 @@ DROP TABLE IF EXISTS notable_eras;
 DROP TABLE IF EXISTS transactions;
 DROP TABLE IF EXISTS jersey_numbers;
 DROP TABLE IF EXISTS data_provenance;
+DROP TABLE IF EXISTS media_credits;
 
 CREATE TABLE playing_seasons (
   id TEXT PRIMARY KEY,
@@ -153,6 +154,16 @@ CREATE TABLE data_provenance (
   status TEXT NOT NULL,
   sources TEXT NOT NULL,
   methodology TEXT NOT NULL
+);
+
+CREATE TABLE media_credits (
+  id TEXT PRIMARY KEY,
+  years TEXT NOT NULL,
+  program TEXT NOT NULL,
+  network TEXT NOT NULL,
+  role TEXT NOT NULL,
+  recognition TEXT NOT NULL,
+  details TEXT NOT NULL
 );
 
 CREATE VIEW v_league_splits AS

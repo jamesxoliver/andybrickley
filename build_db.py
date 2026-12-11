@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""
+Andy Brickley — Comprehensive Lifetime Hockey & Broadcasting Database Builder (ETL)
+Generates:
+  - andybrickley.db  (Normalized SQLite 3 database: 8 tables, 4 analytical views)
+  - schema.sql       (Reproducible SQL DDL + analytical views)
+  - database.json    (Complete structured JSON export)
+  - data.js          (Browser-ready dataset for the static archive)
+"""
+
+import json
+import sqlite3
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
+DB_PATH = BASE_DIR / "andybrickley.db"
+SCHEMA_PATH = BASE_DIR / "schema.sql"
+JSON_PATH = BASE_DIR / "database.json"
+JS_PATH = BASE_DIR / "data.js"
+
+MODERN_NHL_GPG = 3.01  # 2024-25 NHL league average goals per team per game
+
+NHL_LEAGUE_GPG = {
+    "1982–83": 3.86, "1983–84": 3.94, "1984–85": 3.89, "1985–86": 3.97,
+    "1986–87": 3.67, "1987–88": 3.71, "1988–89": 3.74, "1989–90": 3.68,
+    "1990–91": 3.46, "1991–92": 3.48, "1992–93": 3.63, "1993–94": 3.24,
+}
+
+SCHEMA_SQL = """-- Andy Brickley Lifetime Career Database — Normalized Relational Schema (v3.0)
+PRAGMA foreign_keys = ON;
+
+DROP VIEW IF EXISTS v_franchise_splits;
+DROP VIEW IF EXISTS v_league_splits;
+DROP VIEW IF EXISTS v_bruins_hometown_alpha;
+DROP VIEW IF EXISTS v_bruins_by_partner;
+DROP TABLE IF EXISTS playing_seasons;
+DROP TABLE IF EXISTS broadcast_seasons;
+DROP TABLE IF EXISTS bruins_booth_record;
+DROP TABLE IF EXISTS draft_210_cohort;
+DROP TABLE IF EXISTS draft_210_all_time;
+DROP TABLE IF EXISTS amateur_roots;
+DROP TABLE IF EXISTS honors_registry;
+DROP TABLE IF EXISTS quant_models;
+DROP TABLE IF EXISTS notable_eras;
+
+CREATE TABLE playing_seasons (
+  id TEXT PRIMARY KEY,
+  season TEXT NOT NULL,
+  start_year INTEGER NOT NULL,
+  age INTEGER NOT NULL,
+  team TEXT NOT NULL,
+  team_short TEXT NOT NULL,
+  league TEXT NOT NULL,
+  tier TEXT NOT NULL,
+  competition TEXT NOT NULL,
+  gp INTEGER,
+  g INTEGER,
+  a INTEGER,
+  pts INTEGER,
+  pim INTEGER,
+  ppg REAL,
+  gpg REAL,
+  apg REAL,
+  goal_share REAL,
+  pace_82_pts REAL,
+  era_adj_pts REAL,
+  milestone TEXT
+);
+
+CREATE TABLE broadcast_seasons (
+  id TEXT PRIMARY KEY,
+  season TEXT NOT NULL,
+  start_year INTEGER NOT NULL,
+  network TEXT NOT NULL,
+  medium TEXT NOT NULL,
+  role TEXT NOT NULL,
+  partner TEXT NOT NULL,
+  est_games INTEGER NOT NULL,
+  est_hours REAL NOT NULL,
+  notes TEXT
+);
+
+CREATE TABLE bruins_booth_record (
+  season TEXT PRIMARY KEY,
+  start_year INTEGER NOT NULL,
+  era_group TEXT NOT NULL,
+  partner TEXT NOT NULL,
+  gp INTEGER NOT NULL,
+  w INTEGER NOT NULL,
+  l INTEGER NOT NULL,
+  t INTEGER NOT NULL,
+  otl INTEGER NOT NULL,
+  pts INTEGER NOT NULL,
+  pts_pct REAL NOT NULL,
+  made_playoffs INTEGER NOT NULL,
+  note TEXT
+);
+
+CREATE TABLE draft_210_cohort (
+  draft_year INTEGER PRIMARY KEY,
+  round_num INTEGER NOT NULL,
+  overall_pick INTEGER NOT NULL,
+  player TEXT NOT NULL,
+  position TEXT NOT NULL,
+  team TEXT NOT NULL,
+  nhl_gp INTEGER NOT NULL,
+  note TEXT
+);
+
+CREATE TABLE draft_210_all_time (
+  rank_pts INTEGER PRIMARY KEY,
+  draft_year INTEGER NOT NULL,
+  round_num INTEGER NOT NULL,
+  final_pick_of_draft INTEGER NOT NULL,
+  player TEXT NOT NULL,
+  position TEXT NOT NULL,
+  team TEXT NOT NULL,
+  nhl_gp INTEGER NOT NULL,
+  nhl_pts INTEGER NOT NULL,
+  note TEXT
+);
+
+CREATE TABLE amateur_roots (
+  id TEXT PRIMARY KEY,
+  years TEXT NOT NULL,
+  level TEXT NOT NULL,
+  organization TEXT NOT NULL,
+  location TEXT NOT NULL,
+  details TEXT NOT NULL
+);
+
+CREATE TABLE honors_registry (
+  id TEXT PRIMARY KEY,
+  year TEXT NOT NULL,
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  organization TEXT NOT NULL,
+  details TEXT NOT NULL
+);
+
+CREATE TABLE quant_models (
+  model_id TEXT PRIMARY KEY,
+  category TEXT NOT NULL,
+  metric_name TEXT NOT NULL,
+  observed_value TEXT NOT NULL,
+  benchmark_value TEXT NOT NULL,
+  delta_display TEXT NOT NULL,
+  methodology TEXT NOT NULL
+);
+
+CREATE TABLE notable_eras (
+  id TEXT PRIMARY KEY,
+  years TEXT NOT NULL,
+  team TEXT NOT NULL,
+  headline TEXT NOT NULL,
+  legends TEXT NOT NULL,
+  context TEXT NOT NULL
+);
+
+CREATE VIEW v_league_splits AS
+SELECT
+  league, competition, COUNT(*) AS seasons,
+  SUM(COALESCE(gp, 0)) AS gp, SUM(COALESCE(g, 0)) AS g,
+  SUM(COALESCE(a, 0)) AS a, SUM(COALESCE(pts, 0)) AS pts,
+  ROUND(CAST(SUM(COALESCE(pts, 0)) AS REAL) / NULLIF(SUM(COALESCE(gp, 0)), 0), 3) AS ppg,
+  SUM(COALESCE(pim, 0)) AS pim
+FROM playing_seasons
+GROUP BY league, competition
+ORDER BY pts DESC;
+
+CREATE VIEW v_franchise_splits AS
+SELECT
+  team, team_short, league, COUNT(*) AS records,
+  SUM(COALESCE(gp, 0)) AS gp, SUM(COALESCE(g, 0)) AS g,
+  SUM(COALESCE(a, 0)) AS a, SUM(COALESCE(pts, 0)) AS pts,
+  ROUND(CAST(SUM(COALESCE(pts, 0)) AS REAL) / NULLIF(SUM(COALESCE(gp, 0)), 0), 3) AS ppg
+FROM playing_seasons
+GROUP BY team, team_short, league
+ORDER BY pts DESC;
+
+CREATE VIEW v_bruins_hometown_alpha AS
+SELECT
+  CASE WHEN team_short = 'BOS' THEN 'Boston Bruins (Home)' ELSE 'Other NHL Franchises (4)' END AS cohort,
+  SUM(gp) AS gp, SUM(g) AS g, SUM(a) AS a, SUM(pts) AS pts,
+  ROUND(CAST(SUM(pts) AS REAL) / SUM(gp), 3) AS ppg
+FROM playing_seasons
+WHERE league = 'NHL' AND competition = 'Regular Season'
+GROUP BY cohort;
+
+CREATE VIEW v_bruins_by_partner AS
+SELECT
+  era_group,
+  COUNT(*) AS seasons,
+  SUM(gp) AS gp,
+  SUM(w) AS w,
+  SUM(l) AS l,
+  SUM(t) AS t,
+  SUM(otl) AS otl,
+  SUM(pts) AS pts,
+  ROUND(CAST(SUM(pts) AS REAL) / (SUM(gp) * 2.0), 3) AS pts_pct,
+  SUM(made_playoffs) AS playoff_seasons
+FROM bruins_booth_record
+GROUP BY era_group;
+"""
+
+RAW_PLAYING = [
+  ("ncaa-7980", "1979–80", 1979, 18, "UNH Wildcats", "UNH", "NCAA", "NCAA", "Regular Season", 27, 15, 17, 32, None, "Unrecruited walk-on freshman season"),
+  ("ncaa-8081", "1980–81", 1980, 19, "UNH Wildcats", "UNH", "NCAA", "NCAA", "Regular Season", 31, 27, 25, 52, None, "Breakout 27-goal sophomore campaign"),
+  ("intl-81wjc", "1980–81", 1980, 19, "Team USA (U20)", "USA", "WJC", "International", "International", 5, 1, 1, 2, None, "1981 World Junior Ice Hockey Championships"),
+  ("ncaa-8182", "1981–82", 1981, 20, "UNH Wildcats", "UNH", "NCAA", "NCAA", "Regular Season", 35, 26, 27, 53, None, "NCAA Frozen Four · 1st-Team All-American · Hobey Baker Finalist"),
+
+  ("ahl-8283", "1982–83", 1982, 21, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 76, 29, 54, 83, 10, "83-point pro rookie season in AHL"),
+  ("nhl-8283", "1982–83", 1982, 21, "Philadelphia Flyers", "PHI", "NHL", "NHL", "Regular Season", 3, 1, 1, 2, 0, "NHL Debut (Jersey #25)"),
+  ("nhl-8283-po", "1982–83", 1982, 21, "Philadelphia Flyers", "PHI", "NHL", "NHL", "Playoffs", 3, 1, 1, 2, 0, "NHL Playoff Debut"),
+
+  ("ahl-8384", "1983–84", 1983, 22, "Springfield Indians", "SPR", "AHL", "Minor Pro", "Regular Season", 7, 1, 5, 6, 2, ""),
+  ("nhl-8384", "1983–84", 1983, 22, "Pittsburgh Penguins", "PIT", "NHL", "NHL", "Regular Season", 50, 18, 20, 38, 9, "Career-high 18 NHL goals"),
+  ("nhl-8485", "1984–85", 1984, 23, "Pittsburgh Penguins", "PIT", "NHL", "NHL", "Regular Season", 45, 7, 15, 22, 10, "Mario Lemieux rookie season in Pittsburgh"),
+  ("ahl-8586", "1985–86", 1985, 24, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 60, 26, 34, 60, 32, "1.000 P/GP AHL campaign"),
+
+  ("nhl-8687", "1986–87", 1986, 25, "New Jersey Devils", "NJD", "NHL", "NHL", "Regular Season", 51, 11, 12, 23, 8, ""),
+  ("nhl-8788", "1987–88", 1987, 26, "New Jersey Devils", "NJD", "NHL", "NHL", "Regular Season", 45, 8, 14, 22, 14, ""),
+  ("nhl-8788-po", "1987–88", 1987, 26, "New Jersey Devils", "NJD", "NHL", "NHL", "Playoffs", 4, 0, 2, 2, 0, "1988 Stanley Cup Playoffs"),
+
+  ("nhl-8889", "1988–89", 1988, 27, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 71, 13, 22, 35, 20, "Hometown Bruins debut · Career-high 71 GP"),
+  ("nhl-8889-po", "1988–89", 1988, 27, "Boston Bruins", "BOS", "NHL", "NHL", "Playoffs", 10, 0, 1, 1, 4, "1989 Stanley Cup Playoffs with Boston"),
+  ("nhl-8990", "1989–90", 1989, 28, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 43, 12, 28, 40, 8, "Career-high 40 NHL points · 76.3-pt 82-GP pace"),
+  ("nhl-9091", "1990–91", 1990, 29, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 40, 2, 9, 11, 8, ""),
+  ("ahl-9091", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 52, 14, 30, 44, 14, ""),
+  ("nhl-9192", "1991–92", 1991, 30, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 23, 10, 17, 27, 2, "Peak NHL rate: 1.174 P/GP · 96.3-pt 82-GP pace"),
+  ("intl-92wc", "1991–92", 1991, 30, "Team USA", "USA", "IIHF WC", "International", "International", None, None, None, None, None, "1992 IIHF World Championship (Senior Team USA · 7th Place)"),
+
+  ("nhl-9293", "1992–93", 1992, 31, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 12, 0, 2, 2, 2, "Teemu Selänne 76-goal rookie season in Winnipeg"),
+  ("ahl-9293", "1992–93", 1992, 31, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Regular Season", 38, 15, 36, 51, 18, "1.342 P/GP in Moncton"),
+  ("nhl-9394", "1993–94", 1993, 32, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 2, 0, 0, 0, 0, "Final NHL regular season appearance"),
+  ("ahl-9394", "1993–94", 1993, 32, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Regular Season", 53, 20, 39, 59, 20, "1.113 P/GP regular season"),
+  ("ahl-9394-po", "1993–94", 1993, 32, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Playoffs", 19, 8, 11, 19, None, "Calder Cup Playoffs surge (1.000 P/GP)"),
+
+  ("ihl-9495", "1994–95", 1994, 33, "Denver Grizzlies", "DEN", "IHL", "Minor Pro", "Regular Season", 58, 15, 35, 50, 16, "Veteran playmaker in Denver"),
+  ("ihl-9495-po", "1994–95", 1994, 33, "Denver Grizzlies", "DEN", "IHL", "Minor Pro", "Playoffs", 16, 5, 25, 30, None, "IHL Turner Cup Champion · Led playoffs with 30 PTS (1.875 P/GP)"),
+  ("ihl-9596", "1995–96", 1995, 34, "Utah Grizzlies", "UTA", "IHL", "Minor Pro", "Regular Season", 36, 12, 34, 46, 24, "1.278 P/GP in final pro season"),
+  ("ihl-9596-po", "1995–96", 1995, 34, "Utah Grizzlies", "UTA", "IHL", "Minor Pro", "Playoffs", 16, 6, 13, 19, None, "Back-to-Back IHL Turner Cup Champion (1.188 P/GP)"),
+]
+
+DRAFT_210_COHORT = [
+  (1980, 10, 210, "Andy Brickley", "LW", "Philadelphia Flyers", 385, "Final pick of 1980 Draft · Bruins TV Analyst (NESN)"),
+  (1981, 10, 210, "Dave Randerson", "RW", "New York Islanders", 0, "Never played in NHL"),
+  (1982, 10, 210, "Eric Faust", "D", "New York Islanders", 0, "Never played in NHL"),
+  (1983, 11, 210, "Steve Kayser", "D", "Vancouver Canucks", 0, "Never played in NHL"),
+  (1984, 11, 210, "Jim Steen", "C", "Pittsburgh Penguins", 0, "Never played in NHL"),
+  (1985, 10, 210, "Bob Beers", "D", "Boston Bruins", 258, "Bruins Radio Color Analyst (98.5 The Sports Hub)"),
+  (1986, 11, 210, "Matt Lanza", "D", "Edmonton Oilers", 0, "Never played in NHL"),
+  (1987, 10, 210, "Mike Tinkham", "RW", "Edmonton Oilers", 0, "Never played in NHL"),
+  (1988, 10, 210, "Guy Darveau", "D", "Calgary Flames", 0, "Never played in NHL"),
+  (1989, 10, 210, "Dan Sawyer", "D", "Calgary Flames", 0, "Never played in NHL"),
+]
+
+# Top NHL players ever drafted 210th overall across 50+ NHL Drafts (ranked by career NHL points)
+DRAFT_210_ALL_TIME = [
+  (1, 1975, 15, 0, "Dave Taylor", "RW", "Los Angeles Kings", 1111, 1069, "Kings Captain · Triple Crown Line (217 total picks in '75)"),
+  (2, 1999, 7, 0, "Henrik Zetterberg", "C", "Detroit Red Wings", 1082, 960, "Stanley Cup · Conn Smythe · Red Wings Captain (272 picks in '99)"),
+  (3, 1980, 10, 1, "Andy Brickley", "LW", "Philadelphia Flyers", 385, 222, "ONLY top-3 #210 pick who was the literal final pick of his draft · NESN Bruins"),
+  (4, 1985, 10, 0, "Bob Beers", "D", "Boston Bruins", 258, 101, "Bruins Radio Color Analyst (98.5 The Sports Hub)"),
+  (5, 2014, 7, 1, "Jake Middleton", "D", "Los Angeles Kings", 415, 78, "Active stay-at-home NHL defenseman (final pick of 2014)"),
+  (6, 1992, 9, 0, "Jeff Toms", "LW", "New Jersey Devils", 231, 35, "NHL forward across 7 seasons"),
+  (7, 2012, 7, 0, "Jaycob Megna", "D", "Anaheim Ducks", 205, 29, "Stay-at-home NHL defenseman"),
+  (8, 2010, 7, 1, "Zach Trotman", "D", "Boston Bruins", 83, 13, "Drafted by Boston Bruins (final pick of 2010)"),
+]
+
+# Boston Bruins season-by-season regular season record during Brickley's broadcast tenure (1996-97 to 2025-26)
+BRUINS_BOOTH_SEASONS = [
+  ("1996–97", 1996, "WBZ / UPN 38 (1996–00)", "Bob Neumeier", 82, 26, 47, 9, 0, 61, 0, "WBZ Radio debut"),
+  ("1997–98", 1997, "WBZ / UPN 38 (1996–00)", "Fred Cusick / Dale Arnold", 82, 39, 30, 13, 0, 91, 1, "UPN 38 TV debut"),
+  ("1998–99", 1998, "WBZ / UPN 38 (1996–00)", "Dale Arnold", 82, 39, 30, 13, 0, 91, 1, "2nd round playoffs"),
+  ("1999–00", 1999, "WBZ / UPN 38 (1996–00)", "Dale Arnold", 82, 24, 33, 19, 6, 73, 0, ""),
+  ("2000–01", 2000, "NESN · Dale Arnold (2000–04)", "Dale Arnold", 82, 36, 30, 8, 8, 88, 0, "NESN debut"),
+  ("2001–02", 2001, "NESN · Dale Arnold (2000–04)", "Dale Arnold", 82, 43, 24, 6, 9, 101, 1, "Northeast Division title"),
+  ("2002–03", 2002, "NESN · Dale Arnold (2000–04)", "Dale Arnold", 82, 36, 31, 11, 4, 87, 1, ""),
+  ("2003–04", 2003, "NESN · Dale Arnold (2000–04)", "Dale Arnold", 82, 41, 19, 15, 7, 104, 1, "Northeast Division title"),
+  ("2005–06", 2005, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 29, 37, 0, 16, 74, 0, "Jack Edwards debut"),
+  ("2006–07", 2006, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 35, 41, 0, 6, 76, 0, ""),
+  ("2007–08", 2007, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 41, 29, 0, 12, 94, 1, "Return to playoffs"),
+  ("2008–09", 2008, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 53, 19, 0, 10, 116, 1, "1st in Eastern Conference"),
+  ("2009–10", 2009, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 39, 30, 0, 13, 91, 1, ""),
+  ("2010–11", 2010, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 46, 25, 0, 11, 103, 1, "Stanley Cup Champions"),
+  ("2011–12", 2011, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 49, 29, 0, 4, 102, 1, "Northeast Division title"),
+  ("2012–13", 2012, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 48, 28, 14, 0, 6, 62, 1, "Stanley Cup Finalist"),
+  ("2013–14", 2013, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 54, 19, 0, 9, 117, 1, "Presidents' Trophy"),
+  ("2014–15", 2014, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 41, 27, 0, 14, 96, 0, ""),
+  ("2015–16", 2015, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 42, 31, 0, 9, 93, 0, ""),
+  ("2016–17", 2016, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 44, 31, 0, 7, 95, 1, ""),
+  ("2017–18", 2017, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 50, 20, 0, 12, 112, 1, "2018 New England Emmy"),
+  ("2018–19", 2018, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 49, 24, 0, 9, 107, 1, "Stanley Cup Finalist"),
+  ("2019–20", 2019, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 70, 44, 14, 0, 12, 100, 1, "Presidents' Trophy"),
+  ("2020–21", 2020, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 56, 33, 16, 0, 7, 73, 1, ""),
+  ("2021–22", 2021, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 51, 26, 0, 5, 107, 1, ""),
+  ("2022–23", 2022, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 65, 12, 0, 5, 135, 1, "NHL Record 65 W / 135 PTS"),
+  ("2023–24", 2023, "NESN · Jack Edwards (2005–24)", "Jack Edwards", 82, 47, 20, 0, 15, 109, 1, "Final Edwards–Brickley season"),
+  ("2024–25", 2024, "NESN · Judd Sirott (2024–26)", "Judd Sirott", 82, 33, 39, 0, 10, 76, 0, "Judd Sirott debut"),
+  ("2025–26", 2025, "NESN · Judd Sirott (2024–26)", "Judd Sirott", 82, 45, 27, 0, 10, 100, 1, "30th season covering Bruins"),
+]
+
+
+def build_broadcast_seasons():
+    rows = [
+        ("bc-9697", "1996–97", 1996, "WBZ Radio (1030 AM)", "Radio", "Color Analyst", "Bob Neumeier", 82, 246.0, "Debut season in Bruins radio booth"),
+        ("bc-9798", "1997–98", 1997, "UPN 38 (WSBK-TV)", "TV (Regional)", "Color Analyst", "Fred Cusick / Dale Arnold", 55, 165.0, "Transition to over-the-air Bruins television"),
+        ("bc-9899", "1998–99", 1998, "UPN 38 (WSBK-TV)", "TV (Regional)", "Color Analyst", "Dale Arnold", 55, 165.0, "Second season on UPN 38"),
+        ("bc-9900", "1999–00", 1999, "UPN 38 / Regional", "TV (Regional)", "Color Analyst", "Dale Arnold", 55, 165.0, "Final pre-NESN regional TV season"),
+    ]
+    for yr in range(2000, 2026):
+        season = f"{yr}–{str(yr + 1)[2:]}"
+        if yr == 2004:
+            rows.append((f"bc-{str(yr)[2:]}{str(yr+1)[2:]}", season, yr, "NESN", "TV (Cable/RSN)", "Studio / Hockey Analyst", "NESN Desk", 0, 25.0, "NHL lockout season — studio & special programming"))
+            continue
+        if yr == 2012:
+            games, partner, note = 48, "Jack Edwards", "Lockout-shortened 48-game season + Stanley Cup Final run"
+        elif yr == 2019:
+            games, partner, note = 66, "Jack Edwards", "COVID-interrupted season + playoff coverage"
+        elif yr == 2020:
+            games, partner, note = 56, "Jack Edwards", "56-game East Division season"
+        elif yr == 2010:
+            games, partner, note = 74, "Jack Edwards", "2010–11 Stanley Cup Championship season"
+        elif yr == 2017:
+            games, partner, note = 72, "Jack Edwards", "2018 New England Emmy Winner (On Course With Andy Brickley)"
+        elif yr >= 2024:
+            games, partner = 72, "Judd Sirott"
+            note = "New NESN broadcast era alongside Judd Sirott" if yr == 2024 else "30th season covering Boston Bruins hockey"
+        elif yr >= 2005:
+            games, partner = 72, "Jack Edwards"
+            note = "NESN lead color analyst" + (" · Jack Edwards debut" if yr == 2005 else "")
+        else:
+            games, partner = 70, "Dale Arnold"
+            note = "NESN debut season as lead color analyst" if yr == 2000 else "NESN lead color analyst"
+
+        rows.append((
+            f"bc-{str(yr)[2:]}{str(yr+1)[2:]}",
+            season, yr, "NESN", "TV (Cable/RSN)", "Lead Color Analyst", partner,
+            games, round(games * 3.0, 1), note,
+        ))
+    rows.append(("bc-natl", "2006–2019", 2006, "NBC / Versus", "TV (National)", "National NHL Analyst", "National Broadcast Crews", 45, 135.0, "Selected national NHL regular-season & playoff telecasts"))
+    return rows
+
+
+AMATEUR_ROOTS = [
+    ("root-peewee", "1974", "Youth Hockey", "Quebec International Pee-Wee Tournament", "Quebec City, QC", "Competed on hockey's premier international youth stage."),
+    ("root-melrose", "1975–1979", "High School", "Melrose High School", "Melrose, MA", "Multi-sport standout in hockey & baseball; baseball captain and Middlesex League / D1 North All-Star. Inducted into Melrose High Athletics Hall of Fame (1988)."),
+    ("root-unh", "1979–1982", "NCAA Division I", "University of New Hampshire (UNH)", "Durham, NH", "Arrived as an unrecruited D1 walk-on under Charlie Holt. Recorded 68G, 69A, 137 PTS in 93 GP (1.473 P/GP), led UNH to the 1982 Frozen Four, earned First-Team All-American & Hobey Baker Finalist honors, and 1998 UNH Hall of Fame enshrinement."),
+]
+
+HONORS = [
+    ("hon-1980", "1980", "Draft", "NHL Entry Draft — Pick #210 (Final Pick)", "Philadelphia Flyers", "Selected 210th of 210 overall; #1 in NHL games played among all 1980s #210 picks."),
+    ("hon-1982a", "1982", "College", "NCAA (East) First-Team All-American", "University of New Hampshire", "53 points in 35 games; anchored UNH's 1982 NCAA Frozen Four run."),
+    ("hon-1982b", "1982", "College", "Hobey Baker Award Finalist", "NCAA Division I", "Recognized among college hockey's elite individual performers."),
+    ("hon-1988", "1988", "Hall of Fame", "Melrose High School Athletics Hall of Fame", "Melrose, MA", "Honored for multi-sport excellence in hockey and baseball."),
+    ("hon-1995", "1995 & 1996", "Championship", "2× IHL Turner Cup Champion", "Denver / Utah Grizzlies", "Back-to-back pro championships; 49 points in 32 combined playoff games (1.531 P/GP)."),
+    ("hon-1998", "1998", "Hall of Fame", "UNH Athletics Hall of Fame", "University of New Hampshire", "Enshrined as one of the Wildcats' all-time great forwards (137 PTS in 93 GP)."),
+    ("hon-2018", "2018", "Broadcasting", "Boston / New England Emmy Award Winner", "NATAS New England", "Winner for On Course With Andy Brickley, alongside multiple NESN Bruins Emmy honors."),
+]
+
+NOTABLE_ERAS = [
+    (
+        "era-pit", "1984–1985", "Pittsburgh Penguins", "Front-Row Seat to Mario Lemieux's Arrival",
+        "Mario Lemieux (HHOF)",
+        "Skated 45 games on the 1984–85 Penguins alongside 19-year-old rookie Mario Lemieux, witnessing the birth of one of hockey's greatest careers from the same locker room."
+    ),
+    (
+        "era-bos", "1988–1992", "Boston Bruins", "Hometown Peak With Bruins Royalty",
+        "Ray Bourque (HHOF) · Cam Neely (HHOF) · Adam Oates (HHOF)",
+        "Played 187 regular-season and playoff games for his hometown Bruins during a golden era at Boston Garden, posting a 76-point 82-GP pace in '89–90 and a 96-point pace in '91–92."
+    ),
+    (
+        "era-wpg", "1992–1993", "Winnipeg Jets", "Teemu Selänne's Historic 76-Goal Rookie Season",
+        "Teemu Selänne (HHOF) · Phil Housley (HHOF)",
+        "Part of the 1992–93 Winnipeg Jets roster during Teemu Selänne's record-shattering 76-goal, 132-point rookie campaign."
+    ),
+    (
+        "era-nesn", "1996–Present", "Boston Bruins Broadcast Booth", "Three Decades Chronicling Modern Bruins History",
+        "Patrice Bergeron · Zdeno Chára · Brad Marchand · David Pastrňák",
+        "Across 29 active seasons, covered 21 playoff appearances, 3 Stanley Cup Finals (2011, 2013, 2019), 3 Presidents' Trophies, the 2011 Cup, and the NHL-record 65-win 2022–23 season."
+    ),
+]
+
+
+def main():
+    if DB_PATH.exists():
+        DB_PATH.unlink()
+
+    SCHEMA_PATH.write_text(SCHEMA_SQL, encoding="utf-8")
+
+    conn = sqlite3.connect(DB_PATH)
+    conn.executescript(SCHEMA_SQL)
+
+    # 1. Playing seasons with 82-GP pace & 2024-25 era-adjusted points
+    playing_dicts = []
+    for row in RAW_PLAYING:
+        rec_id, season, start_yr, age, team, short, league, tier, comp, gp, g, a, pts, pim, milestone = row
+        ppg = round(pts / gp, 3) if (pts is not None and gp) else None
+        gpg = round(g / gp, 3) if (g is not None and gp) else None
+        apg = round(a / gp, 3) if (a is not None and gp) else None
+        goal_share = round(g / pts, 3) if (g is not None and pts) else None
+        pace_82 = round((pts / gp) * 82.0, 1) if (league == "NHL" and comp == "Regular Season" and gp and gp >= 10) else None
+        era_adj = round(pts * (MODERN_NHL_GPG / NHL_LEAGUE_GPG[season]), 1) if (league == "NHL" and comp == "Regular Season" and season in NHL_LEAGUE_GPG and pts is not None) else None
+
+        conn.execute(
+            "INSERT INTO playing_seasons VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (rec_id, season, start_yr, age, team, short, league, tier, comp, gp, g, a, pts, pim, ppg, gpg, apg, goal_share, pace_82, era_adj, milestone),
+        )
+        playing_dicts.append({
+            "id": rec_id, "season": season, "startYear": start_yr, "age": age,
+            "team": team, "teamShort": short, "league": league, "tier": tier,
+            "competition": comp, "gp": gp, "g": g, "a": a, "pts": pts, "pim": pim,
+            "ppg": ppg, "gpg": gpg, "apg": apg, "goalShare": goal_share,
+            "pace82": pace_82, "eraAdjPts": era_adj, "milestone": milestone,
+        })
+
+    # 2. Broadcast seasons
+    broadcast_rows = build_broadcast_seasons()
+    broadcast_dicts = []
+    cum_games = 0
+    for r in broadcast_rows:
+        conn.execute("INSERT INTO broadcast_seasons VALUES (?,?,?,?,?,?,?,?,?,?)", r)
+        if r[0] != "bc-natl":
+            cum_games += r[7]
+        broadcast_dicts.append({
+            "id": r[0], "season": r[1], "startYear": r[2], "network": r[3],
+            "medium": r[4], "role": r[5], "partner": r[6],
+            "estGames": r[7], "estHours": r[8], "notes": r[9],
+            "cumGames": cum_games if r[0] != "bc-natl" else None,
+        })
+
+    # 3. Bruins booth record
+    bruins_booth_dicts = []
+    for r in BRUINS_BOOTH_SEASONS:
+        season, sy, era_g, partner, gp, w, l, t, otl, pts, po, note = r
+        pts_pct = round(pts / (gp * 2.0), 3)
+        conn.execute(
+            "INSERT INTO bruins_booth_record VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (season, sy, era_g, partner, gp, w, l, t, otl, pts, pts_pct, po, note),
+        )
+        bruins_booth_dicts.append({
+            "season": season, "startYear": sy, "eraGroup": era_g, "partner": partner,
+            "gp": gp, "w": w, "l": l, "t": t, "otl": otl, "pts": pts,
+            "ptsPct": pts_pct, "madePlayoffs": bool(po), "note": note,
+        })
+
+    # 4. 1980s Pick #210 Cohort & All-Time #210 Leaderboard
+    cohort_dicts = []
+    for r in DRAFT_210_COHORT:
+        conn.execute("INSERT INTO draft_210_cohort VALUES (?,?,?,?,?,?,?,?)", r)
+        cohort_dicts.append({
+            "year": r[0], "round": r[1], "pick": r[2], "player": r[3],
+            "pos": r[4], "team": r[5], "nhlGp": r[6], "note": r[7],
+        })
+
+    all_time_210_dicts = []
+    for r in DRAFT_210_ALL_TIME:
+        conn.execute("INSERT INTO draft_210_all_time VALUES (?,?,?,?,?,?,?,?,?,?)", r)
+        all_time_210_dicts.append({
+            "rank": r[0], "year": r[1], "round": r[2], "isFinalPick": bool(r[3]),
+            "player": r[4], "pos": r[5], "team": r[6], "nhlGp": r[7], "nhlPts": r[8], "note": r[9],
+        })
+
+    for r in AMATEUR_ROOTS:
+        conn.execute("INSERT INTO amateur_roots VALUES (?,?,?,?,?,?)", r)
+    for r in HONORS:
+        conn.execute("INSERT INTO honors_registry VALUES (?,?,?,?,?,?)", r)
+    for r in NOTABLE_ERAS:
+        conn.execute("INSERT INTO notable_eras VALUES (?,?,?,?,?,?)", r)
+
+    # SQL Assertions & Analytics
+    cur = conn.cursor()
+    nhl_reg = cur.execute(
+        "SELECT SUM(gp), SUM(g), SUM(a), SUM(pts), SUM(pim), ROUND(SUM(era_adj_pts), 1) FROM playing_seasons WHERE league='NHL' AND competition='Regular Season'"
+    ).fetchone()
+    assert nhl_reg[:5] == (385, 82, 140, 222, 81), f"NHL regular season mismatch: {nhl_reg}"
+
+    all_totals = cur.execute(
+        "SELECT SUM(COALESCE(gp,0)), SUM(COALESCE(g,0)), SUM(COALESCE(a,0)), SUM(COALESCE(pts,0)) FROM playing_seasons"
+    ).fetchone()
+    total_gp, total_g, total_a, total_pts = all_totals
+
+    bos_split = cur.execute("SELECT gp, pts, ppg FROM v_bruins_hometown_alpha WHERE cohort LIKE 'Boston%'").fetchone()
+    non_bos_split = cur.execute("SELECT gp, pts, ppg FROM v_bruins_hometown_alpha WHERE cohort LIKE 'Other%'").fetchone()
+    hometown_lift_pct = round(((bos_split[2] - non_bos_split[2]) / non_bos_split[2]) * 100, 1)
+
+    minor_reg = cur.execute("SELECT SUM(gp), SUM(pts) FROM playing_seasons WHERE tier='Minor Pro' AND competition='Regular Season'").fetchone()
+    minor_po = cur.execute("SELECT SUM(gp), SUM(pts) FROM playing_seasons WHERE tier='Minor Pro' AND competition='Playoffs'").fetchone()
+    minor_reg_ppg = minor_reg[1] / minor_reg[0]
+    minor_po_ppg = minor_po[1] / minor_po[0]
+    clutch_lift_pct = round(((minor_po_ppg - minor_reg_ppg) / minor_reg_ppg) * 100, 1)
+
+    bc_totals = cur.execute("SELECT SUM(est_games), SUM(est_hours) FROM broadcast_seasons").fetchone()
+    est_ice_hours = round((total_gp * 15.0) / 60.0, 1)
+    bc_to_ice_ratio = round(bc_totals[1] / est_ice_hours, 1)
+
+    bruins_regional_bc = bc_totals[0] - 45
+    bruins_total_touched = 187 + bruins_regional_bc
+    bruins_history_pct = round((bruins_total_touched / 7500.0) * 100, 1)
+
+    # Partner booth splits
+    partner_order = [
+        "WBZ / UPN 38 (1996–00)",
+        "NESN · Dale Arnold (2000–04)",
+        "NESN · Jack Edwards (2005–24)",
+        "NESN · Judd Sirott (2024–26)",
+    ]
+    partner_rows = cur.execute("SELECT * FROM v_bruins_by_partner").fetchall()
+    partner_map = {r[0]: r for r in partner_rows}
+    partner_splits = []
+    for p in partner_order:
+        r = partner_map[p]
+        partner_splits.append({
+            "eraGroup": r[0], "seasons": r[1], "gp": r[2], "w": r[3], "l": r[4],
+            "t": r[5], "otl": r[6], "pts": r[7], "ptsPct": r[8], "playoffSeasons": r[9],
+        })
+
+    je = partner_map["NESN · Jack Edwards (2005–24)"]
+    all_bruins_booth = cur.execute("SELECT SUM(gp), SUM(w), SUM(l), SUM(t), SUM(otl), SUM(pts), SUM(made_playoffs) FROM bruins_booth_record").fetchone()
+    all_bruins_pct = round(all_bruins_booth[5] / (all_bruins_booth[0] * 2.0), 3)
+
+    pts_per_pim = round(222 / 81, 2)
+    cohort_total_gp = sum(c["nhlGp"] for c in cohort_dicts)
+    brick_cohort_share = round((385 / cohort_total_gp) * 100, 1)
+
+    quant_models = [
+        (
+            "qm-draft-cohort", "All-Time Draft Slot", "Pick #210 All-Time NHL Leaderboard",
+            "#3 All-Time in PTS (222) · #1 of 1980s", "80%+ of #210 Picks: 0 NHL GP", "Behind Only Taylor & Zetterberg",
+            "Across 50+ NHL Drafts, Brickley ranks #3 all-time in NHL points among 210th overall picks—trailing only Dave Taylor (1,069) and Henrik Zetterberg (960)—and is the only one of the top 3 who was literally the final pick of his draft."
+        ),
+        (
+            "qm-injury-pace", "Injury-Adjusted Pace", "Full-Health 82-Game Bruins Projection",
+            "96.3 PTS/82 ('91–92) · 76.3 ('89–90)", "28.3 Actual PTS/Season in BOS", "+85% Pace Over Actual Output",
+            "Injuries cut short Brickley's peak Boston seasons (43 GP in '89–90, 23 GP in '91–92). Healthy, his '91–92 rate translated to 36 goals and 60 assists over 82 games."
+        ),
+        (
+            "qm-hometown-alpha", "Franchise Split", "Hometown Bruins Production Lift",
+            f"{bos_split[2]:.3f} P/GP ({bos_split[1]} in {bos_split[0]} GP)",
+            f"{non_bos_split[2]:.3f} P/GP ({non_bos_split[1]} in {non_bos_split[0]} GP)",
+            f"+{bos_split[2] - non_bos_split[2]:.3f} P/GP (+{hometown_lift_pct}%)",
+            "Regular-season NHL scoring rate in Boston compared against his four other NHL stops (Philadelphia, Pittsburgh, New Jersey, Winnipeg)."
+        ),
+        (
+            "qm-edwards-booth", "Broadcast Record", "Bruins Record During Jack Edwards Era",
+            f"{je[3]}-{je[4]}-{je[6]} ({je[8]:.3f} PTS%)", f"Overall 30-Yr Booth: {all_bruins_pct:.3f} PTS%", f"15 Playoffs · 3 Finals · 2011 Cup",
+            f"Across 19 seasons with Jack Edwards (2005–2024), the Bruins won {je[3]} of {je[2]} regular-season games, captured the 2011 Stanley Cup, 3 Presidents' Trophies, and set the NHL record (65 W)."
+        ),
+        (
+            "qm-clutch-delta", "Postseason Model", "Minor-Pro Playoff Scoring Elevation",
+            f"{minor_po_ppg:.3f} P/GP ({minor_po[1]} in {minor_po[0]} GP)",
+            f"{minor_reg_ppg:.3f} P/GP ({minor_reg[1]} in {minor_reg[0]} GP)",
+            f"+{minor_po_ppg - minor_reg_ppg:.3f} P/GP (+{clutch_lift_pct}%)",
+            "Comparing AHL/IHL postseason scoring rate (peaking at 30 PTS in 16 GP during the 1995 Turner Cup run) against his minor-pro regular-season baseline."
+        ),
+        (
+            "qm-aging-curve", "Longevity Model", "Inverted Career Aging Curve",
+            "1.174 NHL P/GP (Age 30)", "Age 24–25 Typical NHL Winger Peak", "+5–6 Yr Peak Delay · 1.875 PO (Age 33)",
+            "While NHL forwards typically peak at ages 24–25, Brickley posted his highest NHL scoring rate at age 30 in Boston and led the IHL playoffs at age 33."
+        ),
+        (
+            "qm-discipline", "Efficiency & Special Teams", "Lady Byng Discipline & Clutch Scoring",
+            f"{pts_per_pim} PTS/PIM · 25 PPG · 11 GWG", "~0.80 PTS/PIM (1980s Avg Forward)", "3.4× League Discipline Ratio",
+            "Tallied 222 NHL points with only 81 career penalty minutes during the high-penalty 1980s—plus 25 power-play goals (30.5% of his goals) and 11 game-winners (2 in OT)."
+        ),
+        (
+            "qm-bruins-footprint", "Franchise History", "Boston Bruins Centennial Footprint",
+            f"~{bruins_total_touched:,} Bruins Games", "~7,500 All-Time Franchise Games (1924–2026)", f"~{bruins_history_pct}% of Franchise History",
+            f"Combining 187 NHL games played for Boston (reg + playoffs) with ~{bruins_regional_bc:,} regional Bruins broadcasts across WBZ, UPN 38, and NESN ({bc_to_ice_ratio}× broadcast-to-ice-time ratio)."
+        ),
+    ]
+
+    for m in quant_models:
+        conn.execute("INSERT INTO quant_models VALUES (?,?,?,?,?,?,?)", m)
+
+    conn.commit()
+    conn.close()
+
+    # Build age-curve dataset (Brickley actual P/GP by age vs stylized NHL forward benchmark)
+    age_buckets = {}
+    for r in playing_dicts:
+        if r["gp"] and r["pts"] is not None:
+            b = age_buckets.setdefault(r["age"], {"gp": 0, "pts": 0, "nhlGp": 0, "nhlPts": 0})
+            b["gp"] += r["gp"]
+            b["pts"] += r["pts"]
+            if r["league"] == "NHL" and r["competition"] == "Regular Season":
+                b["nhlGp"] += r["gp"]
+                b["nhlPts"] += r["pts"]
+
+    # Typical NHL forward relative scoring curve scaled to Brickley's NHL mean (~0.58)
+    nhl_norm_curve = {
+        18: 0.34, 19: 0.42, 20: 0.50, 21: 0.57, 22: 0.63, 23: 0.67, 24: 0.70,
+        25: 0.70, 26: 0.68, 27: 0.64, 28: 0.59, 29: 0.54, 30: 0.48, 31: 0.43,
+        32: 0.38, 33: 0.33, 34: 0.28,
+    }
+    aging_series = []
+    for age in range(18, 35):
+        b = age_buckets.get(age, {"gp": 0, "pts": 0, "nhlGp": 0, "nhlPts": 0})
+        aging_series.append({
+            "age": age,
+            "allPpg": round(b["pts"] / b["gp"], 3) if b["gp"] else None,
+            "nhlPpg": round(b["nhlPts"] / b["nhlGp"], 3) if b["nhlGp"] >= 10 else None,
+            "nhlBenchmark": nhl_norm_curve[age],
+        })
+
+    payload = {
+        "schemaVersion": "3.0.0",
+        "generatedBy": "build_db.py (SQLite 3 ETL)",
+        "profile": {
+            "fullName": "Andrew Brickley",
+            "displayName": "Andy Brickley",
+            "nickname": "Brick",
+            "born": "1961-08-09",
+            "hometown": "Melrose, Massachusetts",
+            "position": "Left Wing",
+            "shoots": "Left",
+            "college": "University of New Hampshire (UNH)",
+            "draft": "1980 NHL Entry Draft · Round 10 · Pick #210 of 210 (Philadelphia Flyers)",
+        },
+        "kpis": [
+            {"label": "NHL Games Played", "value": 385, "suffix": "", "sub": "+17 Playoff GP · 5 Franchises"},
+            {"label": "NHL Career Points", "value": 222, "suffix": "", "sub": f"{nhl_reg[5]} Era-Adj (2025) · 25 PPG"},
+            {"label": "Total Recorded PTS", "value": total_pts, "suffix": "", "sub": f"{total_gp} GP · {(total_pts/total_gp):.3f} Career P/GP"},
+            {"label": "All-Time #210 Rank", "value": "#3 PTS", "suffix": "", "sub": "Behind Only Taylor & Zetterberg", "rawText": True},
+            {"label": "Edwards–Brickley PTS%", "value": f".{int(round(je[8]*1000))}", "suffix": "", "sub": f"{je[3]}-{je[4]}-{je[6]} · 15 Playoffs · '11 Cup", "rawText": True},
+            {"label": "Bruins History Share", "value": f"~{bruins_history_pct}%", "suffix": "", "sub": f"{bruins_total_touched:,} Games Played or Called", "rawText": True},
+        ],
+        "quantModels": [
+            {
+                "id": m[0], "category": m[1], "metric": m[2],
+                "observed": m[3], "benchmark": m[4], "delta": m[5], "methodology": m[6],
+            }
+            for m in quant_models
+        ],
+        "splits": {
+            "bosPpg": bos_split[2],
+            "nonBosPpg": non_bos_split[2],
+            "hometownLiftPct": hometown_lift_pct,
+            "minorRegPpg": round(minor_reg_ppg, 3),
+            "minorPoPpg": round(minor_po_ppg, 3),
+            "clutchLiftPct": clutch_lift_pct,
+            "estIceHours": est_ice_hours,
+            "estBroadcastHours": bc_totals[1],
+            "estBroadcastGames": bc_totals[0],
+            "bcToIceRatio": bc_to_ice_ratio,
+            "bruinsHistoryPct": bruins_history_pct,
+            "eraAdjTotalPts": nhl_reg[5],
+            "ppGoals": 25,
+            "gwGoals": 11,
+            "otGoals": 2,
+            "ptsPerPim": pts_per_pim,
+            "allBruinsBooth": {
+                "gp": all_bruins_booth[0], "w": all_bruins_booth[1], "l": all_bruins_booth[2],
+                "t": all_bruins_booth[3], "otl": all_bruins_booth[4], "pts": all_bruins_booth[5],
+                "ptsPct": all_bruins_pct, "playoffAppearances": all_bruins_booth[6],
+            },
+        },
+        "playingRecords": playing_dicts,
+        "broadcastSeasons": broadcast_dicts,
+        "bruinsBoothRecord": bruins_booth_dicts,
+        "partnerSplits": partner_splits,
+        "draft210Cohort": cohort_dicts,
+        "draft210AllTime": all_time_210_dicts,
+        "agingSeries": aging_series,
+        "amateurRoots": [
+            {"id": r[0], "years": r[1], "level": r[2], "organization": r[3], "location": r[4], "details": r[5]}
+            for r in AMATEUR_ROOTS
+        ],
+        "honors": [
+            {"id": r[0], "year": r[1], "category": r[2], "title": r[3], "organization": r[4], "details": r[5]}
+            for r in HONORS
+        ],
+        "notableEras": [
+            {"id": r[0], "years": r[1], "team": r[2], "headline": r[3], "legends": r[4], "context": r[5]}
+            for r in NOTABLE_ERAS
+        ],
+    }
+
+    JSON_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    JS_PATH.write_text(
+        "// Auto-generated by build_db.py from andybrickley.db\nconst CAREER_DATA = "
+        + json.dumps(payload, indent=2)
+        + ";\n",
+        encoding="utf-8",
+    )
+
+    print(f"Built v3 {DB_PATH.name}: {len(playing_dicts)} playing, {len(broadcast_dicts)} broadcast, {len(bruins_booth_dicts)} Bruins seasons, {len(cohort_dicts)} cohort picks.")
+    print(f"Era-adj NHL PTS (2025 env): {nhl_reg[5]} (actual: 222) | Edwards-Brickley Bruins: {je[3]}-{je[4]}-{je[6]} ({je[8]:.3f})")
+    print(f"All 29 active booth seasons Bruins: {all_bruins_booth[1]}-{all_bruins_booth[2]}-{all_bruins_booth[3]}T-{all_bruins_booth[4]}OTL ({all_bruins_pct:.3f}), {all_bruins_booth[6]} playoffs")
+
+
+if __name__ == "__main__":
+    main()

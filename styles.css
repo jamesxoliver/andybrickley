@@ -1,0 +1,465 @@
+/* Pure Hockey-Reference / Sports-Reference Utility Stylesheet */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+a {
+  color: #004499;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #551a8b;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Compact Top Bar */
+.site-bar {
+  background: #111111;
+  color: #eeeeee;
+  border-bottom: 3px solid #ffb81c;
+  font-size: 12px;
+}
+
+.site-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.site-bar a {
+  color: #ffb81c;
+}
+
+.site-bar a:visited {
+  color: #ffb81c;
+}
+
+.site-name a {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.bar-sep {
+  color: #666666;
+  margin: 0 6px;
+}
+
+.bar-meta {
+  color: #aaaaaa;
+}
+
+.page-body {
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
+
+/* Player Bio Header + Summary Box */
+.player-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.player-bio {
+  flex: 1 1 520px;
+}
+
+.player-bio h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #000000;
+}
+
+.bio-line {
+  margin: 2px 0;
+  font-size: 13px;
+  color: #222222;
+}
+
+.summary-box {
+  flex: 0 1 460px;
+  border: 1px solid #bbbbbb;
+  background: #f8f8f8;
+}
+
+.summary-title {
+  background: #e4e4e4;
+  border-bottom: 1px solid #bbbbbb;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #222222;
+}
+
+.summary-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.summary-grid th,
+.summary-grid td {
+  padding: 5px 8px;
+  text-align: center;
+  border-right: 1px solid #dddddd;
+  border-bottom: 1px solid #dddddd;
+}
+
+.summary-grid tr:last-child td {
+  border-bottom: none;
+}
+
+.summary-grid th:last-child,
+.summary-grid td:last-child {
+  border-right: none;
+}
+
+.summary-grid th {
+  background: #f0f0f0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #444444;
+}
+
+.summary-grid td {
+  font-weight: 700;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.summary-grid .sum-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: #666666;
+}
+
+/* Jump Bar */
+.jump-bar {
+  padding: 8px 10px;
+  margin: 12px 0 16px;
+  background: #f3f3f3;
+  border: 1px solid #dddddd;
+  font-size: 12px;
+}
+
+.jump-bar a {
+  margin: 0 3px;
+}
+
+/* Section Headings */
+h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #000000;
+}
+
+h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.db-section {
+  margin-top: 24px;
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 2px solid #222222;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+.sec-head h2 {
+  margin: 0;
+}
+
+/* Plain Bulleted Notes */
+.notes-block {
+  margin-bottom: 18px;
+}
+
+.notes-list {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 28px;
+}
+
+.notes-list li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+  font-size: 12.5px;
+  color: #222222;
+}
+
+/* Controls Strip */
+.controls-strip {
+  background: #f5f5f5;
+  border: 1px solid #cccccc;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.preset-links {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.preset-tab {
+  margin: 0 3px;
+}
+
+.preset-tab.active {
+  font-weight: 700;
+  color: #000000 !important;
+  text-decoration: underline;
+}
+
+.filter-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.filter-inputs input,
+.filter-inputs select {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  border: 1px solid #aaaaaa;
+  background: #ffffff;
+  color: #111111;
+}
+
+.sql-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #dddddd;
+  font-size: 11.5px;
+}
+
+.sql-label {
+  font-weight: 700;
+  color: #444444;
+}
+
+.sql-line code {
+  font-family: Menlo, Consolas, Monaco, monospace;
+  font-size: 11px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 2px 6px;
+  color: #003366;
+}
+
+.sql-summary span {
+  margin-left: 10px;
+  color: #333333;
+}
+
+.util-btn {
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border: 1px solid #999999;
+  background: #f0f0f0;
+  color: #111111;
+  cursor: pointer;
+}
+
+.util-btn:hover {
+  background: #e2e2e2;
+}
+
+/* Iconic Hockey-Reference Dense Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  border: 1px solid #cccccc;
+}
+
+.sr-table th,
+.sr-table td {
+  padding: 4px 7px;
+  border: 1px solid #dddddd;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sr-table th {
+  background: #e8e8e8;
+  color: #111111;
+  font-weight: 700;
+  font-size: 11px;
+  border-bottom: 1px solid #999999;
+}
+
+.sr-table th.sortable {
+  cursor: pointer;
+}
+
+.sr-table th.sortable:hover,
+.sr-table th.sorted {
+  background: #dcdcdc;
+  text-decoration: underline;
+}
+
+.sr-table tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.sr-table tbody tr:hover {
+  background: #ffffcc;
+}
+
+.sr-table tfoot td {
+  background: #efefef;
+  font-weight: 700;
+  border-top: 2px solid #888888;
+}
+
+.sr-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pts-bold {
+  font-weight: 700;
+}
+
+.po-tag {
+  font-weight: 700;
+  color: #995c00;
+}
+
+.notes-col {
+  white-space: normal !important;
+  min-width: 200px;
+}
+
+/* Utility Chart Boxes */
+.chart-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.chart-box {
+  border: 1px solid #cccccc;
+  background: #ffffff;
+}
+
+.chart-full {
+  margin-bottom: 14px;
+}
+
+.chart-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #e8e8e8;
+  border-bottom: 1px solid #bbbbbb;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: #111111;
+}
+
+.chart-toggle {
+  font-size: 11px;
+}
+
+.chart-toggle a.active {
+  font-weight: 700;
+  color: #000000 !important;
+  text-decoration: underline;
+}
+
+.svg-wrap {
+  padding: 6px 8px 4px;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-foot {
+  padding: 5px 9px 6px;
+  font-size: 11px;
+  color: #444444;
+  border-top: 1px solid #dddddd;
+  background: #f5f5f5;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid #cccccc;
+  font-size: 11.5px;
+  color: #555555;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .chart-grid-2 { grid-template-columns: 1fr; }
+  .notes-list { columns: 1; }
+  .summary-box { flex: 1 1 100%; }
+}

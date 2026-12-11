@@ -186,7 +186,7 @@
     grid: "#e2e8f0",
     axis: "#94a3b8",
     rowSep: "#f1f5f9",
-    font: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    font: '"Libre Franklin", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
   };
 
   // FIGURE 1: All-Time Final Pick / All-Time #210 / 1980s #210 Cohort

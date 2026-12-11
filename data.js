@@ -2660,6 +2660,20 @@ const CAREER_DATA = {
   ],
   "broadcastLexicon": [
     {
+      "id": "lex-00a",
+      "phrase": "Will to win",
+      "theme": "Hockey Ethos",
+      "situation": "Playoff push / third-period comeback",
+      "meaning": "Brickley's signature phrase for competitive drive, resilience, and finding a way to close out tight hockey games."
+    },
+    {
+      "id": "lex-00b",
+      "phrase": "Believability",
+      "theme": "Team Identity",
+      "situation": "Momentum swing / locker-room confidence",
+      "meaning": "A hallmark Brickley term capturing a team's collective belief that they can win any shift, period, or series."
+    },
+    {
       "id": "lex-01",
       "phrase": "Get their skating game going",
       "theme": "Pace & Transition",

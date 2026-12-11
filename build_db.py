@@ -550,6 +550,8 @@ BRUINS_BROADCASTERS = [
 ]
 
 BROADCAST_LEXICON = [
+    ("lex-00a", "Will to win", "Hockey Ethos", "Playoff push / third-period comeback", "Brickley's signature phrase for competitive drive, resilience, and finding a way to close out tight hockey games."),
+    ("lex-00b", "Believability", "Team Identity", "Momentum swing / locker-room confidence", "A hallmark Brickley term capturing a team's collective belief that they can win any shift, period, or series."),
     ("lex-01", "Get their skating game going", "Pace & Transition", "2nd-period lull / hemmed in own zone", "Core diagnostic phrase when the Bruins look heavy-legged and need speed through the neutral zone."),
     ("lex-02", "Establish a forecheck", "Forecheck & Board Play", "Offensive-zone entry / dump-and-chase", "Emphasizes putting pucks deep and wearing down opposing defensemen below the goal line."),
     ("lex-03", "Good stick / Sticks in lanes", "Defensive Structure", "Penalty kill / defensive-zone coverage", "Highlights subtle, unglamorous stick positioning that disrupts royal-road passing seams."),

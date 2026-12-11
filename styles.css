@@ -164,10 +164,49 @@ a:visited {
   color: #666666;
 }
 
+/* Top-Level Career Mode Tabs (Classic Sports-Reference Folder Tabs) */
+.career-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 14px;
+  border-bottom: 2px solid #222222;
+}
+
+.career-tab {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border: 1px solid #bbbbbb;
+  border-bottom: none;
+  background: #ececec;
+  color: #333333;
+  cursor: pointer;
+  margin-bottom: -2px;
+}
+
+.career-tab:hover {
+  background: #e0e0e0;
+  color: #000000;
+}
+
+.career-tab.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #222222;
+  border-top: 3px solid #ffb81c;
+  border-bottom: 2px solid #ffffff;
+}
+
+.scope-hidden {
+  display: none !important;
+}
+
 /* Jump Bar */
 .jump-bar {
-  padding: 8px 10px;
-  margin: 12px 0 16px;
+  padding: 7px 10px;
+  margin: 10px 0 16px;
   background: #f3f3f3;
   border: 1px solid #dddddd;
   font-size: 12px;

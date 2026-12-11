@@ -2,6 +2,7 @@
 
 (function () {
   const state = {
+    careerMode: "all", // 'all' | 'playing' | 'broadcast'
     view: "playing",
     search: "",
     competition: "ALL",
@@ -39,9 +40,16 @@
       </tr>`;
   }
 
-  // 2. Plain Bulleted Analytical Notes
+  const BROADCAST_MODEL_IDS = new Set(["qm-edwards-booth", "qm-bruins-footprint"]);
+
+  // 2. Plain Bulleted Analytical Notes (filtered by careerMode)
   function renderNotes() {
-    document.getElementById("notes-list").innerHTML = CAREER_DATA.quantModels
+    const models = CAREER_DATA.quantModels.filter((m) => {
+      if (state.careerMode === "playing") return !BROADCAST_MODEL_IDS.has(m.id);
+      if (state.careerMode === "broadcast") return BROADCAST_MODEL_IDS.has(m.id);
+      return true;
+    });
+    document.getElementById("notes-list").innerHTML = models
       .map(
         (m) => `
       <li>
@@ -49,6 +57,49 @@
       </li>`
       )
       .join("");
+  }
+
+  function applyCareerMode(mode) {
+    state.careerMode = mode;
+
+    // Update top tab styles
+    document.querySelectorAll("#career-mode-tabs .career-tab").forEach((btn) => {
+      const active = btn.dataset.mode === mode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    // Show/hide scoped charts & sub-sections
+    document.querySelectorAll("[data-scope]").forEach((el) => {
+      const scope = el.dataset.scope;
+      const show = mode === "all" || scope === mode;
+      el.classList.toggle("scope-hidden", !show);
+    });
+
+    // Switch default table view & cumulative chart mode to match tab
+    resetFilters();
+    if (mode === "broadcast") {
+      state.view = "bruins-record";
+      state.tsMode = "broadcast";
+    } else {
+      state.view = "playing";
+      state.tsMode = "playing";
+    }
+
+    // Sync preset link highlight
+    const targetPreset = mode === "broadcast" ? "bruins-record" : "all-playing";
+    document.querySelectorAll("#preset-links a.preset-tab").forEach((el) => {
+      el.classList.toggle("active", el.dataset.preset === targetPreset);
+    });
+
+    // Sync cumulative trajectory toggle highlight
+    document.querySelectorAll("#ts-mode-tabs a").forEach((el) => {
+      el.classList.toggle("active", el.dataset.mode === state.tsMode);
+    });
+
+    renderNotes();
+    renderTimeSeries();
+    renderWorkbench();
   }
 
   // Shared Sports-Reference Chart Palette & Font
@@ -668,6 +719,12 @@
   }
 
   function bindEvents() {
+    document.getElementById("career-mode-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".career-tab");
+      if (!btn) return;
+      applyCareerMode(btn.dataset.mode);
+    });
+
     document.getElementById("cohort-mode-tabs").addEventListener("click", (e) => {
       const a = e.target.closest("a");
       if (!a) return;

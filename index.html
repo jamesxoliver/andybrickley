@@ -48,6 +48,13 @@
       </div>
     </header>
 
+    <!-- Top-Level Career Mode Tabs (Hockey-Reference style) -->
+    <div class="career-tabs" id="career-mode-tabs" role="tablist" aria-label="Career view">
+      <button type="button" class="career-tab active" data-mode="all" role="tab" aria-selected="true">Full Archive (1974–2026)</button>
+      <button type="button" class="career-tab" data-mode="playing" role="tab" aria-selected="false">Playing Career (1974–1996)</button>
+      <button type="button" class="career-tab" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
+    </div>
+
     <!-- Plain Jump Links -->
     <nav class="jump-bar" aria-label="Jump to section">
       <strong>Jump to:</strong>
@@ -143,7 +150,7 @@
       </div>
 
       <div class="chart-grid-2">
-        <div class="chart-box" id="sec-210">
+        <div class="chart-box" id="sec-210" data-scope="playing">
           <div class="chart-bar">
             <strong id="cohort-fig-title">All-Time NHL #210 Draft Picks — Career Points</strong>
             <span class="chart-toggle" id="cohort-mode-tabs">
@@ -155,7 +162,7 @@
           <div class="chart-foot" id="cohort-fig-note"></div>
         </div>
 
-        <div class="chart-box" id="sec-splits">
+        <div class="chart-box" id="sec-splits" data-scope="playing">
           <div class="chart-bar">
             <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points (≥12 GP)</strong>
           </div>
@@ -163,7 +170,7 @@
           <div class="chart-foot">Dark bars: actual NHL points. Gold dots: full-health 82-game pace (76.3 in '89–90; 96.3 in '91–92 with Boston).</div>
         </div>
 
-        <div class="chart-box">
+        <div class="chart-box" data-scope="playing">
           <div class="chart-bar">
             <strong>Aging Curve — Brickley P/GP vs. Typical NHL Winger</strong>
           </div>
@@ -171,7 +178,7 @@
           <div class="chart-foot">NHL wingers typically peak at 24–25 (dashed). Brickley peaked in the NHL at age 30 (1.174 P/GP in Boston).</div>
         </div>
 
-        <div class="chart-box">
+        <div class="chart-box" data-scope="playing">
           <div class="chart-bar">
             <strong>Conditional Splits — Hometown Bruins Lift &amp; Postseason Elevation</strong>
           </div>
@@ -179,7 +186,7 @@
           <div class="chart-foot">Boston Bruins NHL P/GP (0.638) vs. 4 other NHL teams (0.524, +21.8%). Minor-pro playoffs (1.333) vs. reg. season (1.050, +27.0%).</div>
         </div>
 
-        <div class="chart-box">
+        <div class="chart-box" data-scope="playing">
           <div class="chart-bar">
             <strong>Era-Adjusted NHL Points (Actual vs. 2024–25 Scoring Env.)</strong>
           </div>
@@ -187,7 +194,7 @@
           <div class="chart-foot">Normalized from 1982–94 league scoring (3.24–3.94 G/GP) to 2024–25 (3.01 G/GP): 222 actual = 179.9 era-adjusted PTS.</div>
         </div>
 
-        <div class="chart-box" id="sec-booth">
+        <div class="chart-box" id="sec-booth" data-scope="broadcast">
           <div class="chart-bar">
             <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
           </div>
@@ -196,7 +203,7 @@
         </div>
       </div>
 
-      <div class="chart-box chart-full">
+      <div class="chart-box chart-full" data-scope="broadcast">
         <div class="chart-bar">
           <strong>Boston Bruins Season-by-Season Points % Across Brickley's 30-Year Booth Tenure (1996–2026)</strong>
         </div>
@@ -242,14 +249,16 @@
         </table>
       </div>
 
-      <h3>Amateur Roots (1974–1982)</h3>
-      <div class="table-scroll" style="margin-bottom:18px;">
-        <table class="sr-table">
-          <thead>
-            <tr><th>Years</th><th>Level</th><th>Organization</th><th>Location</th><th>Notes</th></tr>
-          </thead>
-          <tbody id="roots-tbody"></tbody>
-        </table>
+      <div data-scope="playing">
+        <h3>Amateur Roots (1974–1982)</h3>
+        <div class="table-scroll" style="margin-bottom:18px;">
+          <table class="sr-table">
+            <thead>
+              <tr><th>Years</th><th>Level</th><th>Organization</th><th>Location</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="roots-tbody"></tbody>
+          </table>
+        </div>
       </div>
 
       <h3>Notable Locker Rooms &amp; Broadcast Eras</h3>
@@ -262,14 +271,16 @@
         </table>
       </div>
 
-      <h3 id="sec-transactions">NHL Transactions, Debuts &amp; Career Chronology</h3>
-      <div class="table-scroll" style="margin-bottom:18px;">
-        <table class="sr-table">
-          <thead>
-            <tr><th>Date</th><th>Type</th><th>Organization</th><th>Details</th></tr>
-          </thead>
-          <tbody id="tx-tbody"></tbody>
-        </table>
+      <div data-scope="playing">
+        <h3 id="sec-transactions">NHL Transactions, Debuts &amp; Career Chronology</h3>
+        <div class="table-scroll" style="margin-bottom:18px;">
+          <table class="sr-table">
+            <thead>
+              <tr><th>Date</th><th>Type</th><th>Organization</th><th>Details</th></tr>
+            </thead>
+            <tbody id="tx-tbody"></tbody>
+          </table>
+        </div>
       </div>
 
       <h3>Data Provenance &amp; Methodology</h3>

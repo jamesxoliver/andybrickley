@@ -968,6 +968,7 @@ def main():
             for r in CAREER_TRAVEL_LOG
         ],
         "travelSummary": travel_summary,
+        "bruinsBroadcastSplits": json.loads((BASE_DIR / "bruins_broadcast_splits.json").read_text(encoding="utf-8")),
         "shootingAccuracy": {
             "cohortN": 1635,
             "minShots": 400,

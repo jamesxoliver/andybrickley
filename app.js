@@ -5,6 +5,7 @@
     careerMode: "playing", // 'playing' | 'broadcast'
     accuracyMode: "bellcurve", // 'bellcurve' | 'seasons' | 'splits'
     cohortMode: "finalpick", // 'finalpick' | 'alltime' | '1980s'
+    bcCalMode: "day", // 'day' | 'month'
     view: "playing",
     search: "",
     competition: "ALL",
@@ -979,6 +980,188 @@
     }, true);
   }
 
+  function renderBroadcastSplitsCharts() {
+    const sp = CAREER_DATA.bruinsBroadcastSplits;
+    if (!sp) return;
+
+    // 1. TD Garden Home vs. Road
+    const cHR = getChart("chart-bc-homeroad");
+    if (cHR) {
+      const h = sp.home, r = sp.road;
+      cHR.setOption({
+        animationDuration: 550,
+        grid: { left: 48, right: 20, top: 28, bottom: 38 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const isH = p[0].dataIndex === 0;
+            const d = isH ? h : r;
+            return `<div style="font-weight:700;">${isH ? "TD Garden (Home)" : "On the Road"} (${d.gp.toLocaleString()} GP)</div>
+                    <div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${d.w}-${d.l}-${d.t}T-${d.otl}OTL)</div>
+                    <div style="color:${T.muted};margin-top:2px;">Goals: ${d.gf.toLocaleString()} GF / ${d.ga.toLocaleString()} GA (<strong>+${d.diff}</strong>)</div>`;
+          },
+        },
+        xAxis: {
+          type: "category",
+          data: [`TD Garden Home\n(${h.gp.toLocaleString()} GP · +${h.diff})`, `On the Road\n(${r.gp.toLocaleString()} GP · +${r.diff})`],
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 },
+        },
+        yAxis: {
+          type: "value",
+          min: 0.40,
+          max: 0.70,
+          axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 },
+          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+        },
+        series: [{
+          type: "bar",
+          barWidth: 64,
+          data: [
+            { value: h.ptsPct, itemStyle: { color: T.gold, borderRadius: [8, 8, 0, 0] } },
+            { value: r.ptsPct, itemStyle: { color: T.ink, borderRadius: [8, 8, 0, 0] } },
+          ],
+          label: { show: true, position: "top", formatter: (p) => p.value.toFixed(3), fontSize: 13, fontWeight: 700, color: T.ink },
+          markLine: {
+            symbol: "none",
+            silent: true,
+            lineStyle: { color: T.muted, width: 1.3, type: "dashed" },
+            label: { formatter: ".500", color: T.muted, fontSize: 10.5, fontWeight: 700, position: "insideEndTop" },
+            data: [{ yAxis: 0.500 }],
+          },
+        }],
+      }, true);
+    }
+
+    // 2. Day of Week / Month Split
+    const cCal = getChart("chart-bc-cal");
+    if (cCal) {
+      const isDay = state.bcCalMode === "day";
+      const rows = isDay ? sp.byDay : sp.byMonth;
+      const tEl = document.getElementById("bc-cal-title");
+      const sEl = document.getElementById("bc-cal-sub");
+      if (tEl) tEl.textContent = isDay ? "Bruins PTS% by Day of the Week" : "Bruins PTS% by Month of the Season";
+      if (sEl) sEl.textContent = isDay
+        ? "Saturday is Boston's strongest day (.632 PTS%, +258 diff); Friday is the only day with a negative goal differential (-18)."
+        : "November is the Bruins' peak month during Brickley's tenure (.639 PTS%, 201-103-16T-33OTL, +132 diff).";
+
+      cCal.setOption({
+        animationDuration: 500,
+        grid: { left: 46, right: 16, top: 28, bottom: 32 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = rows[p[0].dataIndex];
+            const sign = d.diff >= 0 ? `+${d.diff}` : `${d.diff}`;
+            return `<div style="font-weight:700;">${isDay ? d.day : d.month} (${d.gp} GP)</div>
+                    <div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${d.w}-${d.l}-${d.t}T-${d.otl}OTL)</div>
+                    <div style="color:${T.muted};margin-top:2px;">Goal Diff: <strong>${sign}</strong> (${d.gf} GF / ${d.ga} GA)</div>`;
+          },
+        },
+        xAxis: {
+          type: "category",
+          data: rows.map((d) => (isDay ? d.day : d.month)),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 },
+        },
+        yAxis: {
+          type: "value",
+          min: 0.45,
+          max: 0.68,
+          axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 },
+          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+        },
+        series: [{
+          type: "bar",
+          barWidth: "54%",
+          data: rows.map((d) => {
+            const isPeak = (isDay && d.day === "Sat") || (!isDay && d.month === "Nov");
+            const isLow = d.diff < 0;
+            return {
+              value: d.ptsPct,
+              itemStyle: { color: isPeak ? T.gold : isLow ? "#94a3b8" : T.ink, borderRadius: [6, 6, 0, 0] },
+            };
+          }),
+          label: { show: true, position: "top", formatter: (p) => p.value.toFixed(3), fontSize: 10.5, fontWeight: 700, color: T.ink },
+          markLine: {
+            symbol: "none",
+            silent: true,
+            lineStyle: { color: T.muted, width: 1.3, type: "dashed" },
+            label: { formatter: ".500", color: T.muted, fontSize: 10, fontWeight: 700, position: "insideEndTop" },
+            data: [{ yAxis: 0.500 }],
+          },
+        }],
+      }, true);
+    }
+
+    // 3. Top 12 Most-Faced Rivals
+    const cRiv = getChart("chart-bc-rivals");
+    if (cRiv) {
+      const names = {
+        TBL: "Tampa Bay Lightning", PHI: "Philadelphia Flyers", PIT: "Pittsburgh Penguins",
+        NJD: "New Jersey Devils", TOR: "Toronto Maple Leafs", FLA: "Florida Panthers",
+        NYI: "New York Islanders", BUF: "Buffalo Sabres", OTT: "Ottawa Senators",
+        WSH: "Washington Capitals", MTL: "Montreal Canadiens", NYR: "New York Rangers",
+      };
+      const sorted = [...sp.topRivals].sort((a, b) => a.ptsPct - b.ptsPct);
+      cRiv.setOption({
+        animationDuration: 550,
+        grid: { left: 162, right: 64, top: 18, bottom: 28 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = sorted[p[0].dataIndex];
+            const sign = d.diff >= 0 ? `+${d.diff}` : `${d.diff}`;
+            return `<div style="font-weight:700;">vs. ${names[d.opp] || d.opp} (${d.gp} GP)</div>
+                    <div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${d.w}-${d.l}-${d.t}T-${d.otl}OTL)</div>
+                    <div style="color:${T.muted};margin-top:2px;">Goal Diff: <strong>${sign}</strong> (${d.gf} GF / ${d.ga} GA)</div>`;
+          },
+        },
+        xAxis: {
+          type: "value",
+          min: 0.45,
+          max: 0.70,
+          axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 },
+          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+        },
+        yAxis: {
+          type: "category",
+          data: sorted.map((d) => `${names[d.opp] || d.opp} (${d.gp})`),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: T.ink, fontSize: 11, fontWeight: 500 },
+        },
+        series: [{
+          type: "bar",
+          barWidth: 16,
+          data: sorted.map((d) => ({
+            value: d.ptsPct,
+            itemStyle: {
+              color: d.ptsPct >= 0.62 ? T.gold : d.diff < 0 ? "#94a3b8" : T.ink,
+              borderRadius: [0, 5, 5, 0],
+            },
+          })),
+          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11, fontWeight: 700 },
+          markLine: {
+            symbol: "none",
+            silent: true,
+            lineStyle: { color: T.ink, width: 1.4, type: "dashed" },
+            label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end" },
+            data: [{ xAxis: 0.500 }],
+          },
+        }],
+      }, true);
+    }
+  }
+
   function renderExtraCharts() {
     // Splits
     const cSplits = getChart("chart-splits");
@@ -1162,6 +1345,7 @@
       renderBruinsTimeline();
       renderPartnerChart();
       renderLongevityChart();
+      renderBroadcastSplitsCharts();
     }
     renderExtraCharts();
     renderWorkbench();
@@ -1481,6 +1665,18 @@
       state.cohortMode = btn.dataset.mode;
       renderCohortChart();
     });
+
+    const bcCalTabs = document.getElementById("bc-cal-tabs");
+    if (bcCalTabs) {
+      bcCalTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        bcCalTabs.querySelectorAll(".seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.bcCalMode = btn.dataset.mode;
+        renderBroadcastSplitsCharts();
+      });
+    }
 
     const moreDet = document.getElementById("sec-more-charts");
     if (moreDet) moreDet.addEventListener("toggle", () => { if (moreDet.open) { renderExtraCharts(); resizeVisibleCharts(); } });

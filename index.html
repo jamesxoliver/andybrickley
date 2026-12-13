@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 94.9th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261213m" />
+  <link rel="stylesheet" href="styles.css?v=20261213n" />
 </head>
 <body>
 
@@ -228,13 +228,13 @@
         </div>
       </div>
 
-      <!-- BROADCAST 2-UP BENTO -->
+      <!-- BROADCAST 2x2 BENTO + FULL-WIDTH RIVALS -->
       <div class="bento-grid-2" data-scope="broadcast">
         <div class="dash-card">
           <div class="dash-head">
             <div>
               <h3>Bruins Record by Broadcast Partner (1996–2026)</h3>
-              <p class="dash-sub">Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%, 15 playoff runs, 2011 Cup).</p>
+              <p class="dash-sub">Jack Edwards era (19 yrs): 840-464-182 (.627 PTS%, 15 playoff runs, 2011 Cup).</p>
             </div>
           </div>
           <div id="chart-partner" class="echart-box echart-md"></div>
@@ -249,6 +249,41 @@
           </div>
           <div id="chart-longevity" class="echart-box echart-md"></div>
         </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>TD Garden Fortress vs. Road (1996–2026)</h3>
+              <p class="dash-sub">.629 PTS% and +560 goal differential at home vs. .559 PTS% (+27) on the road across 2,306 games.</p>
+            </div>
+          </div>
+          <div id="chart-bc-homeroad" class="echart-box echart-md"></div>
+          <div class="dash-foot">Total drama witnessed: 14,198 NHL goals (7,420 BOS / 6,778 OPP), 966 one-goal games, 385 OT games, 176 shootouts, and 172 Bruins shutouts.</div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="bc-cal-title">Bruins PTS% by Day of the Week</h3>
+              <p class="dash-sub" id="bc-cal-sub">Saturday is Boston's strongest day (.632 PTS%, +258 diff); Friday is the only day with a negative goal differential (-18).</p>
+            </div>
+            <div class="seg-tabs" id="bc-cal-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="day">By Day</button>
+              <button type="button" class="seg-tab" data-mode="month">By Month</button>
+            </div>
+          </div>
+          <div id="chart-bc-cal" class="echart-box echart-md"></div>
+        </div>
+      </div>
+
+      <div class="dash-card" data-scope="broadcast" style="margin-bottom:24px;">
+        <div class="dash-head">
+          <div>
+            <h3>Bruins Record vs. Top 12 Most-Faced Rivals (1996–2026)</h3>
+            <p class="dash-sub">Exact regular-season PTS% against the 12 franchises Brickley has watched Boston face 107 to 150 times. Hover any bar for full W-L-OTL and goal differential.</p>
+          </div>
+        </div>
+        <div id="chart-bc-rivals" class="echart-box echart-lg"></div>
       </div>
 
       <!-- Collapsible Extra Charts -->
@@ -512,7 +547,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261213m"></script>
-  <script src="app.js?v=20261213m"></script>
+  <script src="data.js?v=20261213n"></script>
+  <script src="app.js?v=20261213n"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 94.9th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261213u" />
+  <link rel="stylesheet" href="styles.css?v=20261213v" />
 </head>
 <body>
 
@@ -52,65 +52,11 @@
     </div>
   </header>
 
-  <!-- 3. LEAD INTERACTIVE DASHBOARD BAND (Rink Ice #f6f8fb) -->
-  <section class="band band-ice" id="sec-lead">
+  <!-- 2. LEAD CENTERPIECE BAND (Rink Ice #f6f8fb): Mr. Irrelevant / 29.1% Bruins Legacy -->
+  <section class="band band-ice" id="sec-obsidian">
     <div class="container">
 
-      <!-- PLAYING LEAD: Shooting Accuracy Precision Lab -->
-      <div data-scope="playing">
-        <div class="section-intro">
-          <p class="eyebrow">Shooting accuracy</p>
-          <h2>Top 5.1% of every NHL forward in history.</h2>
-          <p class="section-sub">Across all 1,635 NHL forwards with at least 400 career shots on goal, Brickley's 16.94% shooting percentage ranks #83 all-time (+1.75σ above the 12.03% mean), ahead of Brett Hull, Sidney Crosby, and Alex Ovechkin.</p>
-        </div>
-
-        <div class="dash-card">
-          <div class="dash-head">
-            <div>
-              <h3 id="acc-card-title">All-Time NHL Forward Shooting Percentage Distribution</h3>
-              <p class="dash-sub" id="acc-card-sub">Real 1%-bin histogram and density curve across 1,635 NHL forwards (≥400 SOG). Scrub any point for exact counts.</p>
-            </div>
-            <div class="seg-tabs" id="accuracy-mode-tabs" role="tablist">
-              <button type="button" class="seg-tab active" data-mode="bellcurve">Bell Curve</button>
-              <button type="button" class="seg-tab" data-mode="seasons">By Season (35.7%)</button>
-              <button type="button" class="seg-tab" data-mode="splits">Team &amp; Home/Road</button>
-            </div>
-          </div>
-
-          <div id="chart-accuracy" class="echart-box echart-lg"></div>
-          <div class="dash-foot">82 goals on 484 career NHL shots (16.94% · 94.9th %ile) · 22 perfect 100%-shooting games · 2 NHL Hat Tricks · 17.98% Road S% vs. 16.02% Home S%. Source: Official NHL Stats API.</div>
-        </div>
-      </div>
-
-      <!-- BROADCAST LEAD: 30-Season Bruins Booth Calendar Command Center -->
-      <div data-scope="broadcast">
-        <div class="section-intro">
-          <p class="eyebrow">30 seasons in the booth</p>
-          <h2>Every Bruins season from 1996 to 2026.</h2>
-          <p class="section-sub">Across 29 active NHL seasons on WBZ, UPN 38, NESN, and NBC, Brickley has called 21 playoff runs, 3 Stanley Cup Finals, 3 Presidents' Trophies, and the 2011 Stanley Cup championship.</p>
-        </div>
-
-        <div class="dash-card">
-          <div class="dash-head">
-            <div>
-              <h3>30-Season Boston Bruins Booth Calendar (1996–2026)</h3>
-              <p class="dash-sub">Interactive season-by-season calendar colored by postseason outcome. Hover or tap any season tile for full W–L–OTL record and partner.</p>
-            </div>
-          </div>
-
-          <div id="chart-heatmap" class="echart-box echart-heatmap"></div>
-          <div class="dash-foot">29 active seasons: 1,202–774–94T–236OTL (.593 PTS%) · Jack Edwards era (19 yrs): .627 PTS%. Source: Boston Bruins Franchise Index &amp; NESN archive.</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 4. SIGNATURE DEEP GARDEN OBSIDIAN BAND (#0b0f17 ,  Stripe Global Scale Centerpiece) -->
-  <section class="band band-obsidian" id="sec-obsidian">
-    <div class="container">
-
-      <!-- PLAYING CENTERPIECE: NHL "Mr. Irrelevant" (#210 of 210) -->
+      <!-- PLAYING LEAD: NHL "Mr. Irrelevant" (#210 of 210) -->
       <div data-scope="playing" id="sec-mr-irrelevant">
         <div class="section-intro section-intro-dark">
           <p class="eyebrow eyebrow-gold">1980 NHL Draft · Final Pick (#210 of 210)</p>
@@ -149,7 +95,7 @@
         </div>
       </div>
 
-      <!-- BROADCAST CENTERPIECE: 30-Year Franchise Footprint + Top 12 Rivals -->
+      <!-- BROADCAST LEAD: 30-Year Franchise Footprint + Top 12 Rivals -->
       <div data-scope="broadcast">
         <div class="section-intro section-intro-dark">
           <p class="eyebrow eyebrow-gold">Franchise footprint · 1924–2026</p>
@@ -180,6 +126,60 @@
             </div>
           </div>
           <div id="chart-bc-rivals" class="echart-box echart-lg"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. PRECISION & CALENDAR SHOWCASE BAND (Pure White + Gold Top Accent) -->
+  <section class="band band-obsidian" id="sec-lead">
+    <div class="container">
+
+      <!-- PLAYING: Shooting Accuracy Precision Lab -->
+      <div data-scope="playing">
+        <div class="section-intro">
+          <p class="eyebrow">Shooting accuracy</p>
+          <h2>Top 5.1% of every NHL forward in history.</h2>
+          <p class="section-sub">Across all 1,635 NHL forwards with at least 400 career shots on goal, Brickley's 16.94% shooting percentage ranks #83 all-time (+1.75σ above the 12.03% mean), ahead of Brett Hull, Sidney Crosby, and Alex Ovechkin.</p>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="acc-card-title">All-Time NHL Forward Shooting Percentage Distribution</h3>
+              <p class="dash-sub" id="acc-card-sub">Real 1%-bin histogram and density curve across 1,635 NHL forwards (≥400 SOG). Scrub any point for exact counts.</p>
+            </div>
+            <div class="seg-tabs" id="accuracy-mode-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="bellcurve">Bell Curve</button>
+              <button type="button" class="seg-tab" data-mode="seasons">By Season (35.7%)</button>
+              <button type="button" class="seg-tab" data-mode="splits">Team &amp; Home/Road</button>
+            </div>
+          </div>
+
+          <div id="chart-accuracy" class="echart-box echart-lg"></div>
+          <div class="dash-foot">82 goals on 484 career NHL shots (16.94% · 94.9th %ile) · 22 perfect 100%-shooting games · 2 NHL Hat Tricks · 17.98% Road S% vs. 16.02% Home S%. Source: Official NHL Stats API.</div>
+        </div>
+      </div>
+
+      <!-- BROADCAST: 30-Season Bruins Booth Calendar Command Center -->
+      <div data-scope="broadcast">
+        <div class="section-intro">
+          <p class="eyebrow">30 seasons in the booth</p>
+          <h2>Every Bruins season from 1996 to 2026.</h2>
+          <p class="section-sub">Across 29 active NHL seasons on WBZ, UPN 38, NESN, and NBC, Brickley has called 21 playoff runs, 3 Stanley Cup Finals, 3 Presidents' Trophies, and the 2011 Stanley Cup championship.</p>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>30-Season Boston Bruins Booth Calendar (1996–2026)</h3>
+              <p class="dash-sub">Interactive season-by-season calendar colored by postseason outcome. Hover or tap any season tile for full W–L–OTL record and partner.</p>
+            </div>
+          </div>
+
+          <div id="chart-heatmap" class="echart-box echart-heatmap"></div>
+          <div class="dash-foot">29 active seasons: 1,202–774–94T–236OTL (.593 PTS%) · Jack Edwards era (19 yrs): .627 PTS%. Source: Boston Bruins Franchise Index &amp; NESN archive.</div>
         </div>
       </div>
 
@@ -584,7 +584,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261213u"></script>
-  <script src="app.js?v=20261213u"></script>
+  <script src="data.js?v=20261213v"></script>
+  <script src="app.js?v=20261213v"></script>
 </body>
 </html>

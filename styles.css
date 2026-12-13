@@ -207,45 +207,41 @@ a:hover {
 }
 
 .summary-grid {
-  width: 100%;
-  border-collapse: collapse;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
 }
 
-.summary-box .summary-grid th,
-.summary-box .summary-grid td {
-  padding: 8px 10px 8px 0;
-  text-align: left;
-  vertical-align: top;
-}
-
-.summary-box .summary-grid tr:nth-child(2) td {
+.summary-item {
+  padding: 10px 12px 12px 0;
   border-bottom: 1px solid var(--rule);
-  padding-bottom: 12px;
+  min-width: 0;
 }
 
-.summary-box .summary-grid th {
+.summary-item:nth-child(n+4) {
+  border-bottom: none;
+}
+
+.sum-label {
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
-  padding-bottom: 2px;
-  padding-top: 10px;
+  margin-bottom: 2px;
 }
 
-.summary-box .summary-grid td {
+.sum-val {
   font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  padding-top: 1px;
   line-height: 1.15;
 }
 
-.summary-box .summary-grid .sum-sub {
-  display: block;
+.sum-sub {
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0;
@@ -932,11 +928,29 @@ h3 {
 
 @media (max-width: 680px) {
   .wrap { padding: 0 16px; }
-  .player-header { padding-top: 22px; padding-bottom: 20px; }
-  .bio-sub { font-size: 15px; }
+  .site-bar-inner { padding-top: 9px; padding-bottom: 9px; gap: 6px; }
+  .site-exports { gap: 10px; font-size: 11.5px; }
+  .player-header { padding-top: 18px; padding-bottom: 18px; gap: 18px; }
+  .bio-sub { font-size: 14.5px; margin-bottom: 12px; }
+  .bio-meta-grid { font-size: 12.5px; gap: 5px; }
+  .meta-k { min-width: 68px; }
+
+  /* Roomy 2x3 Career Summary Grid on Phones */
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .summary-item { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .summary-item:nth-child(n+4) { border-bottom: 1px solid var(--rule); }
+  .summary-item:nth-last-child(-n+2) { border-bottom: none; }
+  .sum-val { font-size: 21px; }
+
+  .db-section { margin-top: 34px; padding-top: 18px; }
+  .highlights-strip { padding: 12px 0 14px; }
+  .highlights-list li { font-size: 14px; }
 
   .career-tabs {
-    gap: 16px;
+    gap: 18px;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -944,7 +958,10 @@ h3 {
 
   .career-tab {
     white-space: nowrap;
-    font-size: 13px;
+    font-size: 13.5px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .jump-bar {
@@ -952,7 +969,21 @@ h3 {
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+
+  /* Single-row swipeable Views bar on mobile */
+  .preset-links {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
   }
 
   .filter-inputs {
@@ -964,6 +995,7 @@ h3 {
   .filter-inputs label {
     display: flex;
     justify-content: space-between;
+    min-height: 40px;
   }
 
   .filter-inputs input,
@@ -971,7 +1003,19 @@ h3 {
     flex: 1 1 auto;
     max-width: 72%;
     font-size: 16px;
-    padding: 7px 10px;
+    padding: 8px 10px;
+  }
+
+  .sql-line {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sr-details summary {
+    min-height: 48px;
+    padding: 12px 0;
   }
 
   /* Sticky first column on mobile tables */
@@ -990,13 +1034,16 @@ h3 {
 
   .notes-col { min-width: 170px; font-size: 12px; }
 
-  /* Internally scrollable SVG charts on narrow screens */
-  .svg-wrap svg { min-width: 460px; }
-  .svg-wrap::after {
-    content: "Swipe chart horizontally →";
+  /* Standard 540px charts fit edge-to-edge on phone with ZERO sideways swipe! */
+  .svg-wrap svg { min-width: 0; width: 100%; }
+
+  /* Only ultra-wide 1080px timelines/heatmaps scroll horizontally on phones */
+  .svg-wrap.svg-wide svg { min-width: 680px; }
+  .svg-wrap.svg-wide::after {
+    content: "Scroll chart horizontally →";
     display: block;
     font-size: 11px;
     color: var(--ink-faint);
-    padding-top: 4px;
+    padding-top: 6px;
   }
 }

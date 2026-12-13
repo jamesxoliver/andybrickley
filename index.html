@@ -43,7 +43,7 @@
       <!-- Flat Editorial Career Summary Band -->
       <div class="summary-box">
         <div class="summary-title" id="summary-title">CAREER SUMMARY — FULL ARCHIVE</div>
-        <table class="summary-grid" id="summary-grid"></table>
+        <div class="summary-grid" id="summary-grid"></div>
       </div>
     </div>
   </header>
@@ -57,22 +57,224 @@
       <button type="button" class="career-tab" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
     </div>
 
-    <!-- Plain Jump Links -->
+    <!-- Plain Jump Links (Visual-First Order) -->
     <nav class="jump-bar" aria-label="Jump to section">
       <strong>Jump to:</strong>
-      <a href="#sec-playing">Stats Table</a> |
+      <a href="#sec-charts">Charts &amp; Visuals</a> |
+      <a href="#sec-travel">Lifetime Travel</a> |
       <a href="#sec-mr-irrelevant">Mr. Irrelevant (#210)</a> |
-      <a href="#sec-charts">Featured Charts</a> |
-      <a href="#sec-more-charts">More Charts</a> |
-      <a href="#sec-reference">Honors, Lineage &amp; Reference</a>
+      <a href="#sec-playing">Stats Explorer</a> |
+      <a href="#sec-reference">Honors &amp; Reference</a>
     </nav>
 
-    <!-- Crisp 1-Line Highlights (replaces dense 8-paragraph bullet wall) -->
+    <!-- Crisp 1-Line Highlights -->
     <section class="highlights-strip" id="sec-notes">
       <ul class="highlights-list" id="notes-list"></ul>
     </section>
 
-    <!-- Main Interactive Playing Ledger -->
+    <!-- VISUAL-FIRST: Featured Charts (Our World in Data Style) -->
+    <section class="db-section" id="sec-charts">
+      <div class="sec-head">
+        <h2>Career in Charts</h2>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="chart-box" id="sec-splits" data-scope="playing">
+          <div class="chart-bar">
+            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points (≥12 GP)</strong>
+          </div>
+          <div id="svg-pace-chart" class="svg-wrap"></div>
+          <div class="chart-foot">Dark bars: actual NHL points. Gold dots: full-health 82-game pace (76.3 in '89–90; 96.3 in '91–92 with Boston).</div>
+        </div>
+
+        <div class="chart-box" id="sec-booth" data-scope="broadcast">
+          <div class="chart-bar">
+            <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
+          </div>
+          <div id="svg-partner-chart" class="svg-wrap"></div>
+          <div class="chart-foot">29 active seasons: 1,202–774–94T–236OTL (.593 PTS%, 21 playoffs). Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%).</div>
+        </div>
+
+        <div class="chart-box" data-scope="playing">
+          <div class="chart-bar">
+            <strong>Career NHL Shooting Percentage — Brickley vs. NHL Benchmarks</strong>
+          </div>
+          <div id="svg-shooting-chart" class="svg-wrap"></div>
+          <div class="chart-foot">82 goals on 484 career NHL shots = 16.94% shooting percentage (1 goal every 5.9 shots), within 0.63% of Wayne Gretzky (17.57%).</div>
+        </div>
+
+        <div class="chart-box" data-scope="playing">
+          <div class="chart-bar">
+            <strong>NHL Career Points by Sweater Number (#21, #2, #4, #25, #9/#10)</strong>
+          </div>
+          <div id="svg-sweater-chart" class="svg-wrap"></div>
+          <div class="chart-foot">Wearing #25 for his hometown Boston Bruins produced 113 regular-season points (50.9% of his career NHL total) in 177 games.</div>
+        </div>
+      </div>
+
+      <div class="chart-box chart-full" data-scope="broadcast">
+        <div class="chart-bar">
+          <strong>30-Season Bruins Booth Calendar Heatmap (1996–2026)</strong>
+        </div>
+        <div id="svg-heatmap-chart" class="svg-wrap svg-wide"></div>
+        <div class="chart-foot">1 Stanley Cup ('11), 2 Cup Finals ('13, '19), 3 Presidents' Trophies ('14, '20, '23), 21 Playoff appearances, 1 Lockout ('04–05).</div>
+      </div>
+
+      <div class="chart-box chart-full" id="sec-travel">
+        <div class="chart-bar">
+          <strong id="travel-title">Lifetime Hockey Travel &amp; Miles Logged — Playing &amp; Broadcast (1979–2026)</strong>
+          <span class="travel-note">Exact NHL Schedules (84%) + Non-NHL Model</span>
+        </div>
+        <div class="travel-kpi-strip" id="travel-kpi-strip"></div>
+        <div id="svg-travel-chart" class="svg-wrap svg-wide"></div>
+        <div class="chart-foot">1,199,051 NHL miles computed via exact chronological city-to-city Haversine distance from official NHL API game logs (402 Brickley NHL games = 168,265 mi) &amp; 29 active Bruins schedules (1,030,786 mi, incl. 57,447 mi in the 2010–11 Stanley Cup season and zeroing out 2020–22 COVID remote studio calls). NCAA, Team USA, AHL, IHL, and 2018 NESN China Games modeled from verified venues.</div>
+      </div>
+
+      <!-- Collapsible Deep-Cut Charts -->
+      <details class="sr-details" id="sec-more-charts">
+        <summary>More Statistical Charts &amp; Career Trajectories (8 additional visuals)</summary>
+        <div class="details-body">
+          <div class="chart-grid-2">
+            <div class="chart-box" data-scope="playing">
+              <div class="chart-bar">
+                <strong>Aging Curve — Brickley P/GP vs. Typical NHL Winger</strong>
+              </div>
+              <div id="svg-aging-chart" class="svg-wrap"></div>
+              <div class="chart-foot">NHL wingers typically peak at 24–25 (dashed). Brickley peaked in the NHL at age 30 (1.174 P/GP in Boston).</div>
+            </div>
+
+            <div class="chart-box" data-scope="playing">
+              <div class="chart-bar">
+                <strong>Conditional Splits — Hometown Bruins Lift &amp; Postseason Elevation</strong>
+              </div>
+              <div id="svg-splits-chart" class="svg-wrap"></div>
+              <div class="chart-foot">Boston Bruins NHL P/GP (0.638) vs. 4 other NHL teams (0.524, +21.8%). Minor-pro playoffs (1.333) vs. reg. season (1.050, +27.0%).</div>
+            </div>
+
+            <div class="chart-box" data-scope="playing">
+              <div class="chart-bar">
+                <strong>Era-Adjusted NHL Points (Actual vs. 2024–25 Scoring Env.)</strong>
+              </div>
+              <div id="svg-era-chart" class="svg-wrap"></div>
+              <div class="chart-foot">Normalized from 1982–94 league scoring (3.24–3.94 G/GP) to 2024–25 (3.01 G/GP): 222 actual = 179.9 era-adjusted PTS.</div>
+            </div>
+
+            <div class="chart-box" data-scope="playing">
+              <div class="chart-bar">
+                <strong>Playmaker Evolution — Goals vs. Assists Share by Stop</strong>
+              </div>
+              <div id="svg-playmaker-chart" class="svg-wrap"></div>
+              <div class="chart-foot">Evolved from a 50% goal scorer at UNH (68G/69A) into a 67%–72% assist setup man in Boston (76A) and the IHL (69A reg / 38A playoffs).</div>
+            </div>
+
+            <div class="chart-box" data-scope="playing">
+              <div class="chart-bar">
+                <strong>1980s Discipline Benchmark — NHL Points per Penalty Minute</strong>
+              </div>
+              <div id="svg-discipline-chart" class="svg-wrap"></div>
+              <div class="chart-foot">Recorded 222 NHL points with only 81 career PIM (2.74 PTS/PIM)—3.4× the 1980s NHL forward average (~0.80 PTS/PIM)—plus 25 PPG &amp; 11 GWG.</div>
+            </div>
+          </div>
+
+          <div class="chart-box chart-full" data-scope="broadcast">
+            <div class="chart-bar">
+              <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
+            </div>
+            <div id="svg-longevity-chart" class="svg-wrap svg-wide"></div>
+            <div class="chart-foot">Longest-tenured TV color analyst in Bruins history (29 TV yrs, 30 total) and highest combined Bruins NHL GP (187) + broadcast seasons (30).</div>
+          </div>
+
+          <div class="chart-box chart-full" data-scope="broadcast">
+            <div class="chart-bar">
+              <strong>Boston Bruins Season-by-Season Points % Across Brickley's 30-Year Booth Tenure (1996–2026)</strong>
+            </div>
+            <div id="svg-bruins-timeline" class="svg-wrap svg-wide"></div>
+            <div class="chart-foot">Shaded bands mark broadcast partners. Gold markers highlight the 2011 Stanley Cup, 2013–14 Presidents' Trophy, and 2022–23 NHL-record 65-win season.</div>
+          </div>
+
+          <div class="chart-box chart-full">
+            <div class="chart-bar">
+              <strong id="ts-title">Cumulative Recorded Points Trajectory (1979–1996)</strong>
+              <span class="chart-toggle" id="ts-mode-tabs">
+                <a href="#" class="active" data-mode="playing">Playing Points (1979–96)</a> |
+                <a href="#" data-mode="broadcast">Broadcast Games (1996–2026)</a>
+              </span>
+            </div>
+            <div id="svg-timeseries-chart" class="svg-wrap svg-wide"></div>
+          </div>
+
+          <div class="chart-box chart-full" id="sec-timeline">
+            <div class="chart-bar">
+              <strong id="timeline-heading">Five-Decade Career Timeline (1974–2026)</strong>
+            </div>
+            <div id="svg-gantt-chart" class="svg-wrap svg-wide"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Dedicated NHL Mr. Irrelevant Section -->
+    <section class="db-section" id="sec-mr-irrelevant" data-scope="playing">
+      <div class="sec-head">
+        <h2>NHL “Mr. Irrelevant” — 1980 Final Pick (#210 of 210)</h2>
+      </div>
+
+      <div class="mr-strip-grid">
+        <div class="mr-stat">
+          <div class="mr-stat-label">U.S. Last-Pick Points</div>
+          <div class="mr-stat-val">#1 All-Time</div>
+          <div class="mr-stat-sub">222 PTS — #1 all-time in points among American-born last overall picks</div>
+        </div>
+        <div class="mr-stat">
+          <div class="mr-stat-label">U.S. Last-Pick Goals</div>
+          <div class="mr-stat-val">#1 All-Time</div>
+          <div class="mr-stat-sub">82 G — #1 all-time in goals among American-born last overall picks</div>
+        </div>
+        <div class="mr-stat">
+          <div class="mr-stat-label">Historic Milestone</div>
+          <div class="mr-stat-val">1st Ever</div>
+          <div class="mr-stat-sub">First American drafted last overall to ever play in the NHL (Mar 10, 1983)</div>
+        </div>
+        <div class="mr-stat">
+          <div class="mr-stat-label">Modern Entry Draft (1979+)</div>
+          <div class="mr-stat-val">#3 in NHL PTS</div>
+          <div class="mr-stat-sub">1st modern final pick to reach 200+ PTS · 1 of only 2 Americans ever</div>
+        </div>
+      </div>
+
+      <div class="mr-grid">
+        <div class="chart-box" id="sec-210">
+          <div class="chart-bar">
+            <strong id="cohort-fig-title">All-Time NHL Final Draft Picks (“Mr. Irrelevant”) — Career Points</strong>
+            <span class="chart-toggle" id="cohort-mode-tabs">
+              <a href="#" class="active" data-mode="finalpick">All-Time Final Pick</a> |
+              <a href="#" data-mode="alltime">All-Time #210</a> |
+              <a href="#" data-mode="1980s">1980s #210</a>
+            </span>
+          </div>
+          <div id="svg-cohort-chart" class="svg-wrap"></div>
+          <div class="chart-foot" id="cohort-fig-note"></div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="sr-table">
+            <thead>
+              <tr>
+                <th class="num">Rk</th>
+                <th>Player</th>
+                <th>Draft</th>
+                <th class="num">GP</th>
+                <th class="num">PTS</th>
+                <th class="notes-col">Context</th>
+              </tr>
+            </thead>
+            <tbody id="mr-irrelevant-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Database Explorer (Below Visuals) -->
     <section class="db-section" id="sec-playing">
       <div class="sec-head">
         <h2 id="ledger-heading">Career Playing Statistics (NCAA, International, AHL, NHL, IHL)</h2>
@@ -140,208 +342,6 @@
           <tfoot id="wb-tfoot"></tfoot>
         </table>
       </div>
-    </section>
-
-    <!-- Dedicated NHL Mr. Irrelevant Section -->
-    <section class="db-section" id="sec-mr-irrelevant" data-scope="playing">
-      <div class="sec-head">
-        <h2>NHL “Mr. Irrelevant” — 1980 Final Pick (#210 of 210)</h2>
-      </div>
-
-      <div class="mr-strip-grid">
-        <div class="mr-stat">
-          <div class="mr-stat-label">U.S. Last-Pick Points</div>
-          <div class="mr-stat-val">#1 All-Time</div>
-          <div class="mr-stat-sub">222 PTS — #1 all-time in points among American-born last overall picks</div>
-        </div>
-        <div class="mr-stat">
-          <div class="mr-stat-label">U.S. Last-Pick Goals</div>
-          <div class="mr-stat-val">#1 All-Time</div>
-          <div class="mr-stat-sub">82 G — #1 all-time in goals among American-born last overall picks</div>
-        </div>
-        <div class="mr-stat">
-          <div class="mr-stat-label">Historic Milestone</div>
-          <div class="mr-stat-val">1st Ever</div>
-          <div class="mr-stat-sub">First American drafted last overall to ever play in the NHL (Mar 10, 1983)</div>
-        </div>
-        <div class="mr-stat">
-          <div class="mr-stat-label">Modern Entry Draft (1979+)</div>
-          <div class="mr-stat-val">#3 in NHL PTS</div>
-          <div class="mr-stat-sub">1st modern final pick to reach 200+ PTS · 1 of only 2 Americans ever</div>
-        </div>
-      </div>
-
-      <div class="mr-grid">
-        <div class="chart-box" id="sec-210">
-          <div class="chart-bar">
-            <strong id="cohort-fig-title">All-Time NHL Final Draft Picks (“Mr. Irrelevant”) — Career Points</strong>
-            <span class="chart-toggle" id="cohort-mode-tabs">
-              <a href="#" class="active" data-mode="finalpick">All-Time Final Pick</a> |
-              <a href="#" data-mode="alltime">All-Time #210</a> |
-              <a href="#" data-mode="1980s">1980s #210</a>
-            </span>
-          </div>
-          <div id="svg-cohort-chart" class="svg-wrap"></div>
-          <div class="chart-foot" id="cohort-fig-note"></div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="sr-table">
-            <thead>
-              <tr>
-                <th class="num">Rk</th>
-                <th>Player</th>
-                <th>Draft</th>
-                <th class="num">GP</th>
-                <th class="num">PTS</th>
-                <th class="notes-col">Context</th>
-              </tr>
-            </thead>
-            <tbody id="mr-irrelevant-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Charts (core visuals open by default) -->
-    <section class="db-section" id="sec-charts">
-      <div class="sec-head">
-        <h2>Featured Charts</h2>
-      </div>
-
-      <div class="chart-grid-2">
-        <div class="chart-box" id="sec-splits" data-scope="playing">
-          <div class="chart-bar">
-            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points (≥12 GP)</strong>
-          </div>
-          <div id="svg-pace-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Dark bars: actual NHL points. Gold dots: full-health 82-game pace (76.3 in '89–90; 96.3 in '91–92 with Boston).</div>
-        </div>
-
-        <div class="chart-box" id="sec-booth" data-scope="broadcast">
-          <div class="chart-bar">
-            <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
-          </div>
-          <div id="svg-partner-chart" class="svg-wrap"></div>
-          <div class="chart-foot">29 active seasons: 1,202–774–94T–236OTL (.593 PTS%, 21 playoffs). Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%).</div>
-        </div>
-
-        <div class="chart-box" data-scope="playing">
-          <div class="chart-bar">
-            <strong>Career NHL Shooting Percentage — Brickley vs. NHL Benchmarks</strong>
-          </div>
-          <div id="svg-shooting-chart" class="svg-wrap"></div>
-          <div class="chart-foot">82 goals on 484 career NHL shots = 16.94% shooting percentage (1 goal every 5.9 shots), within 0.63% of Wayne Gretzky (17.57%).</div>
-        </div>
-
-        <div class="chart-box" data-scope="playing">
-          <div class="chart-bar">
-            <strong>NHL Career Points by Sweater Number (#21, #2, #4, #25, #9/#10)</strong>
-          </div>
-          <div id="svg-sweater-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Wearing #25 for his hometown Boston Bruins produced 113 regular-season points (50.9% of his career NHL total) in 177 games.</div>
-        </div>
-      </div>
-
-      <div class="chart-box chart-full" data-scope="broadcast">
-        <div class="chart-bar">
-          <strong>30-Season Bruins Booth Calendar Heatmap (1996–2026)</strong>
-        </div>
-        <div id="svg-heatmap-chart" class="svg-wrap"></div>
-        <div class="chart-foot">1 Stanley Cup ('11), 2 Cup Finals ('13, '19), 3 Presidents' Trophies ('14, '20, '23), 21 Playoff appearances, 1 Lockout ('04–05).</div>
-      </div>
-
-      <div class="chart-box chart-full" id="sec-travel">
-        <div class="chart-bar">
-          <strong id="travel-title">Lifetime Hockey Travel &amp; Miles Logged — Playing &amp; Broadcast (1979–2026)</strong>
-          <span class="travel-note">Exact NHL Schedules (84%) + Non-NHL Model</span>
-        </div>
-        <div class="travel-kpi-strip" id="travel-kpi-strip"></div>
-        <div id="svg-travel-chart" class="svg-wrap"></div>
-        <div class="chart-foot">1,199,051 NHL miles computed via exact chronological city-to-city Haversine distance from official NHL API game logs (402 Brickley NHL games = 168,265 mi) &amp; 29 active Bruins schedules (1,030,786 mi, incl. 57,447 mi in the 2010–11 Stanley Cup season and zeroing out 2020–22 COVID remote studio calls). NCAA, Team USA, AHL, IHL, and 2018 NESN China Games modeled from verified venues.</div>
-      </div>
-
-      <!-- Collapsible Deep-Cut Charts -->
-      <details class="sr-details" id="sec-more-charts">
-        <summary>More Statistical Charts &amp; Career Trajectories (8 additional visuals)</summary>
-        <div class="details-body">
-          <div class="chart-grid-2">
-            <div class="chart-box" data-scope="playing">
-              <div class="chart-bar">
-                <strong>Aging Curve — Brickley P/GP vs. Typical NHL Winger</strong>
-              </div>
-              <div id="svg-aging-chart" class="svg-wrap"></div>
-              <div class="chart-foot">NHL wingers typically peak at 24–25 (dashed). Brickley peaked in the NHL at age 30 (1.174 P/GP in Boston).</div>
-            </div>
-
-            <div class="chart-box" data-scope="playing">
-              <div class="chart-bar">
-                <strong>Conditional Splits — Hometown Bruins Lift &amp; Postseason Elevation</strong>
-              </div>
-              <div id="svg-splits-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Boston Bruins NHL P/GP (0.638) vs. 4 other NHL teams (0.524, +21.8%). Minor-pro playoffs (1.333) vs. reg. season (1.050, +27.0%).</div>
-            </div>
-
-            <div class="chart-box" data-scope="playing">
-              <div class="chart-bar">
-                <strong>Era-Adjusted NHL Points (Actual vs. 2024–25 Scoring Env.)</strong>
-              </div>
-              <div id="svg-era-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Normalized from 1982–94 league scoring (3.24–3.94 G/GP) to 2024–25 (3.01 G/GP): 222 actual = 179.9 era-adjusted PTS.</div>
-            </div>
-
-            <div class="chart-box" data-scope="playing">
-              <div class="chart-bar">
-                <strong>Playmaker Evolution — Goals vs. Assists Share by Stop</strong>
-              </div>
-              <div id="svg-playmaker-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Evolved from a 50% goal scorer at UNH (68G/69A) into a 67%–72% assist setup man in Boston (76A) and the IHL (69A reg / 38A playoffs).</div>
-            </div>
-
-            <div class="chart-box" data-scope="playing">
-              <div class="chart-bar">
-                <strong>1980s Discipline Benchmark — NHL Points per Penalty Minute</strong>
-              </div>
-              <div id="svg-discipline-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Recorded 222 NHL points with only 81 career PIM (2.74 PTS/PIM)—3.4× the 1980s NHL forward average (~0.80 PTS/PIM)—plus 25 PPG &amp; 11 GWG.</div>
-            </div>
-          </div>
-
-          <div class="chart-box chart-full" data-scope="broadcast">
-            <div class="chart-bar">
-              <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
-            </div>
-            <div id="svg-longevity-chart" class="svg-wrap"></div>
-            <div class="chart-foot">Longest-tenured TV color analyst in Bruins history (29 TV yrs, 30 total) and highest combined Bruins NHL GP (187) + broadcast seasons (30).</div>
-          </div>
-
-          <div class="chart-box chart-full" data-scope="broadcast">
-            <div class="chart-bar">
-              <strong>Boston Bruins Season-by-Season Points % Across Brickley's 30-Year Booth Tenure (1996–2026)</strong>
-            </div>
-            <div id="svg-bruins-timeline" class="svg-wrap"></div>
-            <div class="chart-foot">Shaded bands mark broadcast partners. Gold markers highlight the 2011 Stanley Cup, 2013–14 Presidents' Trophy, and 2022–23 NHL-record 65-win season.</div>
-          </div>
-
-          <div class="chart-box chart-full">
-            <div class="chart-bar">
-              <strong id="ts-title">Cumulative Recorded Points Trajectory (1979–1996)</strong>
-              <span class="chart-toggle" id="ts-mode-tabs">
-                <a href="#" class="active" data-mode="playing">Playing Points (1979–96)</a> |
-                <a href="#" data-mode="broadcast">Broadcast Games (1996–2026)</a>
-              </span>
-            </div>
-            <div id="svg-timeseries-chart" class="svg-wrap"></div>
-          </div>
-
-          <div class="chart-box chart-full" id="sec-timeline">
-            <div class="chart-bar">
-              <strong id="timeline-heading">Five-Decade Career Timeline (1974–2026)</strong>
-            </div>
-            <div id="svg-gantt-chart" class="svg-wrap"></div>
-          </div>
-        </div>
-      </details>
     </section>
 
     <!-- Collapsible Reference Tables -->

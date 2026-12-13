@@ -51,23 +51,16 @@
       titleEl.textContent = "CAREER SUMMARY — FULL ARCHIVE (1974–2026)";
     }
 
-    document.getElementById("summary-grid").innerHTML = `
-      <tr>
-        <th>${k[0].label}</th><th>${k[1].label}</th><th>${k[2].label}</th>
-      </tr>
-      <tr>
-        <td>${k[0].value}<span class="sum-sub">${k[0].sub}</span></td>
-        <td>${k[1].value}<span class="sum-sub">${k[1].sub}</span></td>
-        <td>${k[2].value}<span class="sum-sub">${k[2].sub}</span></td>
-      </tr>
-      <tr>
-        <th>${k[3].label}</th><th>${k[4].label}</th><th>${k[5].label}</th>
-      </tr>
-      <tr>
-        <td>${k[3].value}<span class="sum-sub">${k[3].sub}</span></td>
-        <td>${k[4].value}<span class="sum-sub">${k[4].sub}</span></td>
-        <td>${k[5].value}<span class="sum-sub">${k[5].sub}</span></td>
-      </tr>`;
+    document.getElementById("summary-grid").innerHTML = k
+      .slice(0, 6)
+      .map(
+        (item) => `<div class="summary-item">
+          <div class="sum-label">${item.label}</div>
+          <div class="sum-val">${item.value}</div>
+          <div class="sum-sub">${item.sub}</div>
+        </div>`
+      )
+      .join("");
   }
 
   // 2. Crisp 1-Line Highlights (no paragraph walls — tailored to active careerMode)

@@ -660,7 +660,7 @@
 
     chart.setOption({
       animationDuration: 600,
-      grid: { left: 48, right: 24, top: 38, bottom: 32 },
+      grid: { left: 48, right: 24, top: 44, bottom: 32 },
       tooltip: {
         ...stripeTooltip(true),
         trigger: "axis",
@@ -707,6 +707,30 @@
               { offset: 0, color: "rgba(255, 184, 28, 0.25)" },
               { offset: 1, color: "rgba(255, 184, 28, 0.01)" },
             ]),
+          },
+          markArea: {
+            silent: true,
+            label: { color: "#adbdcc", fontSize: 10.5, fontWeight: 600, position: "insideTop", distance: 6 },
+            data: [
+              [{ name: "WBZ / UPN", xAxis: "1996", itemStyle: { color: "rgba(255,255,255,0.025)" } }, { xAxis: "2000" }],
+              [{ name: "Dale Arnold", xAxis: "2000", itemStyle: { color: "rgba(148,163,184,0.06)" } }, { xAxis: "2005" }],
+              [{ name: "Jack Edwards Era (.627)", xAxis: "2005", itemStyle: { color: "rgba(255,184,28,0.07)" }, label: { color: T.gold } }, { xAxis: "2024" }],
+              [{ name: "Sirott", xAxis: "2024", itemStyle: { color: "rgba(255,255,255,0.03)" } }, { xAxis: "2025" }],
+            ],
+          },
+          markLine: {
+            symbol: "none",
+            silent: true,
+            data: [
+              {
+                yAxis: 0.500,
+                lineStyle: { color: "rgba(255,255,255,0.58)", width: 1.5, type: "dashed" },
+                label: { formatter: ".500", color: "#ffffff", fontSize: 10.5, fontWeight: 700, position: "insideEndTop" },
+              },
+              { xAxis: "2000", lineStyle: { color: "rgba(255,255,255,0.22)", width: 1.2, type: "solid" }, label: { show: false } },
+              { xAxis: "2005", lineStyle: { color: "rgba(255,184,28,0.45)", width: 1.4, type: "solid" }, label: { show: false } },
+              { xAxis: "2024", lineStyle: { color: "rgba(255,255,255,0.25)", width: 1.2, type: "solid" }, label: { show: false } },
+            ],
           },
           markPoint: {
             symbol: "pin",
@@ -890,6 +914,13 @@
         barWidth: 22,
         data: data.map((d) => ({ value: d.ptsPct, itemStyle: { color: d.eraGroup.includes("Jack Edwards") ? T.gold : T.blue, borderRadius: [0, 6, 6, 0] } })),
         label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11.5, fontWeight: 700 },
+        markLine: {
+          symbol: "none",
+          silent: true,
+          lineStyle: { color: T.ink, width: 1.4, type: "dashed" },
+          label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end" },
+          data: [{ xAxis: 0.500 }],
+        },
       }],
     }, true);
   }

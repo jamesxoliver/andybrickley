@@ -219,7 +219,7 @@
 
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 16, right: 16, top: 20, bottom: 26 },
+      grid: { left: 16, right: 16, top: 28, bottom: 26 },
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "line", lineStyle: { color: T.gold, width: 1.5, type: "dashed" } },
@@ -248,6 +248,30 @@
               { offset: 0, color: "rgba(255, 184, 28, 0.32)" },
               { offset: 1, color: "rgba(255, 184, 28, 0.02)" },
             ]),
+          },
+          markArea: {
+            silent: true,
+            label: { color: T.muted, fontSize: 9.5, fontWeight: 600, position: "insideTop", distance: 4 },
+            data: [
+              [{ name: "WBZ", xAxis: "1996", itemStyle: { color: "rgba(13,19,26,0.02)" } }, { xAxis: "2000" }],
+              [{ name: "Arnold", xAxis: "2000", itemStyle: { color: "rgba(13,19,26,0.04)" } }, { xAxis: "2005" }],
+              [{ name: "Jack Edwards Era", xAxis: "2005", itemStyle: { color: "rgba(255,184,28,0.07)" }, label: { color: T.amber } }, { xAxis: "2024" }],
+              [{ name: "Sirott", xAxis: "2024", itemStyle: { color: "rgba(13,19,26,0.02)" } }, { xAxis: "2025" }],
+            ],
+          },
+          markLine: {
+            symbol: "none",
+            silent: true,
+            data: [
+              {
+                yAxis: 0.500,
+                lineStyle: { color: "rgba(13,19,26,0.35)", width: 1.2, type: "dashed" },
+                label: { formatter: ".500", color: T.ink, fontSize: 9.5, fontWeight: 700, position: "insideStartTop" },
+              },
+              { xAxis: "2000", lineStyle: { color: "rgba(13,19,26,0.16)", width: 1, type: "solid" }, label: { show: false } },
+              { xAxis: "2005", lineStyle: { color: "rgba(181,122,0,0.45)", width: 1.2, type: "solid" }, label: { show: false } },
+              { xAxis: "2024", lineStyle: { color: "rgba(13,19,26,0.16)", width: 1, type: "solid" }, label: { show: false } },
+            ],
           },
         },
       ],

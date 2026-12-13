@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 94.9th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261213y" />
+  <link rel="stylesheet" href="styles.css?v=20261213z" />
 </head>
 <body>
 
@@ -37,61 +37,59 @@
       <!-- Live Interactive Stripe Hero Preview Window -->
       <div class="hero-window">
         <div class="window-chrome">
-          <span class="window-label" id="hero-win-label">NHL Playing Career · Season-by-Season Points</span>
+          <span class="window-label" id="hero-win-label">NHL "Mr. Irrelevant" · Final Overall Draft Picks</span>
         </div>
         <div class="window-readout">
           <div>
-            <div class="readout-k" id="hero-readout-k">Career NHL Points (385 GP)</div>
-            <div class="readout-v" id="hero-readout-v">222</div>
+            <div class="readout-k" id="hero-readout-k">#1 U.S.-Born Final Pick (1980 #210)</div>
+            <div class="readout-v" id="hero-readout-v">222 PTS</div>
           </div>
-          <div class="readout-badge" id="hero-readout-badge">82G · 140A · 16.94% S%</div>
+          <div class="readout-badge" id="hero-readout-badge">82G · 1st American #210</div>
         </div>
         <div id="chart-hero-preview" class="echart-box echart-hero"></div>
-        <div class="window-foot" id="hero-win-foot">Scrub any NHL season from 1982–83 to 1993–94 · Source: Official NHL Stats API</div>
+        <div class="window-foot" id="hero-win-foot">Scrub any NHL final-overall pick (1963–Present) · Only 4 ever hit 200 PTS</div>
+      </div>
+    </div>
+
+    <!-- Mr. Irrelevant Proof Strip (Playing Mode Lead) -->
+    <div class="container" data-scope="playing" id="sec-mr-irrelevant">
+      <div class="monument-trio hero-monument">
+        <div class="monument-stat">
+          <div class="monument-num">#1</div>
+          <div class="monument-text">All-time in points (222) among American-born last overall picks.</div>
+        </div>
+        <div class="monument-stat">
+          <div class="monument-num">#1</div>
+          <div class="monument-text">All-time in goals (82) among American-born last overall picks.</div>
+        </div>
+        <div class="monument-stat">
+          <div class="monument-num">1st</div>
+          <div class="monument-text">American drafted last overall to ever play in the NHL.</div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- 2. LEAD CENTERPIECE BAND (Rink Ice #f6f8fb): Mr. Irrelevant / 29.1% Bruins Legacy -->
+  <!-- 2. LEAD CENTERPIECE BAND (Rink Ice #f6f8fb): Season-by-Season NHL Career / 29.1% Bruins Legacy -->
   <section class="band band-ice" id="sec-obsidian">
     <div class="container">
 
-      <!-- PLAYING LEAD: NHL "Mr. Irrelevant" (#210 of 210) -->
-      <div data-scope="playing" id="sec-mr-irrelevant">
+      <!-- PLAYING: Season-by-Season NHL Production & 82-Game Pace -->
+      <div data-scope="playing" id="sec-seasons">
         <div class="section-intro section-intro-dark">
-          <p class="eyebrow eyebrow-gold">1980 NHL Draft · Final Pick (#210 of 210)</p>
-          <h2>The greatest American “Mr. Irrelevant” in NHL history.</h2>
-          <p class="section-sub">Only two U.S.-born final overall picks have ever played an NHL game. Brickley was the first, and holds the all-time American records for both points (222) and goals (82) from the final draft slot.</p>
-        </div>
-
-        <div class="monument-trio">
-          <div class="monument-stat">
-            <div class="monument-num">#1</div>
-            <div class="monument-text">All-time in points (222) among American-born last overall picks.</div>
-          </div>
-          <div class="monument-stat">
-            <div class="monument-num">#1</div>
-            <div class="monument-text">All-time in goals (82) among American-born last overall picks.</div>
-          </div>
-          <div class="monument-stat">
-            <div class="monument-num">1st</div>
-            <div class="monument-text">American drafted last overall to ever play in the NHL.</div>
-          </div>
+          <p class="eyebrow eyebrow-gold">11 NHL Seasons · 1982–1994</p>
+          <h2>Season-by-season NHL production &amp; 82-game pace.</h2>
+          <p class="section-sub">Across 385 NHL games with five franchises (187 in Boston), Brickley scored 222 points (82G, 140A). Healthy pace reached 76.3 PTS/82 in '89–90 and 96.3 PTS/82 in '91–92 with the Bruins.</p>
         </div>
 
         <div class="dash-card dash-card-dark">
           <div class="dash-head">
             <div>
-              <h3 id="cohort-card-title">All-Time NHL Final Draft Picks: Career Points</h3>
-              <p class="dash-sub" id="cohort-card-sub">Only 4 final-overall picks since 1963 have ever reached 200 NHL points.</p>
-            </div>
-            <div class="seg-tabs seg-tabs-dark" id="cohort-mode-tabs" role="tablist">
-              <button type="button" class="seg-tab active" data-mode="finalpick">Final Picks</button>
-              <button type="button" class="seg-tab" data-mode="alltime">All-Time #210</button>
-              <button type="button" class="seg-tab" data-mode="1980s">1980s #210</button>
+              <h3>NHL Points by Season vs. Injury-Adjusted 82-Game Pace</h3>
+              <p class="dash-sub">Bruins seasons highlighted in Gold. Hover any season for exact GP, goals, assists, and 82-game pace.</p>
             </div>
           </div>
-          <div id="chart-cohort" class="echart-box echart-lg"></div>
+          <div id="chart-pace" class="echart-box echart-lg"></div>
         </div>
       </div>
 
@@ -199,11 +197,15 @@
         <div class="dash-card">
           <div class="dash-head">
             <div>
-              <h3>Injury-Adjusted 82-Game Pace vs. Actual Points</h3>
-              <p class="dash-sub">Healthy pace reached 76.3 PTS/82 in '89–90 and 96.3 PTS/82 in '91–92 with Boston.</p>
+              <h3 id="cohort-card-title">All-Time NHL #210 Draft Picks: Career Points</h3>
+              <p class="dash-sub" id="cohort-card-sub">Over 80% of 210th overall picks never played an NHL game. Brickley ranks #3 all-time behind Taylor &amp; Zetterberg.</p>
+            </div>
+            <div class="seg-tabs" id="cohort-mode-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="alltime">All-Time #210</button>
+              <button type="button" class="seg-tab" data-mode="1980s">1980s #210</button>
             </div>
           </div>
-          <div id="chart-pace" class="echart-box echart-md"></div>
+          <div id="chart-cohort" class="echart-box echart-md"></div>
         </div>
 
         <div class="dash-card">
@@ -584,7 +586,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261213y"></script>
-  <script src="app.js?v=20261213y"></script>
+  <script src="data.js?v=20261213z"></script>
+  <script src="app.js?v=20261213z"></script>
 </body>
 </html>

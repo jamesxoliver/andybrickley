@@ -4,7 +4,7 @@
   const state = {
     careerMode: "playing", // 'playing' | 'broadcast'
     accuracyMode: "bellcurve", // 'bellcurve' | 'seasons' | 'splits'
-    cohortMode: "finalpick", // 'finalpick' | 'alltime' | '1980s'
+    cohortMode: "alltime", // 'alltime' | '1980s'
     bcCalMode: "day", // 'day' | 'month'
     plCalMode: "day", // 'day' | 'month'
     view: "playing",
@@ -129,55 +129,74 @@
     chart.off("globalout");
 
     if (state.careerMode === "playing") {
-      const nhlRows = CAREER_DATA.playingRecords.filter(
-        (r) => r.league === "NHL" && r.competition === "Regular Season"
-      );
+      const picks = CAREER_DATA.finalPickAllTime;
       const defaultState = () => {
-        lbl.textContent = "NHL Playing Career · Season-by-Season Points";
-        rk.textContent = "Career NHL Points (385 GP)";
-        rv.textContent = "222";
-        rb.textContent = "82G · 140A · 16.94% S%";
-        foot.textContent = "Scrub any NHL season from 1982–83 to 1993–94 · Source: Official NHL Stats API";
+        lbl.textContent = 'NHL "Mr. Irrelevant" · Final Overall Draft Picks';
+        rk.textContent = "#1 U.S.-Born Final Pick (1980 #210)";
+        rv.textContent = "222 PTS";
+        rb.textContent = "82G · 1st American #210";
+        foot.textContent = "Scrub any NHL final-overall pick (1963–Present) · Only 4 ever hit 200 PTS";
       };
       defaultState();
 
       chart.setOption({
         animationDuration: 550,
-        grid: { left: 16, right: 16, top: 24, bottom: 26 },
+        grid: { left: 16, right: 16, top: 28, bottom: 28 },
         tooltip: {
           trigger: "axis",
-          axisPointer: { type: "line", lineStyle: { color: T.gold, width: 1.5, type: "dashed" } },
+          axisPointer: { type: "shadow", shadowStyle: { color: "rgba(255, 184, 28, 0.08)" } },
           showContent: false,
         },
         xAxis: {
           type: "category",
-          data: nhlRows.map((r) => `'${r.season.slice(2, 4)}–${r.season.slice(5, 7)}`),
+          data: picks.map((d) => d.player.split(" ").slice(-1)[0]),
           axisLine: { show: false },
           axisTick: { show: false },
-          axisLabel: { color: T.muted, fontSize: 10, interval: 1, fontFamily: T.font },
+          axisLabel: {
+            color: (val) => (val === "Brickley" ? T.ink : T.muted),
+            fontWeight: (val) => (val === "Brickley" ? 700 : 500),
+            fontSize: 10.5,
+            interval: 0,
+            fontFamily: T.font,
+          },
         },
-        yAxis: { type: "value", max: 46, show: false },
+        yAxis: { type: "value", max: 600, show: false },
         series: [
           {
             type: "bar",
-            barWidth: "58%",
-            data: nhlRows.map((r) => ({
-              value: r.pts,
+            barWidth: "56%",
+            data: picks.map((d) => ({
+              value: d.nhlPts,
               itemStyle: {
-                color: r.teamShort === "BOS" ? T.gold : "rgba(13, 19, 26, 0.22)",
-                borderRadius: [5, 5, 0, 0],
+                color: d.player === "Andy Brickley" ? T.gold : "rgba(13, 19, 26, 0.18)",
+                borderRadius: [6, 6, 0, 0],
+              },
+              label: {
+                show: true,
+                position: "top",
+                formatter: "{c}",
+                color: d.player === "Andy Brickley" ? T.ink : T.muted,
+                fontWeight: d.player === "Andy Brickley" ? 700 : 500,
+                fontSize: 10.5,
+                fontFamily: T.font,
               },
             })),
-            emphasis: { itemStyle: { opacity: 1 } },
-          },
-          {
-            type: "line",
-            smooth: 0.3,
-            symbol: "circle",
-            symbolSize: 6,
-            data: nhlRows.map((r) => r.pts),
-            lineStyle: { color: T.ink, width: 2.2 },
-            itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
+            markLine: {
+              symbol: ["none", "none"],
+              silent: true,
+              data: [
+                {
+                  yAxis: 200,
+                  lineStyle: { color: "rgba(13,19,26,0.22)", width: 1, type: "dashed" },
+                  label: {
+                    formatter: "200 PTS",
+                    color: T.muted,
+                    fontSize: 9,
+                    position: "insideEndTop",
+                  },
+                },
+              ],
+            },
           },
         ],
       }, true);
@@ -185,11 +204,11 @@
       chart.on("updateAxisPointer", (evt) => {
         const info = evt.axesInfo && evt.axesInfo[0];
         if (!info) return;
-        const r = nhlRows[info.value];
-        if (!r) return;
-        rk.textContent = `${r.season} · ${r.team} (${r.gp} GP)`;
-        rv.textContent = `${r.pts} PTS`;
-        rb.textContent = r.pace82 ? `${r.g}G · ${r.a}A · ${r.pace82} /82` : `${r.g}G · ${r.a}A`;
+        const d = picks[info.value];
+        if (!d) return;
+        rk.textContent = `#${d.rank} · ${d.player} (${d.year} #${d.pick})`;
+        rv.textContent = `${d.nhlPts} PTS`;
+        rb.textContent = d.player === "Andy Brickley" ? "82G · #1 U.S. Final Pick" : `${d.nhlGp} GP · ${d.team}`;
       });
       chart.on("globalout", defaultState);
       return;
@@ -760,24 +779,27 @@
     }, true);
   }
 
-  // 7. BENTO CHARTS (Playing & Broadcast)
+  // 7. SEASON-BY-SEASON NHL POINTS & 82-GAME PACE (Band 2 Playing Lead)
   function renderPaceChart() {
     const chart = getChart("chart-pace");
     if (!chart) return;
-    const rows = CAREER_DATA.playingRecords.filter((r) => r.league === "NHL" && r.competition === "Regular Season" && r.pace82 !== null);
+    const rows = CAREER_DATA.playingRecords.filter((r) => r.league === "NHL" && r.competition === "Regular Season");
 
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 38, right: 16, top: 34, bottom: 38 },
+      grid: { left: 42, right: 20, top: 38, bottom: 42 },
       legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 11 } },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
         formatter: (p) => {
           const r = rows[p[0].dataIndex];
+          const paceLine = r.pace82 !== null
+            ? `<div>82-Game Pace: <strong style="color:${T.amber};">${r.pace82} PTS</strong></div>`
+            : `<div style="color:${T.muted};">NHL Debut (3 GP)</div>`;
           return `<div style="font-weight:700;">${r.season} · ${r.team} (${r.gp} GP)</div>
-                  <div>Actual: <strong>${r.pts} PTS</strong></div>
-                  <div>82-Game Pace: <strong style="color:${T.amber};">${r.pace82} PTS</strong></div>`;
+                  <div>Actual: <strong>${r.pts} PTS</strong> (${r.g}G, ${r.a}A)</div>
+                  ${paceLine}`;
         },
       },
       xAxis: {
@@ -785,7 +807,7 @@
         data: rows.map((r) => `${r.season.slice(2, 4)}–${r.season.slice(5, 7)}\n${r.teamShort}`),
         axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
         axisTick: { show: false },
-        axisLabel: { color: T.body, fontSize: 10 },
+        axisLabel: { color: T.body, fontSize: 10.5 },
       },
       yAxis: {
         type: "value",
@@ -800,17 +822,18 @@
           barWidth: "46%",
           data: rows.map((r) => ({
             value: r.pts,
-            itemStyle: { color: r.teamShort === "BOS" ? T.ink : T.blue, borderRadius: [5, 5, 0, 0] },
+            itemStyle: { color: r.teamShort === "BOS" ? T.gold : "rgba(13, 19, 26, 0.24)", borderRadius: [6, 6, 0, 0] },
           })),
         },
         {
           name: "82-GP Pace",
           type: "line",
           smooth: 0.25,
+          connectNulls: false,
           symbol: "circle",
           symbolSize: 8,
           data: rows.map((r) => r.pace82),
-          lineStyle: { color: T.gold, width: 2.2, type: "dashed" },
+          lineStyle: { color: T.ink, width: 2.2, type: "dashed" },
           itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
         },
       ],

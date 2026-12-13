@@ -129,28 +129,21 @@
     chart.off("globalout");
 
     if (state.careerMode === "playing") {
-      const acc = CAREER_DATA.shootingAccuracy;
+      const nhlRows = CAREER_DATA.playingRecords.filter(
+        (r) => r.league === "NHL" && r.competition === "Regular Season"
+      );
       const defaultState = () => {
-        lbl.textContent = "NHL Shooting Accuracy · Live Distribution";
-        rk.textContent = "All-Time Forward Percentile";
-        rv.textContent = "94.9th";
-        rb.textContent = "Top 5.1% · 16.94% S%";
-        foot.textContent = "Scrub across all 1,635 NHL forwards (≥400 SOG) · Source: Official NHL Stats API";
+        lbl.textContent = "NHL Playing Career · Season-by-Season Points";
+        rk.textContent = "Career NHL Points (385 GP)";
+        rv.textContent = "222";
+        rb.textContent = "82G · 140A · 16.94% S%";
+        foot.textContent = "Scrub any NHL season from 1982–83 to 1993–94 · Source: Official NHL Stats API";
       };
       defaultState();
 
-      const xs = acc.bins.map((b) => `${b.bin}%`);
-      const ys = acc.bins.map((b) => ({
-        value: b.count,
-        itemStyle: {
-          color: b.bin >= 17 ? T.gold : "rgba(2, 132, 199, 0.25)",
-          borderRadius: [4, 4, 0, 0],
-        },
-      }));
-
       chart.setOption({
         animationDuration: 550,
-        grid: { left: 16, right: 16, top: 20, bottom: 26 },
+        grid: { left: 16, right: 16, top: 24, bottom: 26 },
         tooltip: {
           trigger: "axis",
           axisPointer: { type: "line", lineStyle: { color: T.gold, width: 1.5, type: "dashed" } },
@@ -158,51 +151,45 @@
         },
         xAxis: {
           type: "category",
-          data: xs,
+          data: nhlRows.map((r) => `'${r.season.slice(2, 4)}–${r.season.slice(5, 7)}`),
           axisLine: { show: false },
           axisTick: { show: false },
-          axisLabel: { color: T.muted, fontSize: 10, interval: 3, fontFamily: T.font },
+          axisLabel: { color: T.muted, fontSize: 10, interval: 1, fontFamily: T.font },
         },
-        yAxis: { type: "value", show: false },
+        yAxis: { type: "value", max: 46, show: false },
         series: [
           {
             type: "bar",
-            barWidth: "78%",
-            data: ys,
+            barWidth: "58%",
+            data: nhlRows.map((r) => ({
+              value: r.pts,
+              itemStyle: {
+                color: r.teamShort === "BOS" ? T.gold : "rgba(13, 19, 26, 0.22)",
+                borderRadius: [5, 5, 0, 0],
+              },
+            })),
             emphasis: { itemStyle: { opacity: 1 } },
           },
           {
             type: "line",
-            smooth: 0.45,
-            symbol: "none",
-            data: acc.bins.map((b) => b.count),
-            lineStyle: { color: T.ink, width: 2 },
-            markLine: {
-              symbol: "none",
-              silent: true,
-              lineStyle: { color: T.amber, width: 1.5, type: "dashed" },
-              label: { show: true, formatter: "Brickley 16.94%", color: T.amber, fontWeight: 700, fontSize: 10.5, position: "insideEndTop" },
-              data: [{ xAxis: "17%" }],
-            },
+            smooth: 0.3,
+            symbol: "circle",
+            symbolSize: 6,
+            data: nhlRows.map((r) => r.pts),
+            lineStyle: { color: T.ink, width: 2.2 },
+            itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
           },
         ],
       }, true);
 
-      let cum = 0;
-      const cumArr = acc.bins.map((b) => {
-        const top = (100 - (cum / acc.cohortN) * 100).toFixed(1);
-        cum += b.count;
-        return top;
-      });
       chart.on("updateAxisPointer", (evt) => {
         const info = evt.axesInfo && evt.axesInfo[0];
         if (!info) return;
-        const idx = info.value;
-        const b = acc.bins[idx];
-        if (!b) return;
-        rk.textContent = `${b.bin}.0% – ${b.bin}.9% Shooting Accuracy`;
-        rv.textContent = `${b.count} players`;
-        rb.textContent = `Top ${cumArr[idx]}% of NHL forwards`;
+        const r = nhlRows[info.value];
+        if (!r) return;
+        rk.textContent = `${r.season} · ${r.team} (${r.gp} GP)`;
+        rv.textContent = `${r.pts} PTS`;
+        rb.textContent = r.pace82 ? `${r.g}G · ${r.a}A · ${r.pace82} /82` : `${r.g}G · ${r.a}A`;
       });
       chart.on("globalout", defaultState);
       return;

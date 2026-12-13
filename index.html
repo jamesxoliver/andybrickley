@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261213b" />
+  <link rel="stylesheet" href="styles.css?v=20261213c" />
 </head>
 <body>
   <!-- Signature Boston Black & Gold Masthead -->
@@ -50,21 +50,19 @@
 
   <div class="wrap page-body">
 
-    <!-- Top-Level Career Mode Tabs (Hockey-Reference style) -->
+    <!-- Top-Level Career Mode Tabs (Playing vs. Broadcast — No Mixing) -->
     <div class="career-tabs" id="career-mode-tabs" role="tablist" aria-label="Career view">
-      <button type="button" class="career-tab active" data-mode="all" role="tab" aria-selected="true">Full Archive (1974–2026)</button>
-      <button type="button" class="career-tab" data-mode="playing" role="tab" aria-selected="false">Playing Career (1974–1996)</button>
+      <button type="button" class="career-tab active" data-mode="playing" role="tab" aria-selected="true">Playing Career (1974–1996)</button>
       <button type="button" class="career-tab" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
     </div>
 
     <!-- Plain Jump Links (Visual-First Order) -->
     <nav class="jump-bar" aria-label="Jump to section">
       <strong>Jump to:</strong>
-      <a href="#sec-accuracy">Shooting Accuracy (94.9th %ile)</a> |
-      <a href="#sec-charts">Career in Charts</a> |
-      <a href="#sec-mr-irrelevant">Mr. Irrelevant (#210)</a> |
-      <a href="#sec-playing">Stats Explorer</a> |
-      <a href="#sec-reference">Honors &amp; Reference</a>
+      <a href="#sec-charts">Charts &amp; Visuals</a> |
+      <a href="#sec-mr-irrelevant" data-scope="playing">Mr. Irrelevant (#210)</a><span data-scope="playing"> | </span>
+      <a href="#sec-playing" id="jump-raw-data">Raw Data &amp; Stats</a> |
+      <a href="#sec-reference">Reference Archive</a>
     </nav>
 
     <!-- Crisp 1-Line Highlights -->
@@ -72,13 +70,13 @@
       <ul class="highlights-list" id="notes-list"></ul>
     </section>
 
-    <!-- VISUAL-FIRST: Featured Charts (Our World in Data Grapher Style) -->
+    <!-- VISUAL-FIRST: Featured Charts (Strictly Scoped to Active Career Tab) -->
     <section class="db-section" id="sec-charts">
       <div class="sec-head">
-        <h2>Career in Charts</h2>
+        <h2 id="charts-heading">Playing Career in Charts (1979–1996)</h2>
       </div>
 
-      <!-- OWID Lead Visual: Shooting Accuracy Bell Curve & Splits -->
+      <!-- PLAYING LEAD VISUAL: Shooting Accuracy Bell Curve & Splits -->
       <div class="chart-box chart-full owid-lead" id="sec-accuracy" data-scope="playing">
         <div class="chart-head-owid">
           <div>
@@ -119,45 +117,8 @@
         </div>
       </div>
 
-      <div class="chart-grid-2">
-        <div class="chart-box" id="sec-splits" data-scope="playing">
-          <div class="chart-bar">
-            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points</strong>
-            <p class="owid-subtitle">Full-health 82-game scoring projection across NHL seasons with ≥12 GP (peaking at 96.3 PTS/82 in '91–92).</p>
-          </div>
-          <div id="svg-pace-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: NHL official game logs &amp; Hockey-Reference. Dark bars show actual points; gold markers show 82-game pace.</div>
-        </div>
-
-        <div class="chart-box" id="sec-booth" data-scope="broadcast">
-          <div class="chart-bar">
-            <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
-            <p class="owid-subtitle">Regular-season points percentage across 29 active Bruins seasons (1,202–774–94T–236OTL · .593 PTS%).</p>
-          </div>
-          <div id="svg-partner-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: Bruins Franchise Index. Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%, 15 playoffs, 2011 Cup).</div>
-        </div>
-
-        <div class="chart-box" data-scope="playing">
-          <div class="chart-bar">
-            <strong>Career NHL Shooting % vs. Hall-of-Fame Benchmarks</strong>
-            <p class="owid-subtitle">Brickley's 16.94% out-shot Brett Hull (15.2%), Sidney Crosby (14.6%), and Alex Ovechkin (12.9%).</p>
-          </div>
-          <div id="svg-shooting-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: Official NHL Stats API. Within 0.63 percentage points of Wayne Gretzky (17.57%).</div>
-        </div>
-
-        <div class="chart-box" data-scope="playing">
-          <div class="chart-bar">
-            <strong>NHL Career Points by Sweater Number</strong>
-            <p class="owid-subtitle">50.9% of Brickley's NHL scoring (113 PTS in 177 GP) came wearing #25 for his hometown Boston Bruins.</p>
-          </div>
-          <div id="svg-sweater-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: NHL official game logs across PHI (#21), PIT (#2), NJD (#4), BOS (#25), and WPG (#9/#10).</div>
-        </div>
-      </div>
-
-      <div class="chart-box chart-full" data-scope="broadcast">
+      <!-- BROADCAST LEAD VISUAL: 30-Season Bruins Booth Calendar Heatmap -->
+      <div class="chart-box chart-full owid-lead" data-scope="broadcast">
         <div class="chart-bar">
           <strong>30-Season Bruins Booth Calendar Heatmap (1996–2026)</strong>
           <p class="owid-subtitle">Every Boston Bruins season covered by Brickley: 1 Stanley Cup ('11), 2 Cup Finals ('13, '19), 3 Presidents' Trophies, 21 Playoffs.</p>
@@ -166,20 +127,79 @@
         <div class="chart-foot">Source: Bruins Franchise Index &amp; NESN broadcast archive. Hover or tap any season tile for full record and partner.</div>
       </div>
 
+      <!-- PLAYING FEATURED 2x2 GRID -->
+      <div class="chart-grid-2" data-scope="playing">
+        <div class="chart-box" id="sec-splits">
+          <div class="chart-bar">
+            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points</strong>
+            <p class="owid-subtitle">Full-health 82-game scoring projection across NHL seasons with ≥12 GP (peaking at 96.3 PTS/82 in '91–92).</p>
+          </div>
+          <div id="svg-pace-chart" class="svg-wrap"></div>
+          <div class="chart-foot">Source: NHL official game logs &amp; Hockey-Reference. Dark bars show actual points; gold markers show 82-game pace.</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-bar">
+            <strong>Career NHL Shooting % vs. Hall-of-Fame Benchmarks</strong>
+            <p class="owid-subtitle">Brickley's 16.94% out-shot Brett Hull (15.2%), Sidney Crosby (14.6%), and Alex Ovechkin (12.9%).</p>
+          </div>
+          <div id="svg-shooting-chart" class="svg-wrap"></div>
+          <div class="chart-foot">Source: Official NHL Stats API. Within 0.63 percentage points of Wayne Gretzky (17.57%).</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-bar">
+            <strong>NHL Career Points by Sweater Number</strong>
+            <p class="owid-subtitle">50.9% of Brickley's NHL scoring (113 PTS in 177 GP) came wearing #25 for his hometown Boston Bruins.</p>
+          </div>
+          <div id="svg-sweater-chart" class="svg-wrap"></div>
+          <div class="chart-foot">Source: NHL official game logs across PHI (#21), PIT (#2), NJD (#4), BOS (#25), and WPG (#9/#10).</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-bar">
+            <strong>Aging Curve — Brickley P/GP vs. Typical NHL Winger</strong>
+            <p class="owid-subtitle">NHL wingers typically peak at 24–25 (dashed). Brickley peaked in the NHL at age 30 (1.174 P/GP in Boston).</p>
+          </div>
+          <div id="svg-aging-chart" class="svg-wrap"></div>
+          <div class="chart-foot">Source: Hockey-Reference &amp; NHL career scoring curves. Age 30 peak in Boston followed by 1.875 P/GP IHL playoff title at age 33.</div>
+        </div>
+      </div>
+
+      <!-- BROADCAST FEATURED VISUALS -->
+      <div class="chart-box chart-full" id="sec-booth" data-scope="broadcast">
+        <div class="chart-bar">
+          <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
+          <p class="owid-subtitle">Regular-season points percentage across 29 active Bruins seasons (1,202–774–94T–236OTL · .593 PTS%).</p>
+        </div>
+        <div id="svg-partner-chart" class="svg-wrap"></div>
+        <div class="chart-foot">Source: Bruins Franchise Index. Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%, 15 playoffs, 2011 Cup).</div>
+      </div>
+
+      <div class="chart-box chart-full" data-scope="broadcast">
+        <div class="chart-bar">
+          <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
+          <p class="owid-subtitle">Longest-tenured TV color analyst in Bruins history (29 TV seasons, 30 total) and highest combined Bruins GP + booth tenure.</p>
+        </div>
+        <div id="svg-longevity-chart" class="svg-wrap svg-wide"></div>
+        <div class="chart-foot">Source: Boston Bruins broadcast history archive.</div>
+      </div>
+
+      <div class="chart-box chart-full" data-scope="broadcast">
+        <div class="chart-bar">
+          <strong>Boston Bruins Season-by-Season Points % Across Brickley's 30-Year Tenure (1996–2026)</strong>
+          <p class="owid-subtitle">Shaded bands mark broadcast partners; gold markers highlight the 2011 Cup, 2013–14 Presidents' Trophy, and 65-win 2022–23 season.</p>
+        </div>
+        <div id="svg-bruins-timeline" class="svg-wrap svg-wide"></div>
+        <div class="chart-foot">Source: Bruins Franchise Index (29 active seasons; 2004–05 cancelled due to NHL lockout).</div>
+      </div>
+
       <!-- Collapsible Deep-Cut Charts -->
       <details class="sr-details" id="sec-more-charts">
-        <summary>More Statistical Charts &amp; Career Trajectories (8 additional visuals)</summary>
+        <summary id="more-charts-summary">More Statistical Charts &amp; Career Trajectories</summary>
         <div class="details-body">
-          <div class="chart-grid-2">
-            <div class="chart-box" data-scope="playing">
-              <div class="chart-bar">
-                <strong>Aging Curve — Brickley P/GP vs. Typical NHL Winger</strong>
-              </div>
-              <div id="svg-aging-chart" class="svg-wrap"></div>
-              <div class="chart-foot">NHL wingers typically peak at 24–25 (dashed). Brickley peaked in the NHL at age 30 (1.174 P/GP in Boston).</div>
-            </div>
-
-            <div class="chart-box" data-scope="playing">
+          <div class="chart-grid-2" data-scope="playing">
+            <div class="chart-box">
               <div class="chart-bar">
                 <strong>Conditional Splits — Hometown Bruins Lift &amp; Postseason Elevation</strong>
               </div>
@@ -187,7 +207,7 @@
               <div class="chart-foot">Boston Bruins NHL P/GP (0.638) vs. 4 other NHL teams (0.524, +21.8%). Minor-pro playoffs (1.333) vs. reg. season (1.050, +27.0%).</div>
             </div>
 
-            <div class="chart-box" data-scope="playing">
+            <div class="chart-box">
               <div class="chart-bar">
                 <strong>Era-Adjusted NHL Points (Actual vs. 2024–25 Scoring Env.)</strong>
               </div>
@@ -195,7 +215,7 @@
               <div class="chart-foot">Normalized from 1982–94 league scoring (3.24–3.94 G/GP) to 2024–25 (3.01 G/GP): 222 actual = 179.9 era-adjusted PTS.</div>
             </div>
 
-            <div class="chart-box" data-scope="playing">
+            <div class="chart-box">
               <div class="chart-bar">
                 <strong>Playmaker Evolution — Goals vs. Assists Share by Stop</strong>
               </div>
@@ -203,29 +223,13 @@
               <div class="chart-foot">Evolved from a 50% goal scorer at UNH (68G/69A) into a 67%–72% assist setup man in Boston (76A) and the IHL (69A reg / 38A playoffs).</div>
             </div>
 
-            <div class="chart-box" data-scope="playing">
+            <div class="chart-box">
               <div class="chart-bar">
                 <strong>1980s Discipline Benchmark — NHL Points per Penalty Minute</strong>
               </div>
               <div id="svg-discipline-chart" class="svg-wrap"></div>
               <div class="chart-foot">Recorded 222 NHL points with only 81 career PIM (2.74 PTS/PIM)—3.4× the 1980s NHL forward average (~0.80 PTS/PIM)—plus 25 PPG &amp; 11 GWG.</div>
             </div>
-          </div>
-
-          <div class="chart-box chart-full" data-scope="broadcast">
-            <div class="chart-bar">
-              <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
-            </div>
-            <div id="svg-longevity-chart" class="svg-wrap svg-wide"></div>
-            <div class="chart-foot">Longest-tenured TV color analyst in Bruins history (29 TV yrs, 30 total) and highest combined Bruins NHL GP (187) + broadcast seasons (30).</div>
-          </div>
-
-          <div class="chart-box chart-full" data-scope="broadcast">
-            <div class="chart-bar">
-              <strong>Boston Bruins Season-by-Season Points % Across Brickley's 30-Year Booth Tenure (1996–2026)</strong>
-            </div>
-            <div id="svg-bruins-timeline" class="svg-wrap svg-wide"></div>
-            <div class="chart-foot">Shaded bands mark broadcast partners. Gold markers highlight the 2011 Stanley Cup, 2013–14 Presidents' Trophy, and 2022–23 NHL-record 65-win season.</div>
           </div>
 
           <div class="chart-box chart-full">
@@ -241,7 +245,7 @@
 
           <div class="chart-box chart-full" id="sec-timeline">
             <div class="chart-bar">
-              <strong id="timeline-heading">Five-Decade Career Timeline (1974–2026)</strong>
+              <strong id="timeline-heading">Playing Career Timeline (1974–1996)</strong>
             </div>
             <div id="svg-gantt-chart" class="svg-wrap svg-wide"></div>
           </div>
@@ -310,81 +314,80 @@
       </div>
     </section>
 
-    <!-- Full Interactive Database Explorer (Below Visuals) -->
-    <section class="db-section" id="sec-playing">
-      <div class="sec-head">
-        <h2 id="ledger-heading">Career Playing Statistics (NCAA, International, AHL, NHL, IHL)</h2>
-        <div class="sec-tools">
-          <button type="button" class="util-btn" id="export-csv-btn">Export Filtered CSV</button>
-          <button type="button" class="util-btn" id="export-json-btn">Export JSON</button>
-        </div>
-      </div>
-
-      <div class="controls-strip">
-        <div class="preset-links" id="preset-links">
-          <strong>Views:</strong>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="league-view">By League</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="final-pick">All-Time Final Pick</a> | </span>
-          <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a><span data-preset-sep="mid"> | </span></span>
-          <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a> | </span>
-          <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="broadcast">Broadcast Ledger (31)</a></span>
-        </div>
-
-        <div class="filter-inputs" id="playing-filters">
-          <label>Search: <input type="search" id="db-search" placeholder="Bruins, Turner, UNH, NESN..." /></label>
-          <label id="comp-wrap">Type:
-            <select id="comp-select">
-              <option value="ALL">All</option>
-              <option value="Regular Season">Regular Season</option>
-              <option value="Playoffs">Playoffs</option>
-              <option value="International">International (Team USA)</option>
-            </select>
-          </label>
-          <label id="league-wrap">League:
-            <select id="league-select">
-              <option value="ALL">All Leagues</option>
-              <option value="NHL">NHL</option>
-              <option value="AHL">AHL</option>
-              <option value="IHL">IHL</option>
-              <option value="NCAA">NCAA (UNH)</option>
-              <option value="INTL">WJC / IIHF</option>
-            </select>
-          </label>
-          <label id="team-wrap">Team:
-            <select id="team-filter">
-              <option value="ALL">All Teams</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="sql-line">
-          <span class="sql-label">SQL:</span>
-          <code id="sql-preview">SELECT * FROM playing_seasons ORDER BY start_year ASC;</code>
-          <span class="sql-summary" id="query-summary-pills"></span>
-        </div>
-      </div>
-
-      <div class="table-scroll">
-        <table class="sr-table" id="workbench-table">
-          <thead id="wb-thead"></thead>
-          <tbody id="wb-tbody"></tbody>
-          <tfoot id="wb-tfoot"></tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- Collapsible Reference Tables -->
+    <!-- Reference & Raw Data Archive (Deep-Linkable Backdrop Below Visuals) -->
     <section class="db-section" id="sec-reference">
       <div class="sec-head">
-        <h2>Career Reference Archive</h2>
+        <h2>Raw Data &amp; Reference Archive</h2>
       </div>
+
+      <details class="sr-details" id="sec-playing">
+        <summary id="ledger-heading">Raw Data &amp; Interactive Statistics Explorer (Filter, Sort, SQL &amp; CSV/JSON Export)</summary>
+        <div class="details-body">
+          <div class="sec-tools" style="margin-bottom:10px;">
+            <button type="button" class="util-btn" id="export-csv-btn">Export Filtered CSV</button>
+            <button type="button" class="util-btn" id="export-json-btn">Export JSON</button>
+          </div>
+
+          <div class="controls-strip">
+            <div class="preset-links" id="preset-links">
+              <strong>Views:</strong>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="league-view">By League</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="final-pick">All-Time Final Pick</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a><span data-preset-sep="mid"> | </span></span>
+              <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a> | </span>
+              <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="broadcast">Broadcast Ledger (31)</a></span>
+            </div>
+
+            <div class="filter-inputs" id="playing-filters">
+              <label>Search: <input type="search" id="db-search" placeholder="Bruins, Turner, UNH, NESN..." /></label>
+              <label id="comp-wrap">Type:
+                <select id="comp-select">
+                  <option value="ALL">All</option>
+                  <option value="Regular Season">Regular Season</option>
+                  <option value="Playoffs">Playoffs</option>
+                  <option value="International">International (Team USA)</option>
+                </select>
+              </label>
+              <label id="league-wrap">League:
+                <select id="league-select">
+                  <option value="ALL">All Leagues</option>
+                  <option value="NHL">NHL</option>
+                  <option value="AHL">AHL</option>
+                  <option value="IHL">IHL</option>
+                  <option value="NCAA">NCAA (UNH)</option>
+                  <option value="INTL">WJC / IIHF</option>
+                </select>
+              </label>
+              <label id="team-wrap">Team:
+                <select id="team-filter">
+                  <option value="ALL">All Teams</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="sql-line">
+              <span class="sql-label">SQL:</span>
+              <code id="sql-preview">SELECT * FROM playing_seasons ORDER BY start_year ASC;</code>
+              <span class="sql-summary" id="query-summary-pills"></span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="sr-table" id="workbench-table">
+              <thead id="wb-thead"></thead>
+              <tbody id="wb-tbody"></tbody>
+              <tfoot id="wb-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </details>
 
       <details class="sr-details" id="sec-honors">
         <summary>Honors, Halls of Fame, Amateur Roots &amp; Brickley Family Lineage</summary>
@@ -509,7 +512,7 @@
   </div>
 
   <div class="owid-tooltip" id="owid-tooltip" role="tooltip" aria-hidden="true"></div>
-  <script src="data.js?v=20261213b"></script>
-  <script src="app.js?v=20261213b"></script>
+  <script src="data.js?v=20261213c"></script>
+  <script src="app.js?v=20261213c"></script>
 </body>
 </html>

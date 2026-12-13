@@ -2,7 +2,7 @@
 
 (function () {
   const state = {
-    careerMode: "all", // 'all' | 'playing' | 'broadcast'
+    careerMode: "playing", // 'playing' | 'broadcast'
     view: "playing",
     search: "",
     competition: "ALL",
@@ -119,17 +119,20 @@
     if (midSep) midSep.style.display = mode === "all" ? "inline" : "none";
 
     // Update section headings
+    const chartsHeading = document.getElementById("charts-heading");
+    const moreSummary = document.getElementById("more-charts-summary");
     const ledgerHeading = document.getElementById("ledger-heading");
     const timelineHeading = document.getElementById("timeline-heading");
     if (mode === "playing") {
-      ledgerHeading.textContent = "Playing Career Statistics (1979–1996)";
+      if (chartsHeading) chartsHeading.textContent = "Playing Career in Charts (1979–1996)";
+      if (moreSummary) moreSummary.textContent = "More Playing Charts & Career Trajectories (6 additional visuals)";
+      ledgerHeading.textContent = "Raw Data & Interactive Playing Stats Explorer (34 rows · Filter, Sort, SQL & CSV/JSON)";
       timelineHeading.textContent = "Playing Career Timeline (1974–1996)";
-    } else if (mode === "broadcast") {
-      ledgerHeading.textContent = "Broadcast Career & Bruins Booth Record (1996–2026)";
-      timelineHeading.textContent = "Broadcast Career Timeline (1996–2026)";
     } else {
-      ledgerHeading.textContent = "Career Playing & Broadcast Statistics (1979–2026)";
-      timelineHeading.textContent = "Five-Decade Career Timeline (1974–2026)";
+      if (chartsHeading) chartsHeading.textContent = "Broadcast Career in Charts (1996–Present)";
+      if (moreSummary) moreSummary.textContent = "More Broadcast Charts & Career Trajectories (2 additional visuals)";
+      ledgerHeading.textContent = "Raw Data & Bruins Broadcast Ledger (29 seasons · Filter, Sort, SQL & CSV/JSON)";
+      timelineHeading.textContent = "Broadcast Career Timeline (1996–2026)";
     }
 
     // Switch default table view & cumulative chart mode to match tab
@@ -1525,6 +1528,24 @@
     document.getElementById("top-export-csv").addEventListener("click", (e) => { e.preventDefault(); exportCSV(); });
     document.getElementById("export-json-btn").addEventListener("click", exportJSON);
     document.getElementById("hero-export-json").addEventListener("click", (e) => { e.preventDefault(); exportJSON(); });
+    // Auto-open collapsible archive rows when deep-linked (#sec-playing, #sec-honors, etc.)
+    const openDetailsFromHash = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (target && target.tagName && target.tagName.toLowerCase() === "details") {
+        target.open = true;
+      }
+    };
+    window.addEventListener("hashchange", openDetailsFromHash);
+    const jumpRaw = document.getElementById("jump-raw-data");
+    if (jumpRaw) {
+      jumpRaw.addEventListener("click", () => {
+        const det = document.getElementById("sec-playing");
+        if (det) det.open = true;
+      });
+    }
+    openDetailsFromHash();
   }
 
   renderSummaryBox();
@@ -1546,8 +1567,7 @@
   renderTimeSeries();
   renderGantt();
   populateTeams();
-  renderWorkbench();
-  renderReferenceTables();
+  applyCareerMode("playing");
   bindEvents();
   bindOwidTooltips();
 })();

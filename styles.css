@@ -75,16 +75,9 @@ a:hover {
   overflow: hidden;
 }
 
-.guide-rails {
-  position: absolute;
-  inset: 0;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 28px;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 1;
+.guide-rails,
+.hero-mesh {
+  display: none !important;
 }
 
 .guide-rails span {

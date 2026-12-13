@@ -1,4 +1,4 @@
-// Andy Brickley Career Archive — Stripe × Boston Interactive ECharts & SQL Workbench Engine
+// Andy Brickley Career Archive | Stripe × Boston Interactive ECharts & SQL Workbench Engine
 
 (function () {
   const state = {
@@ -30,8 +30,8 @@
     font: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif',
   };
 
-  const fmtNum = (n) => (n === null || n === undefined ? "—" : n.toLocaleString());
-  const fmtRate = (n, d = 3) => (n === null || n === undefined ? "—" : Number(n).toFixed(d));
+  const fmtNum = (n) => (n === null || n === undefined ? "-" : n.toLocaleString());
+  const fmtRate = (n, d = 3) => (n === null || n === undefined ? "-" : Number(n).toFixed(d));
 
   // ECharts instance registry with automatic ResizeObserver
   const chartMap = new Map();
@@ -390,7 +390,7 @@
 
     if (state.accuracyMode === "seasons") {
       titleEl.textContent = "Season-by-Season NHL Shooting Accuracy (1982–1993)";
-      subEl.textContent = "Three 20%+ seasons in Bruins Gold—peaking at 35.71% (10 goals on 28 shots) with Boston in 1991–92.";
+      subEl.textContent = "Three 20%+ seasons in Bruins Gold, peaking at 35.71% (10 goals on 28 shots) with Boston in 1991–92.";
 
       chart.setOption({
         animationDuration: 550,
@@ -514,7 +514,7 @@
       }
       const r = map.get(yr);
       let code = r.madePlayoffs ? 2 : 1;
-      let badge = r.madePlayoffs ? "PO" : "—";
+      let badge = r.madePlayoffs ? "PO" : "-";
       let bg = r.madePlayoffs ? "#0b0f17" : "#eef2f6";
       let fg = r.madePlayoffs ? "#ffffff" : "#425263";
       if (r.season === "2010–11") { code = 5; badge = "CUP"; bg = T.gold; fg = T.ink; }
@@ -574,7 +574,7 @@
     let items = [];
     let unit = "PTS";
     if (state.cohortMode === "finalpick") {
-      titleEl.textContent = "All-Time NHL Final Draft Picks — Career Points";
+      titleEl.textContent = "All-Time NHL Final Draft Picks: Career Points";
       subEl.textContent = "Only 4 final-overall picks since 1963 have reached 200 NHL points. Brickley is #1 all-time among Americans.";
       items = [...CAREER_DATA.finalPickAllTime].reverse().map((d) => ({
         name: `${d.player} ('${String(d.year).slice(2)})`,
@@ -583,7 +583,7 @@
         tip: `<div style="font-weight:700;">#${d.rank} ${d.player} (${d.year} #${d.pick} ${d.team})</div><div><strong>${d.nhlPts} PTS</strong> in ${d.nhlGp} GP</div><div style="color:${T.darkBody};">${d.note || ""}</div>`,
       }));
     } else if (state.cohortMode === "alltime") {
-      titleEl.textContent = "All-Time NHL #210 Draft Picks — Career Points";
+      titleEl.textContent = "All-Time NHL #210 Draft Picks: Career Points";
       subEl.textContent = "Over 80% of 210th overall picks never played an NHL game. Brickley ranks #3 all-time behind Taylor & Zetterberg.";
       items = [...CAREER_DATA.draft210AllTime].reverse().map((d) => ({
         name: `${d.player} ('${String(d.year).slice(2)})`,
@@ -593,8 +593,8 @@
         tip: `<div style="font-weight:700;">#${d.rank} ${d.player} (${d.year} ${d.team})</div><div><strong>${d.nhlPts.toLocaleString()} PTS</strong> in ${d.nhlGp} GP</div>`,
       }));
     } else {
-      titleEl.textContent = "1980s Pick #210 Peer Cohort — Career NHL Games";
-      subEl.textContent = "8 of 10 players drafted 210th in the 1980s played 0 NHL games. The only two who made it—Brickley & Bob Beers—both became Bruins broadcasters.";
+      titleEl.textContent = "1980s Pick #210 Peer Cohort: Career NHL Games";
+      subEl.textContent = "8 of 10 players drafted 210th in the 1980s played 0 NHL games. The only two who made it (Brickley & Bob Beers) both became Bruins broadcasters.";
       unit = "GP";
       items = [...CAREER_DATA.draft210Cohort]
         .sort((a, b) => a.nhlGp - b.nhlGp || b.year - a.year)
@@ -1222,7 +1222,7 @@
 
     if (isPlaying) {
       const tot = sumPlaying(rows);
-      const ppg = tot.gp > 0 ? (tot.pts / tot.gp).toFixed(3) : "—";
+      const ppg = tot.gp > 0 ? (tot.pts / tot.gp).toFixed(3) : "-";
       summaryEl.textContent = `${rows.length} rows · ${tot.gp} GP · ${tot.g} G · ${tot.a} A · ${tot.pts} PTS (${ppg} P/GP)`;
       thead.innerHTML = `<tr>
         <th data-sort="startYear">Season${arrow("startYear")}</th>
@@ -1253,8 +1253,8 @@
           <td class="num pts-bold">${fmtNum(r.pts)}</td>
           <td class="num">${fmtNum(r.pim)}</td>
           <td class="num">${fmtRate(r.ppg, 3)}</td>
-          <td class="num">${r.pace82 !== null ? r.pace82.toFixed(1) : "—"}</td>
-          <td class="num">${r.eraAdjPts !== null ? r.eraAdjPts.toFixed(1) : "—"}</td>
+          <td class="num">${r.pace82 !== null ? r.pace82.toFixed(1) : "-"}</td>
+          <td class="num">${r.eraAdjPts !== null ? r.eraAdjPts.toFixed(1) : "-"}</td>
           <td class="notes-col">${r.note || ""}</td>
         </tr>`)
         .join("");
@@ -1269,7 +1269,7 @@
       const l = rows.reduce((a, r) => a + r.l, 0), t = rows.reduce((a, r) => a + r.t, 0);
       const otl = rows.reduce((a, r) => a + r.otl, 0), pts = rows.reduce((a, r) => a + r.pts, 0);
       const po = rows.reduce((a, r) => a + (r.madePlayoffs ? 1 : 0), 0);
-      const pct = gp > 0 ? (pts / (gp * 2)).toFixed(3) : "—";
+      const pct = gp > 0 ? (pts / (gp * 2)).toFixed(3) : "-";
       summaryEl.textContent = `${rows.length} seasons · ${w}-${l}-${t}T-${otl}OTL · ${pct} PTS% · ${po} Playoffs`;
       thead.innerHTML = `<tr>
         <th data-sort="startYear">Season${arrow("startYear")}</th>
@@ -1368,7 +1368,7 @@
     document.getElementById("media-tbody").innerHTML = CAREER_DATA.mediaCredits
       .map((m) => `<tr class="${m.program.includes("On Course") ? "row-highlight" : ""}"><td>${m.years}</td><td><strong>${m.program}</strong></td><td>${m.network}</td><td>${m.role}</td><td>${m.recognition}</td><td class="notes-col">${m.details}</td></tr>`).join("");
     document.getElementById("oncourse-tbody").innerHTML = CAREER_DATA.onCourseGuests
-      .map((g) => `<tr><td><strong>${g.guest}</strong></td><td>${g.sport}</td><td>${g.affiliation}</td><td class="num pts-bold">${g.majorTitles || "—"}</td><td class="notes-col">${g.accolades}</td></tr>`).join("");
+      .map((g) => `<tr><td><strong>${g.guest}</strong></td><td>${g.sport}</td><td>${g.affiliation}</td><td class="num pts-bold">${g.majorTitles || "-"}</td><td class="notes-col">${g.accolades}</td></tr>`).join("");
     document.getElementById("lexicon-tbody").innerHTML = CAREER_DATA.broadcastLexicon
       .map((l) => `<tr><td><strong>“${l.phrase}”</strong></td><td>${l.theme}</td><td class="notes-col">${l.situation}</td><td class="notes-col">${l.meaning}</td></tr>`).join("");
     document.getElementById("prov-tbody").innerHTML = CAREER_DATA.dataProvenance

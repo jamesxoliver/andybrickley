@@ -1,4 +1,4 @@
--- Andy Brickley Lifetime Career Database — Normalized Relational Schema (v3.0)
+-- Andy Brickley Lifetime Career Database: Normalized Relational Schema (v3.0)
 PRAGMA foreign_keys = ON;
 
 DROP VIEW IF EXISTS v_franchise_splits;

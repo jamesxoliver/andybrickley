@@ -1055,7 +1055,7 @@ const CAREER_DATA = {
       "partner": "NESN Desk",
       "estGames": 0,
       "estHours": 25.0,
-      "notes": "NHL lockout season \u2014 studio & special programming",
+      "notes": "NHL lockout season: studio & special programming",
       "cumGames": 527
     },
     {
@@ -2254,7 +2254,7 @@ const CAREER_DATA = {
       "id": "hon-1980",
       "year": "1980",
       "category": "Draft",
-      "title": "NHL Entry Draft \u2014 Pick #210 (Final Pick)",
+      "title": "NHL Entry Draft: Pick #210 (Final Pick)",
       "organization": "Philadelphia Flyers",
       "details": "Selected 210th of 210 overall; #1 in NHL games played among all 1980s #210 picks."
     },
@@ -2796,7 +2796,7 @@ const CAREER_DATA = {
     {
       "id": "tr-ncaa",
       "scope": "playing",
-      "era": "NCAA \u2014 UNH Wildcats (ECAC)",
+      "era": "NCAA: UNH Wildcats (ECAC)",
       "years": "1979\u20131982",
       "mode": "Team Bus",
       "seasonsOrTrips": "3 seasons",
@@ -2816,7 +2816,7 @@ const CAREER_DATA = {
     {
       "id": "tr-ahl",
       "scope": "playing",
-      "era": "AHL \u2014 Mariners, Skipjacks, Hawks",
+      "era": "AHL: Mariners, Skipjacks, Hawks",
       "years": "1982\u20131994",
       "mode": "Bus & Regional Air",
       "seasonsOrTrips": "9 partial/full yrs",
@@ -2826,7 +2826,7 @@ const CAREER_DATA = {
     {
       "id": "tr-nhl-east",
       "scope": "playing",
-      "era": "NHL East \u2014 PHI, PIT, NJD, BOS (Exact)",
+      "era": "NHL East: PHI, PIT, NJD, BOS (Exact)",
       "years": "1982\u20131992",
       "mode": "Exact NHL Game Logs",
       "seasonsOrTrips": "371 reg + 16 PO GP",
@@ -2836,7 +2836,7 @@ const CAREER_DATA = {
     {
       "id": "tr-nhl-wpg",
       "scope": "playing",
-      "era": "NHL West \u2014 Winnipeg Jets (Exact)",
+      "era": "NHL West: Winnipeg Jets (Exact)",
       "years": "1992\u20131994",
       "mode": "Exact NHL Game Logs",
       "seasonsOrTrips": "14 reg + 1 PO GP",
@@ -2846,7 +2846,7 @@ const CAREER_DATA = {
     {
       "id": "tr-ihl",
       "scope": "playing",
-      "era": "IHL \u2014 Denver & Utah Grizzlies",
+      "era": "IHL: Denver & Utah Grizzlies",
       "years": "1994\u20131996",
       "mode": "Commercial Air",
       "seasonsOrTrips": "2 seasons + 2 Cups",
@@ -2856,7 +2856,7 @@ const CAREER_DATA = {
     {
       "id": "tr-wbz-upn",
       "scope": "broadcast",
-      "era": "Bruins Booth \u2014 WBZ & UPN 38 (Exact)",
+      "era": "Bruins Booth: WBZ & UPN 38 (Exact)",
       "years": "1996\u20132000",
       "mode": "Exact NHL Schedules",
       "seasonsOrTrips": "4 seasons (164 away)",
@@ -2911,7 +2911,7 @@ const CAREER_DATA = {
       "mode": "Exact NHL Schedules",
       "seasonsOrTrips": "21 postseasons (111 away)",
       "estMiles": 81300,
-      "methodology": "Exact Haversine sum across 111 Bruins road playoff games \u2014 led by 21,279 mi in the 2011 Stanley Cup run (Vancouver) & 9,652 mi in 2019 (St. Louis)."
+      "methodology": "Exact Haversine sum across 111 Bruins road playoff games: led by 21,279 mi in the 2011 Stanley Cup run (Vancouver) & 9,652 mi in 2019 (St. Louis)."
     }
   ],
   "travelSummary": {

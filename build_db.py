@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Andy Brickley — Comprehensive Lifetime Hockey & Broadcasting Database Builder (ETL)
+Andy Brickley: Comprehensive Lifetime Hockey & Broadcasting Database Builder (ETL)
 Generates:
   - andybrickley.db  (Normalized SQLite 3 database: 8 tables, 4 analytical views)
   - schema.sql       (Reproducible SQL DDL + analytical views)
@@ -26,7 +26,7 @@ NHL_LEAGUE_GPG = {
     "1990–91": 3.46, "1991–92": 3.48, "1992–93": 3.63, "1993–94": 3.24,
 }
 
-SCHEMA_SQL = """-- Andy Brickley Lifetime Career Database — Normalized Relational Schema (v3.0)
+SCHEMA_SQL = """-- Andy Brickley Lifetime Career Database: Normalized Relational Schema (v3.0)
 PRAGMA foreign_keys = ON;
 
 DROP VIEW IF EXISTS v_franchise_splits;
@@ -427,7 +427,7 @@ def build_broadcast_seasons():
     for yr in range(2000, 2026):
         season = f"{yr}–{str(yr + 1)[2:]}"
         if yr == 2004:
-            rows.append((f"bc-{str(yr)[2:]}{str(yr+1)[2:]}", season, yr, "NESN", "TV (Cable/RSN)", "Studio / Hockey Analyst", "NESN Desk", 0, 25.0, "NHL lockout season — studio & special programming"))
+            rows.append((f"bc-{str(yr)[2:]}{str(yr+1)[2:]}", season, yr, "NESN", "TV (Cable/RSN)", "Studio / Hockey Analyst", "NESN Desk", 0, 25.0, "NHL lockout season: studio & special programming"))
             continue
         if yr == 2012:
             games, partner, note = 48, "Jack Edwards", "Lockout-shortened 48-game season + Stanley Cup Final run"
@@ -466,7 +466,7 @@ AMATEUR_ROOTS = [
 ]
 
 HONORS = [
-    ("hon-1980", "1980", "Draft", "NHL Entry Draft — Pick #210 (Final Pick)", "Philadelphia Flyers", "Selected 210th of 210 overall; #1 in NHL games played among all 1980s #210 picks."),
+    ("hon-1980", "1980", "Draft", "NHL Entry Draft: Pick #210 (Final Pick)", "Philadelphia Flyers", "Selected 210th of 210 overall; #1 in NHL games played among all 1980s #210 picks."),
     ("hon-1982a", "1982", "College", "NCAA (East) First-Team All-American", "University of New Hampshire", "53 points in 35 games; anchored UNH's 1982 NCAA Frozen Four run."),
     ("hon-1982b", "1982", "College", "Hobey Baker Award Finalist", "NCAA Division I", "Recognized among college hockey's elite individual performers."),
     ("hon-1988", "1988", "Hall of Fame", "Melrose High School Athletics Hall of Fame", "Melrose, MA", "Honored for multi-sport excellence in hockey and baseball."),
@@ -531,18 +531,18 @@ DATA_PROVENANCE = [
 ]
 
 CAREER_TRAVEL_LOG = [
-    ("tr-ncaa", "playing", "NCAA — UNH Wildcats (ECAC)", "1979–1982", "Team Bus", "3 seasons", 13500, "Modeled: New England & Upstate NY ECAC road bus circuit (~4,500 mi/yr)."),
+    ("tr-ncaa", "playing", "NCAA: UNH Wildcats (ECAC)", "1979–1982", "Team Bus", "3 seasons", 13500, "Modeled: New England & Upstate NY ECAC road bus circuit (~4,500 mi/yr)."),
     ("tr-intl", "playing", "Team USA International (WJC & WC)", "1981, 1992", "Transatlantic Air", "2 tournaments", 16000, "Exact RT: 1981 World Juniors in Bavaria, West Germany (~7,900 mi) + 1992 IIHF World Championship in Prague/Bratislava (~8,100 mi)."),
-    ("tr-ahl", "playing", "AHL — Mariners, Skipjacks, Hawks", "1982–1994", "Bus & Regional Air", "9 partial/full yrs", 88000, "Modeled: Northeast & Atlantic AHL road circuits across Maine, Baltimore, and Moncton prorated by 306 reg + 19 PO GP."),
-    ("tr-nhl-east", "playing", "NHL East — PHI, PIT, NJD, BOS (Exact)", "1982–1992", "Exact NHL Game Logs", "371 reg + 16 PO GP", 158556, "Exact Haversine sum traced game-by-game from official NHL API game logs (peak: 29,553 mi with 1988–89 Bruins)."),
-    ("tr-nhl-wpg", "playing", "NHL West — Winnipeg Jets (Exact)", "1992–1994", "Exact NHL Game Logs", "14 reg + 1 PO GP", 9709, "Exact Haversine sum traced game-by-game from official NHL API game logs (8,008 mi in '92–93; 1,701 mi in '93–94)."),
-    ("tr-ihl", "playing", "IHL — Denver & Utah Grizzlies", "1994–1996", "Commercial Air", "2 seasons + 2 Cups", 96000, "Modeled: Full Western IHL flight schedule (~40,000 mi/yr) plus 32 playoff games across two Turner Cup championship runs."),
-    ("tr-wbz-upn", "broadcast", "Bruins Booth — WBZ & UPN 38 (Exact)", "1996–2000", "Exact NHL Schedules", "4 seasons (164 away)", 130091, "Exact Haversine sum traced game-by-game across all 4 Bruins regular-season schedules (1996–97 through 1999–00)."),
+    ("tr-ahl", "playing", "AHL: Mariners, Skipjacks, Hawks", "1982–1994", "Bus & Regional Air", "9 partial/full yrs", 88000, "Modeled: Northeast & Atlantic AHL road circuits across Maine, Baltimore, and Moncton prorated by 306 reg + 19 PO GP."),
+    ("tr-nhl-east", "playing", "NHL East: PHI, PIT, NJD, BOS (Exact)", "1982–1992", "Exact NHL Game Logs", "371 reg + 16 PO GP", 158556, "Exact Haversine sum traced game-by-game from official NHL API game logs (peak: 29,553 mi with 1988–89 Bruins)."),
+    ("tr-nhl-wpg", "playing", "NHL West: Winnipeg Jets (Exact)", "1992–1994", "Exact NHL Game Logs", "14 reg + 1 PO GP", 9709, "Exact Haversine sum traced game-by-game from official NHL API game logs (8,008 mi in '92–93; 1,701 mi in '93–94)."),
+    ("tr-ihl", "playing", "IHL: Denver & Utah Grizzlies", "1994–1996", "Commercial Air", "2 seasons + 2 Cups", 96000, "Modeled: Full Western IHL flight schedule (~40,000 mi/yr) plus 32 playoff games across two Turner Cup championship runs."),
+    ("tr-wbz-upn", "broadcast", "Bruins Booth: WBZ & UPN 38 (Exact)", "1996–2000", "Exact NHL Schedules", "4 seasons (164 away)", 130091, "Exact Haversine sum traced game-by-game across all 4 Bruins regular-season schedules (1996–97 through 1999–00)."),
     ("tr-nesn-pre", "broadcast", "NESN Road Slate 2000–2020 (Exact)", "2000–2020", "Exact NHL Schedules", "19 active yrs (754 away)", 645144, "Exact Haversine sum from official Bruins schedules; excludes 2004–05 lockout and uses exact 2012–13 (48 GP) & 2019–20 (70 GP) road legs."),
     ("tr-china", "broadcast", "2018 NHL China Games (NESN)", "Sept 2018", "Long-Haul Air", "1 preseason tour", 16200, "Exact RT: Traveled with NESN crew for Bruins–Flames preseason games in Shenzhen and Beijing (BOS → SZX → PEK → BOS)."),
     ("tr-covid", "broadcast", "COVID Remote Broadcast Era (Exact)", "2020–2022", "Studio / Partial Air", "2 seasons", 14618, "Exact Haversine: 0 miles in 2020 Bubble, 2020–21, and early 2021–22 (Watertown studio); 14,618 mi after returning to road March 2022."),
     ("tr-nesn-post", "broadcast", "NESN Post-COVID 2022–2026 (Exact)", "2022–2026", "Exact NHL Schedules", "4 seasons (164 away)", 159633, "Exact Haversine sum traced game-by-game across 2022–23 (38,203 mi), 2023–24 (36,826 mi), 2024–25 (41,526 mi), and 2025–26 (43,078 mi)."),
-    ("tr-playoffs", "broadcast", "Bruins NHL Playoffs 1998–2026 (Exact)", "1998–2026", "Exact NHL Schedules", "21 postseasons (111 away)", 81300, "Exact Haversine sum across 111 Bruins road playoff games — led by 21,279 mi in the 2011 Stanley Cup run (Vancouver) & 9,652 mi in 2019 (St. Louis)."),
+    ("tr-playoffs", "broadcast", "Bruins NHL Playoffs 1998–2026 (Exact)", "1998–2026", "Exact NHL Schedules", "21 postseasons (111 away)", 81300, "Exact Haversine sum across 111 Bruins road playoff games: led by 21,279 mi in the 2011 Stanley Cup run (Vancouver) & 9,652 mi in 2019 (St. Louis)."),
 ]
 
 MEDIA_CREDITS = [

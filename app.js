@@ -157,7 +157,6 @@
 
     renderSummaryBox();
     renderNotes();
-    renderTravelChart();
     renderTimeSeries();
     renderGantt();
     renderWorkbench();
@@ -1543,7 +1542,6 @@
   renderShootingChart();
   renderLongevityChart();
   renderHeatmapChart();
-  renderTravelChart();
   renderBruinsTimeline();
   renderTimeSeries();
   renderGantt();

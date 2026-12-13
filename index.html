@@ -5,67 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley Stats, Splits, Draft #210 &amp; Broadcast Record | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting statistics for Andy Brickley: UNH, NHL, AHL, IHL, Playoffs, Team USA, All-Time #210 Draft Picks, and 30 seasons calling Boston Bruins games." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261213c" />
+  <link rel="stylesheet" href="styles.css?v=20261213d" />
 </head>
 <body>
-  <!-- Signature Boston Black & Gold Masthead -->
-  <header class="hero-masthead" id="top">
-    <div class="site-bar">
-      <div class="wrap site-bar-inner">
-        <div class="site-name">
-          <a href="#top"><strong>ANDY BRICKLEY</strong> <span class="bar-meta">· Career Archive (1974–2026)</span></a>
-        </div>
-        <div class="site-exports">
-          <span class="exports-label">Database:</span>
-          <a href="andybrickley.db" download>SQLite (.db)</a>
-          <a href="schema.sql" download>schema.sql</a>
-          <a href="#" id="hero-export-json">JSON</a>
-          <a href="#" id="top-export-csv">CSV</a>
-        </div>
+  <!-- Sticky Apple Frosted-Glass Navigation Bar -->
+  <nav class="apple-nav" aria-label="Primary">
+    <div class="wrap apple-nav-inner">
+      <div class="site-name">
+        <a href="#top"><strong>Andy Brickley</strong> <span class="bar-meta">No. 25</span></a>
+      </div>
+      <div class="site-exports">
+        <a href="#sec-charts">Charts</a>
+        <a href="#sec-mr-irrelevant" data-scope="playing">Mr. Irrelevant</a>
+        <a href="#sec-playing" id="jump-raw-data">Raw Data</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="andybrickley.db" download>SQLite</a>
+        <a href="#" id="hero-export-json">JSON</a>
+        <a href="#" id="top-export-csv">CSV</a>
       </div>
     </div>
+  </nav>
 
+  <!-- Apple Centered Product-Style Hero -->
+  <header class="hero-masthead" id="top">
     <div class="wrap player-header">
       <div class="player-bio">
-        <h1>Andy Brickley <span class="jersey-num">No. 25</span></h1>
-        <p class="bio-sub">Andrew “Brick” Brickley &nbsp;·&nbsp; Left Wing &nbsp;·&nbsp; Shoots Left &nbsp;·&nbsp; Born Aug. 9, 1961 in Melrose, Mass.</p>
+        <p class="hero-kicker">Melrose, Mass. · UNH · NHL (1982–94) · NESN Boston Bruins (1996–Present)</p>
+        <h1>Andy Brickley</h1>
+        <p class="bio-sub">Andrew “Brick” Brickley. Left Wing. Shoots Left. 1980 NHL Draft Final Pick (#210) turned 94.9th-percentile NHL sharpshooter and 30-season voice of the Boston Bruins.</p>
+
+        <!-- Tactile Apple Segmented Control -->
+        <div class="career-tabs" id="career-mode-tabs" role="tablist" aria-label="Career view">
+          <button type="button" class="career-tab active" data-mode="playing" role="tab" aria-selected="true">Playing Career (1974–1996)</button>
+          <button type="button" class="career-tab" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
+        </div>
+
         <div class="bio-meta-grid">
           <div><span class="meta-k">Draft</span> 1980 NHL Draft, Rd. 10, No. 210 overall (Final Pick) — Philadelphia Flyers</div>
-          <div><span class="meta-k">College</span> UNH Wildcats (Walk-on · 1982 First-Team All-American · Hobey Baker Finalist)</div>
+          <div><span class="meta-k">College</span> UNH Wildcats · Walk-on · 1982 First-Team All-American · Hobey Baker Finalist</div>
           <div><span class="meta-k">NHL Stops</span> #21 PHI · #2 PIT · #4 NJD · #25 BOS · #9/#10 WPG (Debut Mar. 10, 1983)</div>
           <div><span class="meta-k">Broadcast</span> 30 seasons covering Boston Bruins (WBZ, UPN 38, NESN, NBC) · 2018 Emmy</div>
         </div>
       </div>
 
-      <!-- Flat Editorial Career Summary Band -->
+      <!-- Apple Bento KPI Strip -->
       <div class="summary-box">
-        <div class="summary-title" id="summary-title">CAREER SUMMARY — FULL ARCHIVE</div>
+        <div class="summary-title" id="summary-title">CAREER SUMMARY — PLAYING (1974–1996)</div>
         <div class="summary-grid" id="summary-grid"></div>
       </div>
     </div>
   </header>
 
+  <main class="apple-canvas">
   <div class="wrap page-body">
 
-    <!-- Top-Level Career Mode Tabs (Playing vs. Broadcast — No Mixing) -->
-    <div class="career-tabs" id="career-mode-tabs" role="tablist" aria-label="Career view">
-      <button type="button" class="career-tab active" data-mode="playing" role="tab" aria-selected="true">Playing Career (1974–1996)</button>
-      <button type="button" class="career-tab" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
-    </div>
-
-    <!-- Plain Jump Links (Visual-First Order) -->
-    <nav class="jump-bar" aria-label="Jump to section">
-      <strong>Jump to:</strong>
-      <a href="#sec-charts">Charts &amp; Visuals</a> |
-      <a href="#sec-mr-irrelevant" data-scope="playing">Mr. Irrelevant (#210)</a><span data-scope="playing"> | </span>
-      <a href="#sec-playing" id="jump-raw-data">Raw Data &amp; Stats</a> |
-      <a href="#sec-reference">Reference Archive</a>
-    </nav>
-
-    <!-- Crisp 1-Line Highlights -->
+    <!-- Crisp Highlights -->
     <section class="highlights-strip" id="sec-notes">
       <ul class="highlights-list" id="notes-list"></ul>
     </section>
@@ -505,14 +499,15 @@
     </section>
 
     <footer class="site-footer">
-      <strong>Andy Brickley Statistical Database</strong> · Playing records, 1980s &amp; All-Time #210 draft tables, NHL league averages, and Boston Bruins season records compiled from NHL, Hockey-Reference, EliteProspects, and UNH Athletics records.
+      <strong>Andy Brickley Career Archive</strong> · Playing records, 1980s &amp; All-Time #210 draft tables, NHL shooting accuracy distributions, and Boston Bruins franchise records verified against the official NHL Stats API, Hockey-Reference, EliteProspects, and UNH Athletics.
       <br />
       Raw files: <a href="andybrickley.db" download>andybrickley.db</a> · <a href="schema.sql" download>schema.sql</a> · <a href="database.json" download>database.json</a>
     </footer>
   </div>
+  </main>
 
   <div class="owid-tooltip" id="owid-tooltip" role="tooltip" aria-hidden="true"></div>
-  <script src="data.js?v=20261213c"></script>
-  <script src="app.js?v=20261213c"></script>
+  <script src="data.js?v=20261213d"></script>
+  <script src="app.js?v=20261213d"></script>
 </body>
 </html>

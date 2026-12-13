@@ -166,23 +166,23 @@
     renderReferenceTables();
   }
 
-  // Editorial Sports-Analytics Chart Palette & Font
+  // Apple Design Language Chart Palette & SF Pro Typography
   const C = {
-    ink: "#0f172a",
-    subInk: "#475569",
-    barDark: "#1e293b",
-    gold: "#c78500",
+    ink: "#1d1d1f",
+    subInk: "#6e6e73",
+    barDark: "#1d1d1f",
+    gold: "#b87a00",
     goldFill: "#ffb81c",
     goldTint: "rgba(255, 184, 28, 0.14)",
-    goldRow: "rgba(255, 184, 28, 0.11)",
-    blue: "#3b6ea5",
-    blueTint: "rgba(59, 110, 165, 0.10)",
-    muted: "#94a3b8",
-    lightBar: "#cbd5e1",
-    grid: "#e2e8f0",
-    axis: "#94a3b8",
-    rowSep: "#f1f5f9",
-    font: '"Libre Franklin", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
+    goldRow: "rgba(255, 184, 28, 0.10)",
+    blue: "#0071e3",
+    blueTint: "rgba(0, 113, 227, 0.08)",
+    muted: "#86868b",
+    lightBar: "#d2d2d7",
+    grid: "#e8e8ed",
+    axis: "#86868b",
+    rowSep: "#f5f5f7",
+    font: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif',
   };
 
   // FIGURE 0 (LEAD OWID GRAPHER): Shooting Accuracy Bell Curve & Splits

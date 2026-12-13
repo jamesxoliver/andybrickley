@@ -3,339 +3,450 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andy Brickley Stats, Splits, Draft #210 &amp; Broadcast Record | andybrickley.com</title>
-  <meta name="description" content="Complete career hockey and broadcasting statistics for Andy Brickley: UNH, NHL, AHL, IHL, Playoffs, Team USA, All-Time #210 Draft Picks, and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261213f" />
+  <title>Andy Brickley — Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
+  <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 94.9th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
+  <link rel="stylesheet" href="styles.css?v=20261213g" />
 </head>
 <body>
-  <!-- Sticky Apple Frosted-Glass Navigation Bar -->
-  <nav class="apple-nav" aria-label="Primary">
-    <div class="wrap apple-nav-inner">
-      <div class="site-name">
-        <a href="#top"><strong>Andy Brickley</strong> <span class="bar-meta">No. 25</span></a>
-      </div>
-      <div class="site-exports">
-        <a href="#sec-charts">Charts</a>
-        <a href="#sec-mr-irrelevant" data-scope="playing">Mr. Irrelevant</a>
-        <a href="#sec-playing" id="jump-raw-data">Raw Data</a>
-        <span class="nav-sep" aria-hidden="true"></span>
-        <a href="andybrickley.db" download>SQLite</a>
-        <a href="#" id="hero-export-json">JSON</a>
-        <a href="#" id="top-export-csv">CSV</a>
+
+  <!-- 0. Sticky Translucent Stripe Navigation Bar -->
+  <nav class="stripe-nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <strong>andybrickley</strong><span class="brand-ext">.com</span>
+      </a>
+      <div class="nav-links">
+        <a href="#sec-lead">Analytics</a>
+        <a href="#sec-obsidian" id="nav-centerpiece">Mr. Irrelevant</a>
+        <a href="#sec-bento">Charts</a>
+        <a href="#sec-playing" id="jump-raw-data" class="nav-cta">Raw Data <span class="arrow">→</span></a>
       </div>
     </div>
   </nav>
 
-  <!-- Apple Centered Product-Style Hero -->
-  <header class="hero-masthead" id="top">
-    <div class="wrap player-header">
-      <div class="player-bio">
-        <p class="hero-kicker">Melrose, Mass. · UNH · NHL (1982–94) · NESN Boston Bruins (1996–Present)</p>
-        <h1>Andy Brickley</h1>
-        <p class="bio-sub">Andrew “Brick” Brickley. Left Wing. Shoots Left. 1980 NHL Draft Final Pick (#210) turned 94.9th-percentile NHL sharpshooter and 30-season voice of the Boston Bruins.</p>
+  <!-- 1. HERO BAND (Pure White + Subtle Luminous Gold/Ice Corner Wash + 4-Column Guide Rails) -->
+  <header class="band band-white hero-band" id="top">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="guide-rails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
-        <!-- Tactile Apple Segmented Control -->
-        <div class="career-tabs" id="career-mode-tabs" role="tablist" aria-label="Career view">
-          <button type="button" class="career-tab active" data-mode="playing" role="tab" aria-selected="true">Playing Career (1974–1996)</button>
-          <button type="button" class="career-tab" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Andy Brickley · No. 25 · Melrose, Mass.</p>
+        <h1>From final draft pick to Boston hockey fixture.</h1>
+        <p class="hero-lead">
+          Drafted 210th overall—last in the 1980 NHL Draft—Andrew “Brick” Brickley became a 94.9th-percentile NHL sharpshooter across five franchises and the 30-season television voice of the Boston Bruins.
+        </p>
+
+        <!-- Tactile Stripe Segmented Mode Switcher (Playing vs. Broadcast) -->
+        <div class="mode-switcher" id="career-mode-tabs" role="tablist" aria-label="Career mode">
+          <button type="button" class="mode-btn active" data-mode="playing" role="tab" aria-selected="true">Playing Career (1974–1996)</button>
+          <button type="button" class="mode-btn" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
         </div>
 
-        <div class="bio-meta-grid">
-          <div><span class="meta-k">Draft</span> 1980 NHL Draft, Rd. 10, No. 210 overall (Final Pick) — Philadelphia Flyers</div>
-          <div><span class="meta-k">College</span> UNH Wildcats · Walk-on · 1982 First-Team All-American · Hobey Baker Finalist</div>
-          <div><span class="meta-k">NHL Stops</span> #21 PHI · #2 PIT · #4 NJD · #25 BOS · #9/#10 WPG (Debut Mar. 10, 1983)</div>
-          <div><span class="meta-k">Broadcast</span> 30 seasons covering Boston Bruins (WBZ, UPN 38, NESN, NBC) · 2018 Emmy</div>
+        <div class="hero-meta">
+          <span><strong>Draft</strong> 1980 Rd. 10, #210 (PHI)</span>
+          <span><strong>College</strong> UNH Walk-On All-American</span>
+          <span><strong>Sweaters</strong> #21 · #2 · #4 · #25 · #9/#10</span>
         </div>
       </div>
 
-      <!-- Apple Bento KPI Strip -->
-      <div class="summary-box">
-        <div class="summary-title" id="summary-title">CAREER SUMMARY — PLAYING (1974–1996)</div>
-        <div class="summary-grid" id="summary-grid"></div>
+      <!-- Live Interactive Stripe Hero Preview Window -->
+      <div class="hero-window">
+        <div class="window-chrome">
+          <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="window-label" id="hero-win-label">NHL Shooting Accuracy · Live Distribution</span>
+        </div>
+        <div class="window-readout">
+          <div>
+            <div class="readout-k" id="hero-readout-k">All-Time Forward Percentile</div>
+            <div class="readout-v" id="hero-readout-v">94.9th</div>
+          </div>
+          <div class="readout-badge" id="hero-readout-badge">Top 5.1% · 16.94% S%</div>
+        </div>
+        <div id="chart-hero-preview" class="echart-box echart-hero"></div>
+        <div class="window-foot" id="hero-win-foot">Hover or scrub across all 1,635 NHL forwards (≥400 SOG) · Source: Official NHL Stats API</div>
       </div>
+    </div>
+
+    <!-- 2. FOUR-COLUMN RAIL KPI STRIP (Snapped to Guide Rails with 2px Gold Vertical Ticks) -->
+    <div class="container rail-kpi-wrap">
+      <div class="rail-kpis" id="hero-rail-kpis"></div>
     </div>
   </header>
 
-  <main class="apple-canvas">
-  <div class="wrap page-body">
+  <!-- 3. LEAD INTERACTIVE DASHBOARD BAND (Rink Ice #f6f8fb) -->
+  <section class="band band-ice" id="sec-lead">
+    <div class="guide-rails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container">
 
-    <!-- Crisp Highlights -->
-    <section class="highlights-strip" id="sec-notes">
-      <ul class="highlights-list" id="notes-list"></ul>
-    </section>
-
-    <!-- VISUAL-FIRST: Featured Charts (Strictly Scoped to Active Career Tab) -->
-    <section class="db-section" id="sec-charts">
-      <div class="sec-head">
-        <h2 id="charts-heading">Playing Career in Charts (1979–1996)</h2>
-      </div>
-
-      <!-- PLAYING LEAD VISUAL: Shooting Accuracy Bell Curve & Splits -->
-      <div class="chart-box chart-full owid-lead" id="sec-accuracy" data-scope="playing">
-        <div class="chart-head-owid">
-          <div>
-            <h3 class="owid-title" id="accuracy-title">Shooting accuracy: Andy Brickley vs. every NHL forward in history</h3>
-            <p class="owid-subtitle" id="accuracy-subtitle">Career shooting percentage distribution across all 1,635 NHL forwards with ≥400 career shots on goal. Brickley's 16.94% ranks #83 all-time (94.9th percentile, +1.75σ above the 12.03% mean).</p>
-          </div>
-          <div class="owid-tabs" id="accuracy-mode-tabs" role="tablist">
-            <button type="button" class="owid-tab active" data-mode="bellcurve">Bell Curve</button>
-            <button type="button" class="owid-tab" data-mode="seasons">By Season (35.7% Peak)</button>
-            <button type="button" class="owid-tab" data-mode="splits">Team &amp; Home/Road</button>
-          </div>
-        </div>
-        <div class="travel-kpi-strip" id="accuracy-kpi-strip">
-          <div class="travel-kpi">
-            <div class="travel-kpi-label">All-Time Percentile</div>
-            <div class="travel-kpi-val">94.9th</div>
-            <div class="travel-kpi-sub">#83 of 1,635 NHL forwards (Top 5.1%)</div>
-          </div>
-          <div class="travel-kpi">
-            <div class="travel-kpi-label">Career Shooting %</div>
-            <div class="travel-kpi-val">16.94%</div>
-            <div class="travel-kpi-sub">82 goals on 484 shots (1 per 5.9)</div>
-          </div>
-          <div class="travel-kpi">
-            <div class="travel-kpi-label">Peak Season</div>
-            <div class="travel-kpi-val">35.71%</div>
-            <div class="travel-kpi-sub">1991–92 BOS · Three 20%+ seasons</div>
-          </div>
-          <div class="travel-kpi">
-            <div class="travel-kpi-label">Perfect Shooting Games</div>
-            <div class="travel-kpi-val">22</div>
-            <div class="travel-kpi-sub">100% accuracy · 2 NHL Hat Tricks</div>
-          </div>
-        </div>
-        <div id="svg-accuracy-chart" class="svg-wrap svg-wide"></div>
-        <div class="owid-footer">
-          <span class="owid-source" id="accuracy-source">Source: Official NHL Stats API (1,635 NHL forwards ≥400 SOG &amp; Brickley's 385 regular-season game logs) · Hover or tap bars for details</span>
-        </div>
-      </div>
-
-      <!-- BROADCAST LEAD VISUAL: 30-Season Bruins Booth Calendar Heatmap -->
-      <div class="chart-box chart-full owid-lead" data-scope="broadcast">
-        <div class="chart-bar">
-          <strong>30-Season Bruins Booth Calendar Heatmap (1996–2026)</strong>
-          <p class="owid-subtitle">Every Boston Bruins season covered by Brickley: 1 Stanley Cup ('11), 2 Cup Finals ('13, '19), 3 Presidents' Trophies, 21 Playoffs.</p>
-        </div>
-        <div id="svg-heatmap-chart" class="svg-wrap svg-wide"></div>
-        <div class="chart-foot">Source: Bruins Franchise Index &amp; NESN broadcast archive. Hover or tap any season tile for full record and partner.</div>
-      </div>
-
-      <!-- PLAYING FEATURED 2x2 GRID -->
-      <div class="chart-grid-2" data-scope="playing">
-        <div class="chart-box" id="sec-splits">
-          <div class="chart-bar">
-            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points</strong>
-            <p class="owid-subtitle">Full-health 82-game scoring projection across NHL seasons with ≥12 GP (peaking at 96.3 PTS/82 in '91–92).</p>
-          </div>
-          <div id="svg-pace-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: NHL official game logs &amp; Hockey-Reference. Dark bars show actual points; gold markers show 82-game pace.</div>
+      <!-- PLAYING LEAD: Shooting Accuracy Precision Lab -->
+      <div data-scope="playing">
+        <div class="section-intro">
+          <p class="eyebrow">Shooting accuracy</p>
+          <h2>Top 5.1% of every NHL forward in history.</h2>
+          <p class="section-sub">Across all 1,635 NHL forwards with at least 400 career shots on goal, Brickley's 16.94% shooting percentage ranks #83 all-time (+1.75σ above the 12.03% mean)—ahead of Brett Hull, Sidney Crosby, and Alex Ovechkin.</p>
         </div>
 
-        <div class="chart-box">
-          <div class="chart-bar">
-            <strong>Career NHL Shooting % vs. Hall-of-Fame Benchmarks</strong>
-            <p class="owid-subtitle">Brickley's 16.94% out-shot Brett Hull (15.2%), Sidney Crosby (14.6%), and Alex Ovechkin (12.9%).</p>
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="acc-card-title">All-Time NHL Forward Shooting Percentage Distribution</h3>
+              <p class="dash-sub" id="acc-card-sub">Real 1%-bin histogram and density curve across 1,635 NHL forwards (≥400 SOG). Scrub any point for exact counts.</p>
+            </div>
+            <div class="seg-tabs" id="accuracy-mode-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="bellcurve">Bell Curve</button>
+              <button type="button" class="seg-tab" data-mode="seasons">By Season (35.7%)</button>
+              <button type="button" class="seg-tab" data-mode="splits">Team &amp; Home/Road</button>
+            </div>
           </div>
-          <div id="svg-shooting-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: Official NHL Stats API. Within 0.63 percentage points of Wayne Gretzky (17.57%).</div>
-        </div>
 
-        <div class="chart-box">
-          <div class="chart-bar">
-            <strong>NHL Career Points by Sweater Number</strong>
-            <p class="owid-subtitle">50.9% of Brickley's NHL scoring (113 PTS in 177 GP) came wearing #25 for his hometown Boston Bruins.</p>
+          <div class="dash-kpis">
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">All-Time Percentile</div>
+              <div class="kpi-num">94.9th</div>
+              <div class="kpi-note">#83 of 1,635 NHL forwards</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Career Shooting %</div>
+              <div class="kpi-num">16.94%</div>
+              <div class="kpi-note">82 goals on 484 shots</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Peak Season</div>
+              <div class="kpi-num">35.71%</div>
+              <div class="kpi-note">1991–92 BOS (10G / 28 SOG)</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Perfect Shooting Games</div>
+              <div class="kpi-num">22</div>
+              <div class="kpi-note">100% accuracy · 2 Hat Tricks</div>
+            </div>
           </div>
-          <div id="svg-sweater-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: NHL official game logs across PHI (#21), PIT (#2), NJD (#4), BOS (#25), and WPG (#9/#10).</div>
-        </div>
 
-        <div class="chart-box">
-          <div class="chart-bar">
-            <strong>Aging Curve — Brickley P/GP vs. Typical NHL Winger</strong>
-            <p class="owid-subtitle">NHL wingers typically peak at 24–25 (dashed). Brickley peaked in the NHL at age 30 (1.174 P/GP in Boston).</p>
-          </div>
-          <div id="svg-aging-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Source: Hockey-Reference &amp; NHL career scoring curves. Age 30 peak in Boston followed by 1.875 P/GP IHL playoff title at age 33.</div>
+          <div id="chart-accuracy" class="echart-box echart-lg"></div>
+          <div class="dash-foot">Source: Official NHL Stats API (player/8445683/game-log &amp; all-time skater summary ≥400 SOG). Road S%: 17.98% vs. Home S%: 16.02%.</div>
         </div>
       </div>
 
-      <!-- BROADCAST FEATURED VISUALS -->
-      <div class="chart-box chart-full" id="sec-booth" data-scope="broadcast">
-        <div class="chart-bar">
-          <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
-          <p class="owid-subtitle">Regular-season points percentage across 29 active Bruins seasons (1,202–774–94T–236OTL · .593 PTS%).</p>
+      <!-- BROADCAST LEAD: 30-Season Bruins Booth Calendar Command Center -->
+      <div data-scope="broadcast">
+        <div class="section-intro">
+          <p class="eyebrow">30 seasons in the booth</p>
+          <h2>Every Bruins season from 1996 to 2026.</h2>
+          <p class="section-sub">Across 29 active NHL seasons on WBZ, UPN 38, NESN, and NBC, Brickley has called 21 playoff runs, 3 Stanley Cup Finals, 3 Presidents' Trophies, and the 2011 Stanley Cup championship.</p>
         </div>
-        <div id="svg-partner-chart" class="svg-wrap"></div>
-        <div class="chart-foot">Source: Bruins Franchise Index. Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%, 15 playoffs, 2011 Cup).</div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>30-Season Boston Bruins Booth Calendar (1996–2026)</h3>
+              <p class="dash-sub">Interactive season-by-season calendar colored by postseason outcome. Hover or tap any season tile for full W–L–OTL record and partner.</p>
+            </div>
+          </div>
+
+          <div class="dash-kpis">
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Booth Seasons</div>
+              <div class="kpi-num">30</div>
+              <div class="kpi-note">Longest-tenured Bruins TV analyst</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Overall Booth PTS%</div>
+              <div class="kpi-num">.593</div>
+              <div class="kpi-note">1,202–774–94T–236OTL (29 yrs)</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Jack Edwards Era</div>
+              <div class="kpi-num">.627</div>
+              <div class="kpi-note">840–464–182 across 19 seasons</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-tick-label">Playoff Appearances</div>
+              <div class="kpi-num">21</div>
+              <div class="kpi-note">2011 Cup · 3 Finals · 3 Pres.</div>
+            </div>
+          </div>
+
+          <div id="chart-heatmap" class="echart-box echart-heatmap"></div>
+          <div class="dash-foot">Source: Boston Bruins Franchise Index &amp; NESN broadcast archive (2004–05 cancelled due to NHL lockout).</div>
+        </div>
       </div>
 
-      <div class="chart-box chart-full" data-scope="broadcast">
-        <div class="chart-bar">
-          <strong>All-Time Boston Bruins Broadcaster Longevity (Seasons)</strong>
-          <p class="owid-subtitle">Longest-tenured TV color analyst in Bruins history (29 TV seasons, 30 total) and highest combined Bruins GP + booth tenure.</p>
+    </div>
+  </section>
+
+  <!-- 4. SIGNATURE DEEP GARDEN OBSIDIAN BAND (#0b0f17 — Stripe Global Scale Centerpiece) -->
+  <section class="band band-obsidian" id="sec-obsidian">
+    <div class="guide-rails guide-rails-dark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container">
+
+      <!-- PLAYING CENTERPIECE: NHL "Mr. Irrelevant" (#210 of 210) -->
+      <div data-scope="playing" id="sec-mr-irrelevant">
+        <div class="section-intro section-intro-dark">
+          <p class="eyebrow eyebrow-gold">1980 NHL Draft · Final Pick (#210 of 210)</p>
+          <h2>The greatest American “Mr. Irrelevant” in NHL history.</h2>
+          <p class="section-sub">Only two U.S.-born final overall picks have ever played an NHL game. Brickley was the first—and holds the all-time American records for both points (222) and goals (82) from the final draft slot.</p>
         </div>
-        <div id="svg-longevity-chart" class="svg-wrap svg-wide"></div>
-        <div class="chart-foot">Source: Boston Bruins broadcast history archive.</div>
+
+        <div class="rail-kpis rail-kpis-dark">
+          <div class="rail-kpi">
+            <div class="kpi-tick-label">U.S. Last-Pick Points</div>
+            <div class="kpi-num gold-num">#1</div>
+            <div class="kpi-note">222 PTS — #1 all-time among American-born last overall picks</div>
+          </div>
+          <div class="rail-kpi">
+            <div class="kpi-tick-label">U.S. Last-Pick Goals</div>
+            <div class="kpi-num gold-num">#1</div>
+            <div class="kpi-note">82 G — #1 all-time among American-born last overall picks</div>
+          </div>
+          <div class="rail-kpi">
+            <div class="kpi-tick-label">Historic First</div>
+            <div class="kpi-num gold-num">1st</div>
+            <div class="kpi-note">First American drafted last overall to play in the NHL</div>
+          </div>
+          <div class="rail-kpi">
+            <div class="kpi-tick-label">Modern Entry Draft (1979+)</div>
+            <div class="kpi-num gold-num">#3</div>
+            <div class="kpi-note">1st modern final pick to hit 200 PTS · #3 all-time #210 pick</div>
+          </div>
+        </div>
+
+        <div class="obsidian-grid">
+          <div class="dash-card dash-card-dark">
+            <div class="dash-head">
+              <div>
+                <h3 id="cohort-card-title">All-Time NHL Final Draft Picks — Career Points</h3>
+                <p class="dash-sub" id="cohort-card-sub">Only 4 final-overall picks since 1963 have ever reached 200 NHL points.</p>
+              </div>
+              <div class="seg-tabs seg-tabs-dark" id="cohort-mode-tabs" role="tablist">
+                <button type="button" class="seg-tab active" data-mode="finalpick">Final Picks</button>
+                <button type="button" class="seg-tab" data-mode="alltime">All-Time #210</button>
+                <button type="button" class="seg-tab" data-mode="1980s">1980s #210</button>
+              </div>
+            </div>
+            <div id="chart-cohort" class="echart-box echart-md"></div>
+          </div>
+
+          <div class="dash-card dash-card-dark">
+            <div class="dash-head">
+              <div>
+                <h3>All-Time Final Pick Leaderboard</h3>
+                <p class="dash-sub">Every notable final-overall selection in NHL Draft history (1963–Present).</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="sr-table sr-table-dark">
+                <thead>
+                  <tr>
+                    <th class="num">Rk</th>
+                    <th>Player</th>
+                    <th>Draft</th>
+                    <th class="num">GP</th>
+                    <th class="num">PTS</th>
+                    <th class="notes-col">Context</th>
+                  </tr>
+                </thead>
+                <tbody id="mr-irrelevant-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="chart-box chart-full" data-scope="broadcast">
-        <div class="chart-bar">
-          <strong>Boston Bruins Season-by-Season Points % Across Brickley's 30-Year Tenure (1996–2026)</strong>
-          <p class="owid-subtitle">Shaded bands mark broadcast partners; gold markers highlight the 2011 Cup, 2013–14 Presidents' Trophy, and 65-win 2022–23 season.</p>
+      <!-- BROADCAST CENTERPIECE: 30-Year Bruins Points % Trajectory -->
+      <div data-scope="broadcast">
+        <div class="section-intro section-intro-dark">
+          <p class="eyebrow eyebrow-gold">Franchise footprint · 1924–2026</p>
+          <h2>29.1% of Boston Bruins history—played or called.</h2>
+          <p class="section-sub">Combining 187 NHL games played in Black &amp; Gold with ~2,000+ regional broadcasts across 13+ head coaches, Brickley has been directly tied to nearly a third of the franchise's century-long history.</p>
         </div>
-        <div id="svg-bruins-timeline" class="svg-wrap svg-wide"></div>
-        <div class="chart-foot">Source: Bruins Franchise Index (29 active seasons; 2004–05 cancelled due to NHL lockout).</div>
+
+        <div class="dash-card dash-card-dark">
+          <div class="dash-head">
+            <div>
+              <h3>Boston Bruins Points % Across Brickley's 30-Year Booth Tenure</h3>
+              <p class="dash-sub">Scrub any season from 1996–97 to 2025–26. Highlighted milestones mark the 2011 Stanley Cup, 2013–14 Presidents' Trophy, and NHL-record 65-win 2022–23 season.</p>
+            </div>
+          </div>
+          <div id="chart-bruins-timeline" class="echart-box echart-lg"></div>
+        </div>
       </div>
 
-      <!-- Collapsible Deep-Cut Charts -->
-      <details class="sr-details" id="sec-more-charts">
-        <summary id="more-charts-summary">More Statistical Charts &amp; Career Trajectories</summary>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE 2x2 CHART BENTO BAND (Rink Ice #f6f8fb) -->
+  <section class="band band-ice" id="sec-bento">
+    <div class="guide-rails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow" id="bento-eyebrow">Performance analytics</p>
+        <h2 id="bento-heading">Deep-cut playing splits &amp; benchmarks.</h2>
+      </div>
+
+      <!-- PLAYING 2x2 BENTO -->
+      <div class="bento-grid-2" data-scope="playing">
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Injury-Adjusted 82-Game Pace vs. Actual Points</h3>
+              <p class="dash-sub">Healthy pace reached 76.3 PTS/82 in '89–90 and 96.3 PTS/82 in '91–92 with Boston.</p>
+            </div>
+          </div>
+          <div id="chart-pace" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Career Shooting % vs. Hall-of-Fame Benchmarks</h3>
+              <p class="dash-sub">16.94% career accuracy—within 0.63 percentage points of Wayne Gretzky (17.57%).</p>
+            </div>
+          </div>
+          <div id="chart-shooting" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>NHL Career Points by Sweater Number</h3>
+              <p class="dash-sub">Wearing #25 in Boston accounted for 113 points (50.9% of his NHL total) in 177 games.</p>
+            </div>
+          </div>
+          <div id="chart-sweater" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Inverted Aging Curve vs. Typical NHL Winger</h3>
+              <p class="dash-sub">While NHL wingers peak at 24–25, Brickley peaked in the NHL at age 30 (1.174 P/GP).</p>
+            </div>
+          </div>
+          <div id="chart-aging" class="echart-box echart-md"></div>
+        </div>
+      </div>
+
+      <!-- BROADCAST 2-UP BENTO -->
+      <div class="bento-grid-2" data-scope="broadcast">
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Bruins Record by Broadcast Partner (1996–2026)</h3>
+              <p class="dash-sub">Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%, 15 playoff runs, 2011 Cup).</p>
+            </div>
+          </div>
+          <div id="chart-partner" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>All-Time Boston Bruins Broadcaster Longevity</h3>
+              <p class="dash-sub">Longest-tenured TV color analyst in Bruins history (29 TV yrs, 30 total).</p>
+            </div>
+          </div>
+          <div id="chart-longevity" class="echart-box echart-md"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Extra Charts -->
+      <details class="stripe-details" id="sec-more-charts">
+        <summary id="more-charts-summary">More Playing Analytics (Conditional Splits, Era-Adjusted Points, Playmaker Evolution &amp; Discipline)</summary>
         <div class="details-body">
-          <div class="chart-grid-2" data-scope="playing">
-            <div class="chart-box">
-              <div class="chart-bar">
-                <strong>Conditional Splits — Hometown Bruins Lift &amp; Postseason Elevation</strong>
+          <div class="bento-grid-2" data-scope="playing">
+            <div class="dash-card">
+              <div class="dash-head">
+                <div>
+                  <h3>Hometown Bruins Lift &amp; Postseason Elevation</h3>
+                  <p class="dash-sub">+21.8% higher P/GP in Boston vs. 4 other NHL stops; +27.0% lift in minor-pro playoffs.</p>
+                </div>
               </div>
-              <div id="svg-splits-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Boston Bruins NHL P/GP (0.638) vs. 4 other NHL teams (0.524, +21.8%). Minor-pro playoffs (1.333) vs. reg. season (1.050, +27.0%).</div>
+              <div id="chart-splits" class="echart-box echart-sm"></div>
             </div>
 
-            <div class="chart-box">
-              <div class="chart-bar">
-                <strong>Era-Adjusted NHL Points (Actual vs. 2024–25 Scoring Env.)</strong>
+            <div class="dash-card">
+              <div class="dash-head">
+                <div>
+                  <h3>Era-Adjusted NHL Points (2024–25 Scoring Env.)</h3>
+                  <p class="dash-sub">222 actual NHL points normalize to 179.9 era-adjusted points in today's scoring environment.</p>
+                </div>
               </div>
-              <div id="svg-era-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Normalized from 1982–94 league scoring (3.24–3.94 G/GP) to 2024–25 (3.01 G/GP): 222 actual = 179.9 era-adjusted PTS.</div>
+              <div id="chart-era" class="echart-box echart-sm"></div>
             </div>
 
-            <div class="chart-box">
-              <div class="chart-bar">
-                <strong>Playmaker Evolution — Goals vs. Assists Share by Stop</strong>
+            <div class="dash-card">
+              <div class="dash-head">
+                <div>
+                  <h3>Playmaker Evolution — Goals vs. Assists Share</h3>
+                  <p class="dash-sub">Shifted from a 50/50 scorer at UNH into a 67–72% assist playmaker in Boston and the IHL.</p>
+                </div>
               </div>
-              <div id="svg-playmaker-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Evolved from a 50% goal scorer at UNH (68G/69A) into a 67%–72% assist setup man in Boston (76A) and the IHL (69A reg / 38A playoffs).</div>
+              <div id="chart-playmaker" class="echart-box echart-sm"></div>
             </div>
 
-            <div class="chart-box">
-              <div class="chart-bar">
-                <strong>1980s Discipline Benchmark — NHL Points per Penalty Minute</strong>
+            <div class="dash-card">
+              <div class="dash-head">
+                <div>
+                  <h3>1980s Discipline Benchmark (Points per PIM)</h3>
+                  <p class="dash-sub">2.74 PTS/PIM career (222 PTS / 81 PIM)—3.4× the 1980s NHL forward average.</p>
+                </div>
               </div>
-              <div id="svg-discipline-chart" class="svg-wrap"></div>
-              <div class="chart-foot">Recorded 222 NHL points with only 81 career PIM (2.74 PTS/PIM)—3.4× the 1980s NHL forward average (~0.80 PTS/PIM)—plus 25 PPG &amp; 11 GWG.</div>
+              <div id="chart-discipline" class="echart-box echart-sm"></div>
             </div>
           </div>
 
-          <div class="chart-box chart-full">
-            <div class="chart-bar">
-              <strong id="ts-title">Cumulative Recorded Points Trajectory (1979–1996)</strong>
-              <span class="chart-toggle" id="ts-mode-tabs">
-                <a href="#" class="active" data-mode="playing">Playing Points (1979–96)</a> |
-                <a href="#" data-mode="broadcast">Broadcast Games (1996–2026)</a>
-              </span>
+          <div class="dash-card" style="margin-top:20px;">
+            <div class="dash-head">
+              <div>
+                <h3 id="ts-title">Cumulative Career Production Trajectory</h3>
+                <p class="dash-sub" id="ts-sub">Year-by-year cumulative progression across all recorded seasons.</p>
+              </div>
             </div>
-            <div id="svg-timeseries-chart" class="svg-wrap svg-wide"></div>
-          </div>
-
-          <div class="chart-box chart-full" id="sec-timeline">
-            <div class="chart-bar">
-              <strong id="timeline-heading">Playing Career Timeline (1974–1996)</strong>
-            </div>
-            <div id="svg-gantt-chart" class="svg-wrap svg-wide"></div>
+            <div id="chart-timeseries" class="echart-box echart-sm"></div>
           </div>
         </div>
       </details>
-    </section>
 
-    <!-- Dedicated NHL Mr. Irrelevant Section -->
-    <section class="db-section" id="sec-mr-irrelevant" data-scope="playing">
-      <div class="sec-head">
-        <h2>NHL “Mr. Irrelevant” — 1980 Final Pick (#210 of 210)</h2>
+    </div>
+  </section>
+
+  <!-- 6. RAW DATA & REFERENCE BACKDROP (Pure White Band) -->
+  <section class="band band-white" id="sec-reference">
+    <div class="guide-rails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Reference &amp; raw data</p>
+        <h2>The complete verifiable archive.</h2>
+        <p class="section-sub">Every chart above is backed by a normalized SQLite 3 database. Open the interactive explorer below to filter, sort, inspect SQL, or download raw datasets.</p>
       </div>
 
-      <div class="mr-strip-grid">
-        <div class="mr-stat">
-          <div class="mr-stat-label">U.S. Last-Pick Points</div>
-          <div class="mr-stat-val">#1</div>
-          <div class="mr-stat-sub">222 PTS — #1 all-time among American-born last overall picks</div>
-        </div>
-        <div class="mr-stat">
-          <div class="mr-stat-label">U.S. Last-Pick Goals</div>
-          <div class="mr-stat-val">#1</div>
-          <div class="mr-stat-sub">82 G — #1 all-time among American-born last overall picks</div>
-        </div>
-        <div class="mr-stat">
-          <div class="mr-stat-label">Historic Milestone</div>
-          <div class="mr-stat-val">1st</div>
-          <div class="mr-stat-sub">First American drafted last overall to play in the NHL</div>
-        </div>
-        <div class="mr-stat">
-          <div class="mr-stat-label">Modern Entry Draft (1979+)</div>
-          <div class="mr-stat-val">#3</div>
-          <div class="mr-stat-sub">1st modern final pick to hit 200 PTS · 1 of 2 Americans ever</div>
-        </div>
-      </div>
-
-      <div class="mr-grid">
-        <div class="chart-box" id="sec-210">
-          <div class="chart-bar">
-            <strong id="cohort-fig-title">All-Time NHL Final Draft Picks (“Mr. Irrelevant”) — Career Points</strong>
-            <span class="chart-toggle" id="cohort-mode-tabs">
-              <a href="#" class="active" data-mode="finalpick">All-Time Final Pick</a> |
-              <a href="#" data-mode="alltime">All-Time #210</a> |
-              <a href="#" data-mode="1980s">1980s #210</a>
-            </span>
-          </div>
-          <div id="svg-cohort-chart" class="svg-wrap"></div>
-          <div class="chart-foot" id="cohort-fig-note"></div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="sr-table">
-            <thead>
-              <tr>
-                <th class="num">Rk</th>
-                <th>Player</th>
-                <th>Draft</th>
-                <th class="num">GP</th>
-                <th class="num">PTS</th>
-                <th class="notes-col">Context</th>
-              </tr>
-            </thead>
-            <tbody id="mr-irrelevant-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reference & Raw Data Archive (Deep-Linkable Backdrop Below Visuals) -->
-    <section class="db-section" id="sec-reference">
-      <div class="sec-head">
-        <h2>Raw Data &amp; Reference Archive</h2>
-      </div>
-
-      <details class="sr-details" id="sec-playing">
-        <summary id="ledger-heading">Raw Data &amp; Interactive Statistics Explorer (Filter, Sort, SQL &amp; CSV/JSON Export)</summary>
+      <!-- Deep-Linkable Interactive Raw Data Explorer -->
+      <details class="stripe-details" id="sec-playing">
+        <summary id="ledger-heading">Interactive Statistics Explorer (Filter, Sort, SQL &amp; CSV/JSON Export)</summary>
         <div class="details-body">
-          <div class="sec-tools" style="margin-bottom:10px;">
+          <div class="sec-tools">
             <button type="button" class="util-btn" id="export-csv-btn">Export Filtered CSV</button>
             <button type="button" class="util-btn" id="export-json-btn">Export JSON</button>
+            <a class="util-btn" href="andybrickley.db" download>Download SQLite (.db)</a>
+            <a class="util-btn" href="schema.sql" download>schema.sql</a>
           </div>
 
           <div class="controls-strip">
             <div class="preset-links" id="preset-links">
               <strong>Views:</strong>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="league-view">By League</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="final-pick">All-Time Final Pick</a> | </span>
-              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a><span data-preset-sep="mid"> | </span></span>
-              <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a> | </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="league-view">By League</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="final-pick">All-Time Final Pick</a> · </span>
+              <span data-preset-scope="playing"><a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a><span data-preset-sep="mid"> · </span></span>
+              <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a> · </span>
               <span data-preset-scope="broadcast"><a href="#" class="preset-tab" data-preset="broadcast">Broadcast Ledger (31)</a></span>
             </div>
 
@@ -383,131 +494,125 @@
         </div>
       </details>
 
-      <details class="sr-details" id="sec-honors">
+      <details class="stripe-details" id="sec-honors">
         <summary>Honors, Halls of Fame, Amateur Roots &amp; Brickley Family Lineage</summary>
         <div class="details-body">
-          <h3>Chronological Honors &amp; Halls of Fame</h3>
-          <div class="table-scroll" style="margin-bottom:16px;">
+          <h4>Chronological Honors &amp; Halls of Fame</h4>
+          <div class="table-scroll" style="margin-bottom:20px;">
             <table class="sr-table">
-              <thead>
-                <tr><th>Year</th><th>Category</th><th>Honor / Award</th><th>Organization</th><th>Details</th></tr>
-              </thead>
+              <thead><tr><th>Year</th><th>Category</th><th>Honor / Award</th><th>Organization</th><th>Details</th></tr></thead>
               <tbody id="honors-tbody"></tbody>
             </table>
           </div>
 
-          <div data-scope="playing">
-            <h3>Amateur &amp; Multi-Sport Roots (1974–1980s)</h3>
-            <div class="table-scroll" style="margin-bottom:16px;">
-              <table class="sr-table">
-                <thead>
-                  <tr><th>Years</th><th>Level</th><th>Organization</th><th>Location</th><th>Notes</th></tr>
-                </thead>
-                <tbody id="roots-tbody"></tbody>
-              </table>
-            </div>
+          <h4>Amateur &amp; Multi-Sport Roots (1974–1980s)</h4>
+          <div class="table-scroll" style="margin-bottom:20px;">
+            <table class="sr-table">
+              <thead><tr><th>Years</th><th>Level</th><th>Organization</th><th>Location</th><th>Details</th></tr></thead>
+              <tbody id="amateur-tbody"></tbody>
+            </table>
           </div>
 
-          <h3>Brickley Family Athletic Lineage (1911–Present)</h3>
+          <h4>Brickley Athletic Lineage (1911–Present)</h4>
           <div class="table-scroll">
             <table class="sr-table">
-              <thead>
-                <tr><th>Name</th><th>Relation</th><th>Sport / Organizations</th><th>Era</th><th>Career Highlights</th></tr>
-              </thead>
-              <tbody id="family-tbody"></tbody>
+              <thead><tr><th>Name</th><th>Relation</th><th>Sport</th><th>Era</th><th>Career Highlights</th></tr></thead>
+              <tbody id="lineage-tbody"></tbody>
             </table>
           </div>
         </div>
       </details>
 
-      <details class="sr-details" id="sec-transactions">
-        <summary>NHL Transactions, Locker Rooms &amp; Notable Eras</summary>
+      <details class="stripe-details" id="sec-transactions">
+        <summary>Career Transactions, Sweater Numbers &amp; Notable Eras</summary>
         <div class="details-body">
-          <h3>Notable Locker Rooms &amp; Broadcast Eras</h3>
-          <div class="table-scroll" style="margin-bottom:16px;">
+          <div class="split-grid" style="margin-bottom:20px;">
+            <div>
+              <h4>NHL Sweater Numbers</h4>
+              <div class="table-scroll">
+                <table class="sr-table">
+                  <thead><tr><th>Team</th><th>League</th><th>Seasons</th><th class="num">No.</th></tr></thead>
+                  <tbody id="jerseys-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4>Key Transactions &amp; Milestones</h4>
+              <div class="table-scroll">
+                <table class="sr-table">
+                  <thead><tr><th>Date</th><th>Type</th><th>Team</th><th>Details</th></tr></thead>
+                  <tbody id="tx-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <h4>Notable Eras &amp; Hall-of-Fame Teammates</h4>
+          <div class="table-scroll">
             <table class="sr-table">
-              <thead>
-                <tr><th>Years</th><th>Team / Booth</th><th>Era</th><th>Hall-of-Fame / Core Proximity</th><th>Context</th></tr>
-              </thead>
+              <thead><tr><th>Years</th><th>Team</th><th>Era</th><th>Notable Teammates</th><th>Context</th></tr></thead>
               <tbody id="eras-tbody"></tbody>
             </table>
           </div>
-
-          <div data-scope="playing">
-            <h3>NHL Transactions, Debuts &amp; Career Chronology</h3>
-            <div class="table-scroll">
-              <table class="sr-table">
-                <thead>
-                  <tr><th>Date</th><th>Type</th><th>Organization</th><th>Details</th></tr>
-                </thead>
-                <tbody id="tx-tbody"></tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </details>
 
-      <details class="sr-details" id="sec-media" data-scope="broadcast">
-        <summary>Television Credits, <em>On Course With Andy Brickley</em> &amp; Broadcast Lexicon</summary>
+      <details class="stripe-details" id="sec-media">
+        <summary>Broadcast Credits, On Course With Andy Brickley &amp; Signature Lexicon</summary>
         <div class="details-body">
-          <h3>Television, Radio &amp; Original Series Credits</h3>
-          <div class="table-scroll" style="margin-bottom:16px;">
+          <h4>Television, Radio &amp; Special Media Credits</h4>
+          <div class="table-scroll" style="margin-bottom:20px;">
             <table class="sr-table">
-              <thead>
-                <tr><th>Years</th><th>Program</th><th>Network</th><th>Role</th><th>Recognition</th><th>Details</th></tr>
-              </thead>
+              <thead><tr><th>Years</th><th>Program</th><th>Network</th><th>Role</th><th>Recognition</th><th>Details</th></tr></thead>
               <tbody id="media-tbody"></tbody>
             </table>
           </div>
 
-          <h3><em>On Course With Andy Brickley</em> (NESN) — Documented Playing Partners</h3>
-          <div class="table-scroll" style="margin-bottom:16px;">
+          <h4>On Course With Andy Brickley (NESN · 2018 Emmy Winner) — Notable Guests</h4>
+          <div class="table-scroll" style="margin-bottom:20px;">
             <table class="sr-table">
-              <thead>
-                <tr><th>Guest</th><th>Sport / Field</th><th>Affiliation</th><th class="num">Major Titles</th><th>Career Accolades</th></tr>
-              </thead>
+              <thead><tr><th>Guest</th><th>Sport</th><th>Affiliation</th><th class="num">Major Titles</th><th>Accolades</th></tr></thead>
               <tbody id="oncourse-tbody"></tbody>
-              <tfoot id="oncourse-tfoot"></tfoot>
             </table>
           </div>
 
-          <h3 id="sec-lexicon">Broadcast Lexicon &amp; Signature Tactical Vocabulary</h3>
+          <h4>Signature Broadcast Phrases &amp; Analytical Themes</h4>
           <div class="table-scroll">
             <table class="sr-table">
-              <thead>
-                <tr><th>Phrase / Idiom</th><th>Analytical Theme</th><th>Game Situation</th><th>Tactical Context</th></tr>
-              </thead>
+              <thead><tr><th>Signature Phrase</th><th>Theme</th><th>When He Uses It</th><th>Analytical Meaning</th></tr></thead>
               <tbody id="lexicon-tbody"></tbody>
             </table>
           </div>
         </div>
       </details>
 
-      <details class="sr-details">
-        <summary>Data Provenance &amp; Methodology</summary>
+      <details class="stripe-details" id="sec-provenance">
+        <summary>Data Provenance &amp; Verification Notes</summary>
         <div class="details-body">
           <div class="table-scroll">
             <table class="sr-table">
-              <thead>
-                <tr><th>Table</th><th>Status</th><th>Primary Sources</th><th>Methodology</th></tr>
-              </thead>
+              <thead><tr><th>Table</th><th>Status</th><th>Primary Sources</th><th>Methodology</th></tr></thead>
               <tbody id="prov-tbody"></tbody>
             </table>
           </div>
         </div>
       </details>
-    </section>
 
-    <footer class="site-footer">
-      <strong>Andy Brickley Career Archive</strong> · Playing records, 1980s &amp; All-Time #210 draft tables, NHL shooting accuracy distributions, and Boston Bruins franchise records verified against the official NHL Stats API, Hockey-Reference, EliteProspects, and UNH Athletics.
-      <br />
-      Raw files: <a href="andybrickley.db" download>andybrickley.db</a> · <a href="schema.sql" download>schema.sql</a> · <a href="database.json" download>database.json</a>
-    </footer>
-  </div>
-  </main>
+      <footer class="stripe-footer">
+        <div>
+          <strong>andybrickley.com</strong> — Complete Career Hockey &amp; Broadcast Archive for Andy “Brick” Brickley (1974–2026).
+        </div>
+        <div class="footer-links">
+          <a href="andybrickley.db" download>andybrickley.db</a>
+          <a href="schema.sql" download>schema.sql</a>
+          <a href="database.json" download>database.json</a>
+        </div>
+      </footer>
+    </div>
+  </section>
 
-  <div class="owid-tooltip" id="owid-tooltip" role="tooltip" aria-hidden="true"></div>
-  <script src="data.js?v=20261213f"></script>
-  <script src="app.js?v=20261213f"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="data.js?v=20261213g"></script>
+  <script src="app.js?v=20261213g"></script>
 </body>
 </html>

@@ -228,21 +228,35 @@ a:hover {
   transform: translateX(3px);
 }
 
-/* 1. HERO BAND */
+/* 1. HERO BAND (Bruins Black & Gold Heritage Edge + Subtle Faceoff Ring Watermark) */
 .hero-band {
-  padding-top: 68px;
+  padding-top: 64px;
   padding-bottom: 64px;
+  border-top: 4px solid var(--obsidian);
+}
+
+.hero-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  z-index: 3;
 }
 
 .hero-mesh {
   position: absolute;
-  top: -160px;
+  top: -140px;
   right: -120px;
   width: 780px;
-  height: 520px;
+  height: 540px;
   background:
-    radial-gradient(ellipse at 65% 35%, rgba(255, 184, 28, 0.22) 0%, rgba(255, 184, 28, 0) 58%),
-    radial-gradient(ellipse at 30% 60%, rgba(2, 132, 199, 0.12) 0%, rgba(2, 132, 199, 0) 60%);
+    radial-gradient(circle at 72% 38%, transparent 0 118px, rgba(255, 184, 28, 0.14) 118px 119.5px, transparent 119.5px),
+    radial-gradient(circle at 72% 38%, transparent 0 186px, rgba(11, 15, 23, 0.055) 186px 187.5px, transparent 187.5px),
+    radial-gradient(ellipse at 68% 36%, rgba(255, 184, 28, 0.20) 0%, rgba(255, 184, 28, 0) 58%),
+    radial-gradient(ellipse at 28% 64%, rgba(11, 15, 23, 0.06) 0%, rgba(11, 15, 23, 0) 56%);
   pointer-events: none;
   z-index: 0;
 }
@@ -309,10 +323,10 @@ a:hover {
 .mode-btn:hover { color: var(--ink); }
 
 .mode-btn.active {
-  background: var(--white);
-  color: var(--ink);
+  background: var(--obsidian);
+  color: var(--gold);
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(13, 19, 26, 0.10);
+  box-shadow: 0 2px 8px rgba(11, 15, 23, 0.18);
 }
 
 .hero-meta {

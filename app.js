@@ -13,6 +13,7 @@
     sortDir: "asc",
     tsMode: "playing",
     cohortMode: "finalpick",
+    accuracyMode: "bellcurve",
   };
 
   const fmtNum = (n) => (n === null || n === undefined ? "—" : n.toLocaleString());
@@ -181,6 +182,267 @@
     rowSep: "#f1f5f9",
     font: '"Libre Franklin", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
   };
+
+  // FIGURE 0 (LEAD OWID GRAPHER): Shooting Accuracy Bell Curve & Splits
+  function renderAccuracyChart() {
+    const acc = CAREER_DATA.shootingAccuracy;
+    if (!acc) return;
+    const wrap = document.getElementById("svg-accuracy-chart");
+    const titleEl = document.getElementById("accuracy-title");
+    const subEl = document.getElementById("accuracy-subtitle");
+    if (!wrap) return;
+
+    if (state.accuracyMode === "bellcurve") {
+      if (titleEl) titleEl.textContent = "Shooting accuracy: Andy Brickley vs. every NHL forward in history";
+      if (subEl) subEl.textContent = "Career shooting percentage distribution across all 1,635 NHL forwards with ≥400 career shots on goal. Brickley's 16.94% ranks #83 all-time (94.9th percentile, +1.75σ above the 12.03% mean).";
+
+      const w = 980, h = 345, padL = 48, padR = 32, padT = 56, padB = 46;
+      const innerW = w - padL - padR, innerH = h - padT - padB;
+      const minX = 4, maxX = 24;
+      const xOf = (sp) => padL + ((sp - minX) / (maxX - minX)) * innerW;
+
+      // Exact normal density curve matching empirical mean=12.03, std=2.80 scaled to 1,635 forwards (bin width = 1%)
+      const pdfCount = (x) => (acc.cohortN / (acc.std * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - acc.mean) / acc.std, 2));
+      const maxY = 260;
+      const yOf = (cnt) => padT + innerH - (cnt / maxY) * innerH;
+
+      // Build smooth curve points from 4.0 to 24.0 in 0.2% steps
+      const ptsLeft = [];
+      const ptsRight = [];
+      const ptsAll = [];
+      for (let x = minX; x <= maxX + 0.001; x += 0.2) {
+        const px = xOf(x), py = yOf(pdfCount(x));
+        ptsAll.push([px, py]);
+        if (x <= acc.careerSpct) ptsLeft.push([px, py]);
+        if (x >= acc.careerSpct) ptsRight.push([px, py]);
+      }
+      // Exact split point at 16.94%
+      const bx = xOf(acc.careerSpct), by = yOf(pdfCount(acc.careerSpct));
+      ptsLeft.push([bx, by]);
+      ptsRight.unshift([bx, by]);
+
+      const toLine = (arr) => "M " + arr.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" L ");
+      const baseY = (padT + innerH).toFixed(1);
+      const areaLeft = toLine(ptsLeft) + ` L ${bx.toFixed(1)},${baseY} L ${xOf(minX).toFixed(1)},${baseY} Z`;
+      const areaRight = toLine(ptsRight) + ` L ${xOf(maxX).toFixed(1)},${baseY} L ${bx.toFixed(1)},${baseY} Z`;
+      const fullCurve = toLine(ptsAll);
+
+      // Cumulative players below each bin for rich tooltips
+      let cum = 0;
+      const binHtml = acc.bins.map((b) => {
+        const pctBelow = ((cum / acc.cohortN) * 100).toFixed(1);
+        const topShare = (100 - parseFloat(pctBelow)).toFixed(1);
+        cum += b.count;
+        const x1 = xOf(b.bin), bw = xOf(b.bin + 1) - x1;
+        const bh = (b.count / maxY) * innerH;
+        const isGoldBin = b.bin >= 17;
+        return `
+          <rect x="${(x1 + 1).toFixed(1)}" y="${(padT + innerH - bh).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2"
+            fill="${isGoldBin ? "rgba(255, 184, 28, 0.24)" : "rgba(29, 61, 99, 0.08)"}"
+            data-tip-title="${b.bin}.0% – ${b.bin}.9% Shooting Accuracy"
+            data-tip-body="${b.count} NHL forwards (≥400 SOG) · Top ${topShare}% of all-time forwards" />
+          <rect x="${x1.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${innerH}" fill="transparent"
+            data-tip-title="${b.bin}.0% – ${b.bin}.9% Shooting Accuracy"
+            data-tip-body="${b.count} NHL forwards (≥400 SOG) · Top ${topShare}% of all-time forwards" />`;
+      }).join("");
+
+      const refs = [
+        { name: "NHL Median", val: 11.95, yLabel: padT + 14, dx: -6, anchor: "end", color: "#64748b", sub: "11.95%" },
+        { name: "Ovechkin", val: 12.90, yLabel: padT + 36, dx: 6, anchor: "start", color: "#475569", sub: "12.9%" },
+        { name: "Crosby", val: 14.60, yLabel: padT + 14, dx: 6, anchor: "start", color: "#475569", sub: "14.6%" },
+        { name: "Brett Hull", val: 15.20, yLabel: padT + 56, dx: -6, anchor: "end", color: "#475569", sub: "15.2%" },
+        { name: "Gretzky", val: 17.57, yLabel: padT + 58, dx: 7, anchor: "start", color: "#1d3d63", sub: "17.57%" },
+      ];
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}">
+          <defs>
+            <linearGradient id="owidBlueGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2b6cb0" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#2b6cb0" stop-opacity="0.03" />
+            </linearGradient>
+            <linearGradient id="owidGoldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb81c" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#ffb81c" stop-opacity="0.16" />
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal gridlines -->
+          ${[0, 50, 100, 150, 200, 250].map((v) => {
+            const gy = yOf(v);
+            return `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="${v === 0 ? "#94a3b8" : "#eaecef"}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                    <text x="${padL - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-family="${C.font}" font-size="10">${v}</text>`;
+          }).join("")}
+          <text x="${padL}" y="${padT - 34}" fill="#64748b" font-family="${C.font}" font-size="10" font-weight="600">NUMBER OF NHL FORWARDS (≥400 SHOTS)</text>
+
+          <!-- Real 1% histogram bars underneath -->
+          ${binHtml}
+
+          <!-- Smooth bell curve shaded areas -->
+          <path d="${areaLeft}" fill="url(#owidBlueGrad)" pointer-events="none" />
+          <path d="${areaRight}" fill="url(#owidGoldGrad)" pointer-events="none" />
+          <path d="${fullCurve}" fill="none" stroke="#1d3d63" stroke-width="2.5" stroke-linejoin="round" pointer-events="none" />
+
+          <!-- Benchmark vertical reference lines -->
+          ${refs.map((r) => {
+            const rx = xOf(r.val), ry = yOf(pdfCount(r.val));
+            return `
+              <line x1="${rx.toFixed(1)}" y1="${r.yLabel - 10}" x2="${rx.toFixed(1)}" y2="${baseY}" stroke="${r.color}" stroke-width="1" stroke-dasharray="3,3" opacity="0.65" pointer-events="none" />
+              <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="3.5" fill="${r.color}" stroke="#ffffff" stroke-width="1.3"
+                data-tip-title="${r.name} (${r.sub})" data-tip-body="Career NHL shooting percentage benchmark" />
+              <text x="${(rx + r.dx).toFixed(1)}" y="${r.yLabel}" text-anchor="${r.anchor}" fill="${r.color}" font-family="${C.font}" font-size="10.5" font-weight="600" pointer-events="none">${r.name} ${r.sub}</text>`;
+          }).join("")}
+
+          <!-- ANDY BRICKLEY HIGHLIGHT CALLOUT -->
+          <line x1="${bx.toFixed(1)}" y1="${padT - 18}" x2="${bx.toFixed(1)}" y2="${baseY}" stroke="#b57a00" stroke-width="2.2" pointer-events="none" />
+          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6.5" fill="#ffb81c" stroke="#111317" stroke-width="1.8"
+            data-tip-title="Andy Brickley · 16.94% (94.9th Percentile)"
+            data-tip-body="82 goals on 484 career NHL shots · #83 of 1,635 NHL forwards (Top 5.1%, +1.75σ)" />
+          <text x="${(bx + 8).toFixed(1)}" y="${padT - 20}" fill="#111317" font-family="${C.font}" font-size="12.5" font-weight="700">Andy Brickley · 16.94%</text>
+          <text x="${(bx + 8).toFixed(1)}" y="${padT - 5}" fill="#9a6700" font-family="${C.font}" font-size="10.5" font-weight="700">94.9th %ile · Top 5.1% (#83 of 1,635)</text>
+
+          <!-- X-axis ticks -->
+          ${[4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24].map((v) => {
+            const gx = xOf(v);
+            return `<line x1="${gx.toFixed(1)}" y1="${baseY}" x2="${gx.toFixed(1)}" y2="${(Number(baseY) + 5).toFixed(1)}" stroke="#94a3b8" />
+                    <text x="${gx.toFixed(1)}" y="${h - 22}" text-anchor="middle" fill="#475569" font-family="${C.font}" font-size="10.5" font-weight="${v === 12 || v === 16 ? "600" : "400"}">${v}%</text>`;
+          }).join("")}
+          <text x="${padL + innerW / 2}" y="${h - 5}" text-anchor="middle" fill="#64748b" font-family="${C.font}" font-size="10.5" font-weight="600">CAREER NHL SHOOTING PERCENTAGE (GOALS ÷ SHOTS ON GOAL)</text>
+        </svg>`;
+      return;
+    }
+
+    if (state.accuracyMode === "seasons") {
+      if (titleEl) titleEl.textContent = "Season-by-season NHL shooting accuracy (1982–1993)";
+      if (subEl) subEl.textContent = "Three 20%+ seasons highlighted in Bruins Gold—peaking at an astonishing 35.71% (10 goals on 28 shots) with Boston in 1991–92.";
+
+      const rows = acc.bySeason;
+      const w = 980, h = 300, padL = 48, padR = 24, padT = 32, padB = 46;
+      const innerW = w - padL - padR, innerH = h - padT - padB, maxV = 40, colW = innerW / rows.length;
+      const yOf = (v) => padT + innerH - (v / maxV) * innerH;
+      const medY = yOf(acc.median);
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}">
+          ${[0, 10, 20, 30, 40].map((v) => `<line x1="${padL}" y1="${yOf(v)}" x2="${w - padR}" y2="${yOf(v)}" stroke="${v === 0 ? "#94a3b8" : "#eaecef"}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+            <text x="${padL - 8}" y="${yOf(v) + 3.5}" text-anchor="end" fill="#64748b" font-family="${C.font}" font-size="10">${v}%</text>`).join("")}
+          <line x1="${padL}" y1="${medY}" x2="${w - padR}" y2="${medY}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4" />
+          <text x="${w - padR - 4}" y="${medY - 6}" text-anchor="end" fill="#64748b" font-family="${C.font}" font-size="10" font-weight="600">All-Time NHL Forward Median (11.95%)</text>
+          ${rows.map((r, i) => {
+            const cx = padL + i * colW + colW / 2;
+            const bh = (r.sPct / maxV) * innerH, by = padT + innerH - bh;
+            const isElite = r.sPct >= 20;
+            const fill = isElite ? "#ffb81c" : r.sPct >= 14 ? "#1d3d63" : "#94a3b8";
+            return `
+              <rect x="${(cx - 22).toFixed(1)}" y="${by.toFixed(1)}" width="44" height="${Math.max(bh, 2).toFixed(1)}" rx="3" fill="${fill}"
+                data-tip-title="${r.season} ${r.team} · ${r.sPct.toFixed(2)}% S%"
+                data-tip-body="${r.g} goals on ${r.shots} shots across ${r.gp} NHL games" />
+              <text x="${cx.toFixed(1)}" y="${(by - 7).toFixed(1)}" text-anchor="middle" fill="${isElite ? "#111317" : "#475569"}" font-family="${C.font}" font-size="11" font-weight="${isElite ? "700" : "600"}">${r.sPct.toFixed(1)}%</text>
+              <text x="${cx.toFixed(1)}" y="${h - 24}" text-anchor="middle" fill="#121212" font-family="${C.font}" font-size="10.5" font-weight="600">${r.season}</text>
+              <text x="${cx.toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="${r.team === "BOS" ? "#9a6700" : "#64748b"}" font-family="${C.font}" font-size="9.5" font-weight="${r.team === "BOS" ? "700" : "500"}">${r.team} (${r.g}G/${r.shots}S)</text>`;
+          }).join("")}
+        </svg>`;
+      return;
+    }
+
+    // Mode 3: By Franchise & Home vs. Road + Hat Tricks
+    if (titleEl) titleEl.textContent = "Accuracy by NHL franchise & Home vs. Road splits";
+    if (subEl) subEl.textContent = "Brickley was even sharper away from home (17.98% Road S% vs. 16.02% Home S%) and shot above 16% for Pittsburgh, Boston, and New Jersey.";
+
+    const bars = [
+      { label: "Pittsburgh Penguins", sub: "25G / 133 SOG (95 GP)", val: 18.80, fill: "#1d3d63" },
+      { label: "NHL Road Games", sub: "41G / 228 SOG (194 GP · 121 PTS)", val: 17.98, fill: "#ffb81c" },
+      { label: "Boston Bruins", sub: "37G / 223 SOG (177 GP)", val: 16.59, fill: "#ffb81c" },
+      { label: "New Jersey Devils", sub: "19G / 116 SOG (96 GP)", val: 16.38, fill: "#3b6ea5" },
+      { label: "NHL Home Games", sub: "41G / 256 SOG (191 GP · 101 PTS)", val: 16.02, fill: "#3b6ea5" },
+      { label: "All-Time NHL Forward Median", sub: "1,635 forwards (≥400 SOG)", val: 11.95, fill: "#cbd5e1" },
+    ];
+    const w = 980, rowH = 40, padL = 220, padR = 120, padT = 18, padB = 34;
+    const h = padT + bars.length * rowH + padB, innerW = w - padL - padR, maxV = 21;
+
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}">
+        ${[0, 5, 10, 15, 20].map((v) => {
+          const gx = padL + (v / maxV) * innerW;
+          return `<line x1="${gx.toFixed(1)}" y1="${padT}" x2="${gx.toFixed(1)}" y2="${h - padB}" stroke="${v === 0 ? "#94a3b8" : "#eaecef"}" stroke-dasharray="${v === 0 ? "none" : "2,3"}" />
+                  <text x="${gx.toFixed(1)}" y="${h - 12}" text-anchor="middle" fill="#64748b" font-family="${C.font}" font-size="10">${v}%</text>`;
+        }).join("")}
+        ${bars.map((b, i) => {
+          const y = padT + i * rowH, bw = (b.val / maxV) * innerW;
+          return `
+            <text x="${padL - 12}" y="${y + 16}" text-anchor="end" fill="#121212" font-family="${C.font}" font-size="11.5" font-weight="600">${b.label}</text>
+            <text x="${padL - 12}" y="${y + 30}" text-anchor="end" fill="#64748b" font-family="${C.font}" font-size="9.5">${b.sub}</text>
+            <rect x="${padL}" y="${y + 9}" width="${bw.toFixed(1)}" height="20" rx="3" fill="${b.fill}"
+              data-tip-title="${b.label} · ${b.val.toFixed(2)}% S%"
+              data-tip-body="${b.sub}" />
+            <text x="${(padL + bw + 9).toFixed(1)}" y="${y + 23}" fill="#121212" font-family="${C.font}" font-size="12" font-weight="700">${b.val.toFixed(2)}%</text>`;
+        }).join("")}
+      </svg>`;
+  }
+
+  // Global Live OWID Floating Tooltip Engine (Desktop Hover + Mobile Tap)
+  function bindOwidTooltips() {
+    const tip = document.getElementById("owid-tooltip");
+    if (!tip) return;
+
+    function getTipData(el) {
+      let node = el;
+      while (node && node.tagName && node.tagName.toLowerCase() !== "svg") {
+        if (node.dataset && (node.dataset.tipTitle || node.dataset.tipBody)) {
+          return { title: node.dataset.tipTitle || "", body: node.dataset.tipBody || "" };
+        }
+        const titleNode = node.querySelector && node.querySelector(":scope > title");
+        if (titleNode && titleNode.textContent) {
+          const raw = titleNode.textContent;
+          node.dataset.tipBody = raw;
+          titleNode.remove();
+          const parts = raw.split(":");
+          if (parts.length > 1) {
+            node.dataset.tipTitle = parts[0].trim();
+            node.dataset.tipBody = parts.slice(1).join(":").trim();
+          }
+          return { title: node.dataset.tipTitle || "", body: node.dataset.tipBody || "" };
+        }
+        node = node.parentNode;
+      }
+      return null;
+    }
+
+    function positionTip(clientX, clientY) {
+      const pad = 14;
+      const rect = tip.getBoundingClientRect();
+      let left = clientX + pad;
+      let top = clientY - rect.height - 12;
+      if (left + rect.width > window.innerWidth - 10) left = clientX - rect.width - pad;
+      if (left < 10) left = 10;
+      if (top < 10) top = clientY + 18;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const data = getTipData(e.target);
+      if (!data) {
+        tip.classList.remove("visible");
+        return;
+      }
+      tip.innerHTML = `${data.title ? `<div class="owid-tip-title">${data.title}</div>` : ""}<div class="owid-tip-body">${data.body}</div>`;
+      tip.classList.add("visible");
+      positionTip(e.clientX, e.clientY);
+    });
+
+    document.addEventListener("click", (e) => {
+      const data = getTipData(e.target);
+      if (!data) {
+        tip.classList.remove("visible");
+        return;
+      }
+      tip.innerHTML = `${data.title ? `<div class="owid-tip-title">${data.title}</div>` : ""}<div class="owid-tip-body">${data.body}</div>`;
+      tip.classList.add("visible");
+      positionTip(e.clientX, e.clientY);
+    });
+  }
 
   // FIGURE 1: All-Time Final Pick / All-Time #210 / 1980s #210 Cohort
   function renderCohortChart() {
@@ -1206,6 +1468,18 @@
       applyCareerMode(btn.dataset.mode);
     });
 
+    const accTabs = document.getElementById("accuracy-mode-tabs");
+    if (accTabs) {
+      accTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".owid-tab");
+        if (!btn) return;
+        accTabs.querySelectorAll(".owid-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.accuracyMode = btn.dataset.mode;
+        renderAccuracyChart();
+      });
+    }
+
     document.getElementById("cohort-mode-tabs").addEventListener("click", (e) => {
       const a = e.target.closest("a");
       if (!a) return;
@@ -1256,6 +1530,7 @@
 
   renderSummaryBox();
   renderNotes();
+  renderAccuracyChart();
   renderCohortChart();
   renderPaceChart();
   renderAgingChart();
@@ -1276,4 +1551,5 @@
   renderWorkbench();
   renderReferenceTables();
   bindEvents();
+  bindOwidTooltips();
 })();

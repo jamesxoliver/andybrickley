@@ -665,46 +665,126 @@ h3 {
   min-width: 140px;
 }
 
-/* Charts Directly on White Canvas (NYT Upshot Style — Zero Card Chrome) */
+/* Our World in Data (Grapher) Chart Containers */
 .chart-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 40px;
-  margin-bottom: 36px;
+  gap: 24px;
+  margin-bottom: 24px;
 }
 
 .chart-box {
   min-width: 0;
   max-width: 100%;
-  background: transparent;
-  border-top: 1px solid var(--rule);
-  padding-top: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 3px;
+  padding: 22px 24px 16px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
 
 .chart-full {
-  margin-bottom: 36px;
+  margin-bottom: 24px;
+}
+
+.owid-lead {
+  border-top: 3px solid #1d3d63;
+}
+
+.chart-head-owid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.owid-title {
+  margin: 0 0 5px !important;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: #1d3d63;
+}
+
+.owid-subtitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.48;
+  color: #5b5b5b;
+  max-width: 78ch;
+}
+
+.owid-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.owid-tab {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #5b5b5b;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 2px;
+  margin-bottom: -3px;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.owid-tab:hover {
+  color: #1d3d63;
+}
+
+.owid-tab.active {
+  color: #1d3d63;
+  font-weight: 700;
+  border-bottom-color: #1d3d63;
+}
+
+.owid-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 11.5px;
+  color: #767676;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .chart-bar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-size: 14.5px;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
   color: var(--ink);
 }
 
 .chart-bar strong {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+  color: #1d3d63;
 }
 
 .chart-toggle {
   font-size: 12px;
   color: var(--rule);
+  margin-top: 2px;
 }
 
 .chart-toggle a {
@@ -715,7 +795,7 @@ h3 {
 
 .chart-toggle a.active {
   font-weight: 700;
-  color: var(--ink) !important;
+  color: #1d3d63 !important;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--gold);
@@ -723,7 +803,7 @@ h3 {
 }
 
 .svg-wrap {
-  padding: 4px 0 6px;
+  padding: 6px 0 4px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background: transparent;
@@ -746,10 +826,49 @@ h3 {
 }
 
 .chart-foot {
-  padding-top: 6px;
-  font-size: 12px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 11.5px;
   line-height: 1.5;
-  color: var(--ink-muted);
+  color: #767676;
+}
+
+/* Live OWID Floating Tooltip */
+.owid-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  background: #ffffff;
+  color: #121212;
+  border: 1px solid #d4d4d8;
+  border-top: 2.5px solid #1d3d63;
+  border-radius: 3px;
+  padding: 9px 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 280px;
+}
+
+.owid-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.owid-tip-title {
+  font-weight: 700;
+  color: #1d3d63;
+  margin-bottom: 2px;
+}
+
+.owid-tip-body {
+  color: #363636;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Lifetime Travel Editorial Strip */
@@ -946,6 +1065,12 @@ h3 {
   .sum-val { font-size: 21px; }
 
   .db-section { margin-top: 34px; padding-top: 18px; }
+  .chart-box { padding: 16px 14px 14px; }
+  .chart-bar strong { font-size: 16.5px; }
+  .owid-title { font-size: 19px; }
+  .owid-subtitle { font-size: 12.5px; }
+  .owid-tabs { gap: 12px; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .owid-tab { white-space: nowrap; min-height: 40px; }
   .highlights-strip { padding: 12px 0 14px; }
   .highlights-list li { font-size: 14px; }
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261213" />
 </head>
 <body>
   <!-- Signature Boston Black & Gold Masthead -->
@@ -60,7 +60,8 @@
     <!-- Plain Jump Links (Visual-First Order) -->
     <nav class="jump-bar" aria-label="Jump to section">
       <strong>Jump to:</strong>
-      <a href="#sec-charts">Charts &amp; Visuals</a> |
+      <a href="#sec-accuracy">Shooting Accuracy (94.9th %ile)</a> |
+      <a href="#sec-charts">Career in Charts</a> |
       <a href="#sec-travel">Lifetime Travel</a> |
       <a href="#sec-mr-irrelevant">Mr. Irrelevant (#210)</a> |
       <a href="#sec-playing">Stats Explorer</a> |
@@ -72,62 +73,110 @@
       <ul class="highlights-list" id="notes-list"></ul>
     </section>
 
-    <!-- VISUAL-FIRST: Featured Charts (Our World in Data Style) -->
+    <!-- VISUAL-FIRST: Featured Charts (Our World in Data Grapher Style) -->
     <section class="db-section" id="sec-charts">
       <div class="sec-head">
         <h2>Career in Charts</h2>
       </div>
 
+      <!-- OWID Lead Visual: Shooting Accuracy Bell Curve & Splits -->
+      <div class="chart-box chart-full owid-lead" id="sec-accuracy" data-scope="playing">
+        <div class="chart-head-owid">
+          <div>
+            <h3 class="owid-title" id="accuracy-title">Shooting accuracy: Andy Brickley vs. every NHL forward in history</h3>
+            <p class="owid-subtitle" id="accuracy-subtitle">Career shooting percentage distribution across all 1,635 NHL forwards with ≥400 career shots on goal. Brickley's 16.94% ranks #83 all-time (94.9th percentile, +1.75σ above the 12.03% mean).</p>
+          </div>
+          <div class="owid-tabs" id="accuracy-mode-tabs" role="tablist">
+            <button type="button" class="owid-tab active" data-mode="bellcurve">Bell Curve</button>
+            <button type="button" class="owid-tab" data-mode="seasons">By Season (35.7% Peak)</button>
+            <button type="button" class="owid-tab" data-mode="splits">Team &amp; Home/Road</button>
+          </div>
+        </div>
+        <div class="travel-kpi-strip" id="accuracy-kpi-strip">
+          <div class="travel-kpi">
+            <div class="travel-kpi-label">All-Time NHL Percentile</div>
+            <div class="travel-kpi-val">94.9th %ile</div>
+            <div class="travel-kpi-sub">#83 of 1,635 NHL forwards (≥400 SOG) · Top 5.1%</div>
+          </div>
+          <div class="travel-kpi">
+            <div class="travel-kpi-label">Career NHL Shooting %</div>
+            <div class="travel-kpi-val">16.94%</div>
+            <div class="travel-kpi-sub">82 goals on 484 shots · 1 goal every 5.9 shots</div>
+          </div>
+          <div class="travel-kpi">
+            <div class="travel-kpi-label">Peak Season Accuracy</div>
+            <div class="travel-kpi-val">35.71%</div>
+            <div class="travel-kpi-sub">1991–92 BOS (10G / 28 SOG) · Three 20%+ seasons</div>
+          </div>
+          <div class="travel-kpi">
+            <div class="travel-kpi-label">Precision Milestones</div>
+            <div class="travel-kpi-val">22 Perfect Games</div>
+            <div class="travel-kpi-sub">100% shooting (1G/1SOG) · 2 Hat Tricks · 17.98% Road S%</div>
+          </div>
+        </div>
+        <div id="svg-accuracy-chart" class="svg-wrap svg-wide"></div>
+        <div class="owid-footer">
+          <span class="owid-source" id="accuracy-source">Source: Official NHL Stats API (1,635 NHL forwards ≥400 SOG &amp; Brickley's 385 regular-season game logs) · Hover or tap bars for details</span>
+        </div>
+      </div>
+
       <div class="chart-grid-2">
         <div class="chart-box" id="sec-splits" data-scope="playing">
           <div class="chart-bar">
-            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points (≥12 GP)</strong>
+            <strong>Injury-Adjusted 82-Game Pace vs. Actual NHL Points</strong>
+            <p class="owid-subtitle">Full-health 82-game scoring projection across NHL seasons with ≥12 GP (peaking at 96.3 PTS/82 in '91–92).</p>
           </div>
           <div id="svg-pace-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Dark bars: actual NHL points. Gold dots: full-health 82-game pace (76.3 in '89–90; 96.3 in '91–92 with Boston).</div>
+          <div class="chart-foot">Source: NHL official game logs &amp; Hockey-Reference. Dark bars show actual points; gold markers show 82-game pace.</div>
         </div>
 
         <div class="chart-box" id="sec-booth" data-scope="broadcast">
           <div class="chart-bar">
             <strong>Boston Bruins Record by Broadcast Partner (1996–2026)</strong>
+            <p class="owid-subtitle">Regular-season points percentage across 29 active Bruins seasons (1,202–774–94T–236OTL · .593 PTS%).</p>
           </div>
           <div id="svg-partner-chart" class="svg-wrap"></div>
-          <div class="chart-foot">29 active seasons: 1,202–774–94T–236OTL (.593 PTS%, 21 playoffs). Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%).</div>
+          <div class="chart-foot">Source: Bruins Franchise Index. Jack Edwards era (19 yrs): 840–464–182 (.627 PTS%, 15 playoffs, 2011 Cup).</div>
         </div>
 
         <div class="chart-box" data-scope="playing">
           <div class="chart-bar">
-            <strong>Career NHL Shooting Percentage — Brickley vs. NHL Benchmarks</strong>
+            <strong>Career NHL Shooting % vs. Hall-of-Fame Benchmarks</strong>
+            <p class="owid-subtitle">Brickley's 16.94% out-shot Brett Hull (15.2%), Sidney Crosby (14.6%), and Alex Ovechkin (12.9%).</p>
           </div>
           <div id="svg-shooting-chart" class="svg-wrap"></div>
-          <div class="chart-foot">82 goals on 484 career NHL shots = 16.94% shooting percentage (1 goal every 5.9 shots), within 0.63% of Wayne Gretzky (17.57%).</div>
+          <div class="chart-foot">Source: Official NHL Stats API. Within 0.63 percentage points of Wayne Gretzky (17.57%).</div>
         </div>
 
         <div class="chart-box" data-scope="playing">
           <div class="chart-bar">
-            <strong>NHL Career Points by Sweater Number (#21, #2, #4, #25, #9/#10)</strong>
+            <strong>NHL Career Points by Sweater Number</strong>
+            <p class="owid-subtitle">50.9% of Brickley's NHL scoring (113 PTS in 177 GP) came wearing #25 for his hometown Boston Bruins.</p>
           </div>
           <div id="svg-sweater-chart" class="svg-wrap"></div>
-          <div class="chart-foot">Wearing #25 for his hometown Boston Bruins produced 113 regular-season points (50.9% of his career NHL total) in 177 games.</div>
+          <div class="chart-foot">Source: NHL official game logs across PHI (#21), PIT (#2), NJD (#4), BOS (#25), and WPG (#9/#10).</div>
         </div>
       </div>
 
       <div class="chart-box chart-full" data-scope="broadcast">
         <div class="chart-bar">
           <strong>30-Season Bruins Booth Calendar Heatmap (1996–2026)</strong>
+          <p class="owid-subtitle">Every Boston Bruins season covered by Brickley: 1 Stanley Cup ('11), 2 Cup Finals ('13, '19), 3 Presidents' Trophies, 21 Playoffs.</p>
         </div>
         <div id="svg-heatmap-chart" class="svg-wrap svg-wide"></div>
-        <div class="chart-foot">1 Stanley Cup ('11), 2 Cup Finals ('13, '19), 3 Presidents' Trophies ('14, '20, '23), 21 Playoff appearances, 1 Lockout ('04–05).</div>
+        <div class="chart-foot">Source: Bruins Franchise Index &amp; NESN broadcast archive. Hover or tap any season tile for full record and partner.</div>
       </div>
 
       <div class="chart-box chart-full" id="sec-travel">
-        <div class="chart-bar">
-          <strong id="travel-title">Lifetime Hockey Travel &amp; Miles Logged — Playing &amp; Broadcast (1979–2026)</strong>
-          <span class="travel-note">Exact NHL Schedules (84%) + Non-NHL Model</span>
+        <div class="chart-head-owid">
+          <div>
+            <h3 class="owid-title" id="travel-title">Lifetime Hockey Travel &amp; Miles Logged (1979–2026)</h3>
+            <p class="owid-subtitle">1,199,051 NHL miles computed via exact chronological city-to-city Haversine distance from official NHL schedules (84%), plus modeled NCAA, Team USA, AHL, IHL &amp; 2018 China Games.</p>
+          </div>
         </div>
         <div class="travel-kpi-strip" id="travel-kpi-strip"></div>
         <div id="svg-travel-chart" class="svg-wrap svg-wide"></div>
-        <div class="chart-foot">1,199,051 NHL miles computed via exact chronological city-to-city Haversine distance from official NHL API game logs (402 Brickley NHL games = 168,265 mi) &amp; 29 active Bruins schedules (1,030,786 mi, incl. 57,447 mi in the 2010–11 Stanley Cup season and zeroing out 2020–22 COVID remote studio calls). NCAA, Team USA, AHL, IHL, and 2018 NESN China Games modeled from verified venues.</div>
+        <div class="chart-foot">Source: Official NHL Stats API (402 Brickley game logs = 168,265 mi; 29 Bruins schedules = 1,030,786 mi, zeroing out 2020–22 COVID remote studio calls).</div>
       </div>
 
       <!-- Collapsible Deep-Cut Charts -->
@@ -472,7 +521,8 @@
     </footer>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <div class="owid-tooltip" id="owid-tooltip" role="tooltip" aria-hidden="true"></div>
+  <script src="data.js?v=20261213"></script>
+  <script src="app.js?v=20261213"></script>
 </body>
 </html>

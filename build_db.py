@@ -527,6 +527,7 @@ DATA_PROVENANCE = [
     ("transactions / jersey_numbers", "Official Record", "Hockey-Reference, NHL.com, Wikipedia", "Verified draft, trade, waiver-draft claim, debut dates, and sweater numbers worn across all five NHL franchises."),
     ("broadcast_seasons", "Modeled Estimate", "NESN, WBZ, UPN 38, NBC regional/national carriage history", "Season-by-season network and partner history is official; individual game counts and on-air hours (~3 hrs/game) are conservative schedule-based estimates."),
     ("career_travel_log", "Exact NHL + Modeled Non-NHL", "Official NHL Stats API game-by-game schedules (1982–94 & 1996–2026) + NCAA/AHL/IHL benchmarks", "1,199,051 NHL miles computed via exact chronological city-to-city Haversine great-circle distance from Brickley's 402 NHL game logs (168,265 mi) and 29 active Bruins schedules (1,030,786 mi, zeroing out 2020–22 COVID remote studio calls); NCAA, Team USA, AHL, IHL, and 2018 China Games modeled from verified venues."),
+    ("shooting_accuracy_exact", "Official Record", "Official NHL Stats API (player/8445683/game-log & all-time skater summary, ≥400 SOG)", "Exact season, franchise, home/road, hat-trick, and 100%-shooting-game splits from all 385 NHL regular-season game logs; exact 94.9th percentile (#83 of 1,635 NHL forwards with ≥400 career shots on goal)."),
 ]
 
 CAREER_TRAVEL_LOG = [
@@ -967,6 +968,63 @@ def main():
             for r in CAREER_TRAVEL_LOG
         ],
         "travelSummary": travel_summary,
+        "shootingAccuracy": {
+            "cohortN": 1635,
+            "minShots": 400,
+            "rank": 83,
+            "percentile": 94.9,
+            "topPct": 5.1,
+            "mean": 12.03,
+            "median": 11.95,
+            "std": 2.80,
+            "zScore": 1.75,
+            "careerSpct": 16.94,
+            "careerGoals": 82,
+            "careerShots": 484,
+            "shotsPerGoal": 5.90,
+            "perfectGames": 22,
+            "hatTricks": 2,
+            "multiGoalGames": 9,
+            "multiPointGames": 45,
+            "twentyPctSeasons": 3,
+            "peakSeason": {"season": "1991–92", "team": "BOS", "g": 10, "shots": 28, "sPct": 35.71},
+            "bins": [
+                {"bin": 4, "count": 5}, {"bin": 5, "count": 13}, {"bin": 6, "count": 25},
+                {"bin": 7, "count": 67}, {"bin": 8, "count": 109}, {"bin": 9, "count": 176},
+                {"bin": 10, "count": 215}, {"bin": 11, "count": 223}, {"bin": 12, "count": 246},
+                {"bin": 13, "count": 189}, {"bin": 14, "count": 135}, {"bin": 15, "count": 93},
+                {"bin": 16, "count": 58}, {"bin": 17, "count": 41}, {"bin": 18, "count": 22},
+                {"bin": 19, "count": 12}, {"bin": 20, "count": 1}, {"bin": 21, "count": 3},
+                {"bin": 22, "count": 1}, {"bin": 23, "count": 1},
+            ],
+            "bySeason": [
+                {"season": "1982–83", "team": "PHI", "gp": 3, "g": 1, "shots": 7, "sPct": 14.29},
+                {"season": "1983–84", "team": "PIT", "gp": 50, "g": 18, "shots": 75, "sPct": 24.00},
+                {"season": "1984–85", "team": "PIT", "gp": 45, "g": 7, "shots": 58, "sPct": 12.07},
+                {"season": "1986–87", "team": "NJD", "gp": 51, "g": 11, "shots": 55, "sPct": 20.00},
+                {"season": "1987–88", "team": "NJD", "gp": 45, "g": 8, "shots": 61, "sPct": 13.11},
+                {"season": "1988–89", "team": "BOS", "gp": 71, "g": 13, "shots": 98, "sPct": 13.27},
+                {"season": "1989–90", "team": "BOS", "gp": 43, "g": 12, "shots": 69, "sPct": 17.39},
+                {"season": "1990–91", "team": "BOS", "gp": 40, "g": 2, "shots": 28, "sPct": 7.14},
+                {"season": "1991–92", "team": "BOS", "gp": 23, "g": 10, "shots": 28, "sPct": 35.71},
+                {"season": "1992–93", "team": "WPG", "gp": 12, "g": 0, "shots": 5, "sPct": 0.00},
+            ],
+            "byTeam": [
+                {"team": "Pittsburgh Penguins", "short": "PIT", "gp": 95, "g": 25, "shots": 133, "sPct": 18.80, "spg": 5.32},
+                {"team": "Boston Bruins", "short": "BOS", "gp": 177, "g": 37, "shots": 223, "sPct": 16.59, "spg": 6.03},
+                {"team": "New Jersey Devils", "short": "NJD", "gp": 96, "g": 19, "shots": 116, "sPct": 16.38, "spg": 6.11},
+                {"team": "Philadelphia Flyers", "short": "PHI", "gp": 3, "g": 1, "shots": 7, "sPct": 14.29, "spg": 7.00},
+            ],
+            "homeRoad": {
+                "home": {"gp": 191, "g": 41, "a": 60, "pts": 101, "shots": 256, "sPct": 16.02, "ppg": 0.529},
+                "road": {"gp": 194, "g": 41, "a": 80, "pts": 121, "shots": 228, "sPct": 17.98, "ppg": 0.624},
+            },
+            "hatTricksList": [
+                {"date": "Dec. 26, 1983", "matchup": "PIT vs. NYR", "line": "3G, 0A on 4 SOG (75.0%)"},
+                {"date": "Nov. 18, 1989", "matchup": "BOS vs. NJD", "line": "3G, 1A (4 PTS) on 6 SOG (50.0%)"},
+                {"date": "Oct. 24, 1991", "matchup": "BOS at STL", "line": "2G, 3A (5 PTS) on 5 SOG (40.0%)"},
+            ],
+        },
     }
 
     JSON_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")

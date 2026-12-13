@@ -1,0 +1,331 @@
+{
+  "careerReg": {
+    "gp": 385,
+    "g": 82,
+    "a": 140,
+    "pts": 222,
+    "shots": 484,
+    "sPct": 16.94,
+    "ppg": 25,
+    "gwg": 11,
+    "otg": 2
+  },
+  "careerPlayoffs": {
+    "gp": 17,
+    "g": 1,
+    "shots": 12,
+    "sPct": 8.33
+  },
+  "bySeason": [
+    {
+      "season": "1982\u201383",
+      "team": "PHI",
+      "gp": 3,
+      "g": 1,
+      "a": 1,
+      "pts": 2,
+      "shots": 7,
+      "sPct": 14.29,
+      "ppg": 1,
+      "gwg": 0
+    },
+    {
+      "season": "1983\u201384",
+      "team": "PIT",
+      "gp": 50,
+      "g": 18,
+      "a": 20,
+      "pts": 38,
+      "shots": 75,
+      "sPct": 24.0,
+      "ppg": 7,
+      "gwg": 2
+    },
+    {
+      "season": "1984\u201385",
+      "team": "PIT",
+      "gp": 45,
+      "g": 7,
+      "a": 15,
+      "pts": 22,
+      "shots": 58,
+      "sPct": 12.07,
+      "ppg": 1,
+      "gwg": 1
+    },
+    {
+      "season": "1986\u201387",
+      "team": "NJD",
+      "gp": 51,
+      "g": 11,
+      "a": 12,
+      "pts": 23,
+      "shots": 55,
+      "sPct": 20.0,
+      "ppg": 1,
+      "gwg": 0
+    },
+    {
+      "season": "1987\u201388",
+      "team": "NJD",
+      "gp": 45,
+      "g": 8,
+      "a": 14,
+      "pts": 22,
+      "shots": 61,
+      "sPct": 13.11,
+      "ppg": 2,
+      "gwg": 3
+    },
+    {
+      "season": "1988\u201389",
+      "team": "BOS",
+      "gp": 71,
+      "g": 13,
+      "a": 22,
+      "pts": 35,
+      "shots": 98,
+      "sPct": 13.27,
+      "ppg": 2,
+      "gwg": 3
+    },
+    {
+      "season": "1989\u201390",
+      "team": "BOS",
+      "gp": 43,
+      "g": 12,
+      "a": 28,
+      "pts": 40,
+      "shots": 69,
+      "sPct": 17.39,
+      "ppg": 6,
+      "gwg": 1
+    },
+    {
+      "season": "1990\u201391",
+      "team": "BOS",
+      "gp": 40,
+      "g": 2,
+      "a": 9,
+      "pts": 11,
+      "shots": 28,
+      "sPct": 7.14,
+      "ppg": 0,
+      "gwg": 0
+    },
+    {
+      "season": "1991\u201392",
+      "team": "BOS",
+      "gp": 23,
+      "g": 10,
+      "a": 17,
+      "pts": 27,
+      "shots": 28,
+      "sPct": 35.71,
+      "ppg": 5,
+      "gwg": 1
+    },
+    {
+      "season": "1992\u201393",
+      "team": "WIN",
+      "gp": 12,
+      "g": 0,
+      "a": 2,
+      "pts": 2,
+      "shots": 5,
+      "sPct": 0.0,
+      "ppg": 0,
+      "gwg": 0
+    },
+    {
+      "season": "1993\u201394",
+      "team": "WIN",
+      "gp": 2,
+      "g": 0,
+      "a": 0,
+      "pts": 0,
+      "shots": 0,
+      "sPct": 0.0,
+      "ppg": 0,
+      "gwg": 0
+    }
+  ],
+  "byTeam": [
+    {
+      "team": "BOS",
+      "gp": 177,
+      "g": 37,
+      "a": 76,
+      "pts": 113,
+      "shots": 223,
+      "ppg": 13,
+      "gwg": 5,
+      "sPct": 16.59,
+      "shotsPerGoal": 6.03
+    },
+    {
+      "team": "PIT",
+      "gp": 95,
+      "g": 25,
+      "a": 35,
+      "pts": 60,
+      "shots": 133,
+      "ppg": 8,
+      "gwg": 3,
+      "sPct": 18.8,
+      "shotsPerGoal": 5.32
+    },
+    {
+      "team": "NJD",
+      "gp": 96,
+      "g": 19,
+      "a": 26,
+      "pts": 45,
+      "shots": 116,
+      "ppg": 3,
+      "gwg": 3,
+      "sPct": 16.38,
+      "shotsPerGoal": 6.11
+    },
+    {
+      "team": "PHI",
+      "gp": 3,
+      "g": 1,
+      "a": 1,
+      "pts": 2,
+      "shots": 7,
+      "ppg": 1,
+      "gwg": 0,
+      "sPct": 14.29,
+      "shotsPerGoal": 7.0
+    },
+    {
+      "team": "WIN",
+      "gp": 14,
+      "g": 0,
+      "a": 2,
+      "pts": 2,
+      "shots": 5,
+      "ppg": 0,
+      "gwg": 0,
+      "sPct": 0.0,
+      "shotsPerGoal": null
+    }
+  ],
+  "homeRoad": {
+    "H": {
+      "gp": 191,
+      "g": 41,
+      "a": 60,
+      "pts": 101,
+      "shots": 256,
+      "sPct": 16.02,
+      "ppg": 0.529
+    },
+    "R": {
+      "gp": 194,
+      "g": 41,
+      "a": 80,
+      "pts": 121,
+      "shots": 228,
+      "sPct": 17.98,
+      "ppg": 0.624
+    }
+  },
+  "multiGoalGames": 9,
+  "multiPointGames": 45,
+  "perfectShootingGames": 22,
+  "perfectMultiGoalGames": 0,
+  "multiGoalList": [
+    {
+      "date": "1983-12-26",
+      "team": "PIT",
+      "opp": "NYR",
+      "hr": "H",
+      "g": 3,
+      "a": 0,
+      "pts": 3,
+      "shots": 4
+    },
+    {
+      "date": "1983-11-08",
+      "team": "PIT",
+      "opp": "CGY",
+      "hr": "H",
+      "g": 2,
+      "a": 0,
+      "pts": 2,
+      "shots": 3
+    },
+    {
+      "date": "1987-02-21",
+      "team": "NJD",
+      "opp": "PIT",
+      "hr": "R",
+      "g": 2,
+      "a": 0,
+      "pts": 2,
+      "shots": 3
+    },
+    {
+      "date": "1988-03-05",
+      "team": "NJD",
+      "opp": "BOS",
+      "hr": "R",
+      "g": 2,
+      "a": 0,
+      "pts": 2,
+      "shots": 4
+    },
+    {
+      "date": "1988-02-11",
+      "team": "NJD",
+      "opp": "MTL",
+      "hr": "H",
+      "g": 2,
+      "a": 0,
+      "pts": 2,
+      "shots": 3
+    },
+    {
+      "date": "1988-11-06",
+      "team": "BOS",
+      "opp": "VAN",
+      "hr": "H",
+      "g": 2,
+      "a": 0,
+      "pts": 2,
+      "shots": 3
+    },
+    {
+      "date": "1990-02-18",
+      "team": "BOS",
+      "opp": "VAN",
+      "hr": "R",
+      "g": 2,
+      "a": 0,
+      "pts": 2,
+      "shots": 4
+    },
+    {
+      "date": "1989-11-18",
+      "team": "BOS",
+      "opp": "NJD",
+      "hr": "H",
+      "g": 3,
+      "a": 1,
+      "pts": 4,
+      "shots": 6
+    },
+    {
+      "date": "1991-10-24",
+      "team": "BOS",
+      "opp": "STL",
+      "hr": "R",
+      "g": 2,
+      "a": 3,
+      "pts": 5,
+      "shots": 5
+    }
+  ]
+}

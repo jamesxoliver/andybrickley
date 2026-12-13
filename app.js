@@ -1100,7 +1100,7 @@
       }, true);
     }
 
-    // 3. Top 12 Most-Faced Rivals
+    // 3. Top 12 Most-Faced Rivals (Dark Obsidian Theme)
     const cRiv = getChart("chart-bc-rivals");
     if (cRiv) {
       const names = {
@@ -1114,7 +1114,7 @@
         animationDuration: 550,
         grid: { left: 162, right: 64, top: 18, bottom: 28 },
         tooltip: {
-          ...stripeTooltip(false),
+          ...stripeTooltip(true),
           trigger: "axis",
           axisPointer: { type: "shadow" },
           formatter: (p) => {
@@ -1122,22 +1122,22 @@
             const sign = d.diff >= 0 ? `+${d.diff}` : `${d.diff}`;
             return `<div style="font-weight:700;">vs. ${names[d.opp] || d.opp} (${d.gp} GP)</div>
                     <div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${d.w}-${d.l}-${d.t}T-${d.otl}OTL)</div>
-                    <div style="color:${T.muted};margin-top:2px;">Goal Diff: <strong>${sign}</strong> (${d.gf} GF / ${d.ga} GA)</div>`;
+                    <div style="color:${T.darkBody};margin-top:2px;">Goal Diff: <strong>${sign}</strong> (${d.gf} GF / ${d.ga} GA)</div>`;
           },
         },
         xAxis: {
           type: "value",
           min: 0.45,
           max: 0.70,
-          axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 },
-          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+          axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.darkMuted, fontSize: 10.5 },
+          splitLine: { lineStyle: { color: T.gridDark, type: "dashed" } },
         },
         yAxis: {
           type: "category",
           data: sorted.map((d) => `${names[d.opp] || d.opp} (${d.gp})`),
           axisLine: { show: false },
           axisTick: { show: false },
-          axisLabel: { color: T.ink, fontSize: 11, fontWeight: 500 },
+          axisLabel: { color: "#e2e8f0", fontSize: 11, fontWeight: 500 },
         },
         series: [{
           type: "bar",
@@ -1145,16 +1145,16 @@
           data: sorted.map((d) => ({
             value: d.ptsPct,
             itemStyle: {
-              color: d.ptsPct >= 0.62 ? T.gold : d.diff < 0 ? "#94a3b8" : T.ink,
+              color: d.ptsPct >= 0.62 ? T.gold : d.diff < 0 ? "#475569" : "#94a3b8",
               borderRadius: [0, 5, 5, 0],
             },
           })),
-          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11, fontWeight: 700 },
+          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: "#ffffff", fontSize: 11, fontWeight: 700 },
           markLine: {
             symbol: "none",
             silent: true,
-            lineStyle: { color: T.ink, width: 1.4, type: "dashed" },
-            label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end" },
+            lineStyle: { color: "rgba(255,255,255,0.55)", width: 1.4, type: "dashed" },
+            label: { formatter: ".500", color: "#ffffff", fontSize: 10.5, fontWeight: 700, position: "end" },
             data: [{ xAxis: 0.500 }],
           },
         }],

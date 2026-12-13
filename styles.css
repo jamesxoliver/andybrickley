@@ -499,6 +499,46 @@ a:hover {
   margin-top: 5px;
 }
 
+/* Monumental 3-Up Statement Trio (Obsidian Band) */
+.monument-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.monument-stat {
+  min-width: 0;
+  border-left: 2px solid var(--gold);
+  padding-left: 18px;
+}
+
+.monument-num {
+  font-size: clamp(40px, 4.5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+.monument-text {
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--ink-dark-body);
+  max-width: 30ch;
+}
+
+@media (max-width: 768px) {
+  .monument-trio {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
 /* Dark-band KPI overrides */
 .rail-kpis-dark {
   margin-bottom: 40px;

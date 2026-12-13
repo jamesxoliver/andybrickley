@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley — Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 94.9th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261213i" />
+  <link rel="stylesheet" href="styles.css?v=20261213j" />
 </head>
 <body>
 
@@ -53,11 +53,6 @@
         <div class="window-foot" id="hero-win-foot">Hover or scrub across all 1,635 NHL forwards (≥400 SOG) · Source: Official NHL Stats API</div>
       </div>
     </div>
-
-    <!-- 2. FOUR-COLUMN RAIL KPI STRIP (Snapped to Guide Rails with 2px Gold Vertical Ticks) -->
-    <div class="container rail-kpi-wrap">
-      <div class="rail-kpis" id="hero-rail-kpis"></div>
-    </div>
   </header>
 
   <!-- 3. LEAD INTERACTIVE DASHBOARD BAND (Rink Ice #f6f8fb) -->
@@ -86,31 +81,8 @@
             </div>
           </div>
 
-          <div class="dash-kpis">
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">All-Time Percentile</div>
-              <div class="kpi-num">94.9th</div>
-              <div class="kpi-note">#83 of 1,635 NHL forwards</div>
-            </div>
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Career Shooting %</div>
-              <div class="kpi-num">16.94%</div>
-              <div class="kpi-note">82 goals on 484 shots</div>
-            </div>
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Peak Season</div>
-              <div class="kpi-num">35.71%</div>
-              <div class="kpi-note">1991–92 BOS (10G / 28 SOG)</div>
-            </div>
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Perfect Shooting Games</div>
-              <div class="kpi-num">22</div>
-              <div class="kpi-note">100% accuracy · 2 Hat Tricks</div>
-            </div>
-          </div>
-
           <div id="chart-accuracy" class="echart-box echart-lg"></div>
-          <div class="dash-foot">Source: Official NHL Stats API (player/8445683/game-log &amp; all-time skater summary ≥400 SOG). Road S%: 17.98% vs. Home S%: 16.02%.</div>
+          <div class="dash-foot">82 goals on 484 career NHL shots (16.94% · 94.9th %ile) · 22 perfect 100%-shooting games · 2 NHL Hat Tricks · 17.98% Road S% vs. 16.02% Home S%. Source: Official NHL Stats API.</div>
         </div>
       </div>
 
@@ -130,31 +102,8 @@
             </div>
           </div>
 
-          <div class="dash-kpis">
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Booth Seasons</div>
-              <div class="kpi-num">30</div>
-              <div class="kpi-note">Longest-tenured Bruins TV analyst</div>
-            </div>
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Overall Booth PTS%</div>
-              <div class="kpi-num">.593</div>
-              <div class="kpi-note">1,202–774–94T–236OTL (29 yrs)</div>
-            </div>
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Jack Edwards Era</div>
-              <div class="kpi-num">.627</div>
-              <div class="kpi-note">840–464–182 across 19 seasons</div>
-            </div>
-            <div class="dash-kpi">
-              <div class="kpi-tick-label">Playoff Appearances</div>
-              <div class="kpi-num">21</div>
-              <div class="kpi-note">2011 Cup · 3 Finals · 3 Pres.</div>
-            </div>
-          </div>
-
           <div id="chart-heatmap" class="echart-box echart-heatmap"></div>
-          <div class="dash-foot">Source: Boston Bruins Franchise Index &amp; NESN broadcast archive (2004–05 cancelled due to NHL lockout).</div>
+          <div class="dash-foot">29 active seasons: 1,202–774–94T–236OTL (.593 PTS%) · Jack Edwards era (19 yrs): .627 PTS%. Source: Boston Bruins Franchise Index &amp; NESN archive.</div>
         </div>
       </div>
 
@@ -174,68 +123,34 @@
           <p class="section-sub">Only two U.S.-born final overall picks have ever played an NHL game. Brickley was the first—and holds the all-time American records for both points (222) and goals (82) from the final draft slot.</p>
         </div>
 
-        <div class="rail-kpis rail-kpis-dark">
-          <div class="rail-kpi">
-            <div class="kpi-tick-label">U.S. Last-Pick Points</div>
-            <div class="kpi-num gold-num">#1</div>
-            <div class="kpi-note">222 PTS — #1 all-time among American-born last overall picks</div>
+        <div class="monument-trio">
+          <div class="monument-stat">
+            <div class="monument-num">#1</div>
+            <div class="monument-text">All-time in points (222) among American-born last overall picks.</div>
           </div>
-          <div class="rail-kpi">
-            <div class="kpi-tick-label">U.S. Last-Pick Goals</div>
-            <div class="kpi-num gold-num">#1</div>
-            <div class="kpi-note">82 G — #1 all-time among American-born last overall picks</div>
+          <div class="monument-stat">
+            <div class="monument-num">#1</div>
+            <div class="monument-text">All-time in goals (82) among American-born last overall picks.</div>
           </div>
-          <div class="rail-kpi">
-            <div class="kpi-tick-label">Historic First</div>
-            <div class="kpi-num gold-num">1st</div>
-            <div class="kpi-note">First American drafted last overall to play in the NHL</div>
-          </div>
-          <div class="rail-kpi">
-            <div class="kpi-tick-label">Modern Entry Draft (1979+)</div>
-            <div class="kpi-num gold-num">#3</div>
-            <div class="kpi-note">1st modern final pick to hit 200 PTS · #3 all-time #210 pick</div>
+          <div class="monument-stat">
+            <div class="monument-num">1st</div>
+            <div class="monument-text">American drafted last overall to ever play in the NHL.</div>
           </div>
         </div>
 
-        <div class="obsidian-grid">
-          <div class="dash-card dash-card-dark">
-            <div class="dash-head">
-              <div>
-                <h3 id="cohort-card-title">All-Time NHL Final Draft Picks — Career Points</h3>
-                <p class="dash-sub" id="cohort-card-sub">Only 4 final-overall picks since 1963 have ever reached 200 NHL points.</p>
-              </div>
-              <div class="seg-tabs seg-tabs-dark" id="cohort-mode-tabs" role="tablist">
-                <button type="button" class="seg-tab active" data-mode="finalpick">Final Picks</button>
-                <button type="button" class="seg-tab" data-mode="alltime">All-Time #210</button>
-                <button type="button" class="seg-tab" data-mode="1980s">1980s #210</button>
-              </div>
+        <div class="dash-card dash-card-dark">
+          <div class="dash-head">
+            <div>
+              <h3 id="cohort-card-title">All-Time NHL Final Draft Picks — Career Points</h3>
+              <p class="dash-sub" id="cohort-card-sub">Only 4 final-overall picks since 1963 have ever reached 200 NHL points.</p>
             </div>
-            <div id="chart-cohort" class="echart-box echart-md"></div>
-          </div>
-
-          <div class="dash-card dash-card-dark">
-            <div class="dash-head">
-              <div>
-                <h3>All-Time Final Pick Leaderboard</h3>
-                <p class="dash-sub">Every notable final-overall selection in NHL Draft history (1963–Present).</p>
-              </div>
-            </div>
-            <div class="table-scroll">
-              <table class="sr-table sr-table-dark">
-                <thead>
-                  <tr>
-                    <th class="num">Rk</th>
-                    <th>Player</th>
-                    <th>Draft</th>
-                    <th class="num">GP</th>
-                    <th class="num">PTS</th>
-                    <th class="notes-col">Context</th>
-                  </tr>
-                </thead>
-                <tbody id="mr-irrelevant-tbody"></tbody>
-              </table>
+            <div class="seg-tabs seg-tabs-dark" id="cohort-mode-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="finalpick">Final Picks</button>
+              <button type="button" class="seg-tab" data-mode="alltime">All-Time #210</button>
+              <button type="button" class="seg-tab" data-mode="1980s">1980s #210</button>
             </div>
           </div>
+          <div id="chart-cohort" class="echart-box echart-lg"></div>
         </div>
       </div>
 
@@ -597,7 +512,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261213i"></script>
-  <script src="app.js?v=20261213i"></script>
+  <script src="data.js?v=20261213j"></script>
+  <script src="app.js?v=20261213j"></script>
 </body>
 </html>

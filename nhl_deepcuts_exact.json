@@ -1,0 +1,437 @@
+{
+  "byDay": [
+    {
+      "day": "Mon",
+      "gp": 19,
+      "g": 6,
+      "a": 5,
+      "pts": 11,
+      "shots": 19,
+      "ppg": 0.579,
+      "sPct": 31.6
+    },
+    {
+      "day": "Tue",
+      "gp": 45,
+      "g": 10,
+      "a": 21,
+      "pts": 31,
+      "shots": 58,
+      "ppg": 0.689,
+      "sPct": 17.2
+    },
+    {
+      "day": "Wed",
+      "gp": 59,
+      "g": 11,
+      "a": 23,
+      "pts": 34,
+      "shots": 63,
+      "ppg": 0.576,
+      "sPct": 17.5
+    },
+    {
+      "day": "Thu",
+      "gp": 69,
+      "g": 10,
+      "a": 24,
+      "pts": 34,
+      "shots": 77,
+      "ppg": 0.493,
+      "sPct": 13.0
+    },
+    {
+      "day": "Fri",
+      "gp": 33,
+      "g": 8,
+      "a": 15,
+      "pts": 23,
+      "shots": 39,
+      "ppg": 0.697,
+      "sPct": 20.5
+    },
+    {
+      "day": "Sat",
+      "gp": 107,
+      "g": 25,
+      "a": 34,
+      "pts": 59,
+      "shots": 147,
+      "ppg": 0.551,
+      "sPct": 17.0
+    },
+    {
+      "day": "Sun",
+      "gp": 53,
+      "g": 12,
+      "a": 18,
+      "pts": 30,
+      "shots": 81,
+      "ppg": 0.566,
+      "sPct": 14.8
+    }
+  ],
+  "byMonth": [
+    {
+      "month": "Oct",
+      "gp": 57,
+      "g": 11,
+      "a": 26,
+      "pts": 37,
+      "shots": 67,
+      "ppg": 0.649,
+      "sPct": 16.4
+    },
+    {
+      "month": "Nov",
+      "gp": 81,
+      "g": 19,
+      "a": 33,
+      "pts": 52,
+      "shots": 104,
+      "ppg": 0.642,
+      "sPct": 18.3
+    },
+    {
+      "month": "Dec",
+      "gp": 70,
+      "g": 14,
+      "a": 21,
+      "pts": 35,
+      "shots": 94,
+      "ppg": 0.5,
+      "sPct": 14.9
+    },
+    {
+      "month": "Jan",
+      "gp": 78,
+      "g": 11,
+      "a": 20,
+      "pts": 31,
+      "shots": 81,
+      "ppg": 0.397,
+      "sPct": 13.6
+    },
+    {
+      "month": "Feb",
+      "gp": 53,
+      "g": 17,
+      "a": 28,
+      "pts": 45,
+      "shots": 77,
+      "ppg": 0.849,
+      "sPct": 22.1
+    },
+    {
+      "month": "Mar",
+      "gp": 43,
+      "g": 10,
+      "a": 10,
+      "pts": 20,
+      "shots": 58,
+      "ppg": 0.465,
+      "sPct": 17.2
+    },
+    {
+      "month": "Apr",
+      "gp": 3,
+      "g": 0,
+      "a": 2,
+      "pts": 2,
+      "shots": 3,
+      "ppg": 0.667,
+      "sPct": 0.0
+    }
+  ],
+  "topOpponents": [
+    {
+      "opp": "NYR",
+      "gp": 22,
+      "g": 10,
+      "a": 8,
+      "pts": 18,
+      "shots": 36,
+      "ppg": 0.818,
+      "sPct": 27.8
+    },
+    {
+      "opp": "VAN",
+      "gp": 19,
+      "g": 7,
+      "a": 8,
+      "pts": 15,
+      "shots": 27,
+      "ppg": 0.789,
+      "sPct": 25.9
+    },
+    {
+      "opp": "CGY",
+      "gp": 21,
+      "g": 6,
+      "a": 9,
+      "pts": 15,
+      "shots": 22,
+      "ppg": 0.714,
+      "sPct": 27.3
+    },
+    {
+      "opp": "QUE",
+      "gp": 20,
+      "g": 4,
+      "a": 11,
+      "pts": 15,
+      "shots": 28,
+      "ppg": 0.75,
+      "sPct": 14.3
+    },
+    {
+      "opp": "NJD",
+      "gp": 16,
+      "g": 7,
+      "a": 6,
+      "pts": 13,
+      "shots": 31,
+      "ppg": 0.812,
+      "sPct": 22.6
+    },
+    {
+      "opp": "HFD",
+      "gp": 26,
+      "g": 4,
+      "a": 9,
+      "pts": 13,
+      "shots": 36,
+      "ppg": 0.5,
+      "sPct": 11.1
+    },
+    {
+      "opp": "TOR",
+      "gp": 15,
+      "g": 5,
+      "a": 7,
+      "pts": 12,
+      "shots": 18,
+      "ppg": 0.8,
+      "sPct": 27.8
+    },
+    {
+      "opp": "PIT",
+      "gp": 16,
+      "g": 5,
+      "a": 7,
+      "pts": 12,
+      "shots": 25,
+      "ppg": 0.75,
+      "sPct": 20.0
+    },
+    {
+      "opp": "WSH",
+      "gp": 28,
+      "g": 4,
+      "a": 8,
+      "pts": 12,
+      "shots": 36,
+      "ppg": 0.429,
+      "sPct": 11.1
+    },
+    {
+      "opp": "BUF",
+      "gp": 23,
+      "g": 2,
+      "a": 10,
+      "pts": 12,
+      "shots": 28,
+      "ppg": 0.522,
+      "sPct": 7.1
+    }
+  ],
+  "topLinemates": [
+    {
+      "name": "D. Shedden",
+      "shared": 29,
+      "brickAssisted": 9,
+      "assistedBrick": 11,
+      "bothAssisted": 9
+    },
+    {
+      "name": "M. Bullard",
+      "shared": 26,
+      "brickAssisted": 16,
+      "assistedBrick": 5,
+      "bothAssisted": 5
+    },
+    {
+      "name": "R. Bourque",
+      "shared": 25,
+      "brickAssisted": 4,
+      "assistedBrick": 13,
+      "bothAssisted": 8
+    },
+    {
+      "name": "G. Galley",
+      "shared": 18,
+      "brickAssisted": 8,
+      "assistedBrick": 3,
+      "bothAssisted": 7
+    },
+    {
+      "name": "M. Taylor",
+      "shared": 15,
+      "brickAssisted": 2,
+      "assistedBrick": 8,
+      "bothAssisted": 5
+    },
+    {
+      "name": "G. Wesley",
+      "shared": 14,
+      "brickAssisted": 5,
+      "assistedBrick": 7,
+      "bothAssisted": 2
+    },
+    {
+      "name": "C. Neely",
+      "shared": 14,
+      "brickAssisted": 5,
+      "assistedBrick": 3,
+      "bothAssisted": 6
+    },
+    {
+      "name": "V. Ruzicka",
+      "shared": 13,
+      "brickAssisted": 6,
+      "assistedBrick": 3,
+      "bothAssisted": 4
+    },
+    {
+      "name": "K. Linseman",
+      "shared": 13,
+      "brickAssisted": 4,
+      "assistedBrick": 5,
+      "bothAssisted": 4
+    },
+    {
+      "name": "C. Janney",
+      "shared": 11,
+      "brickAssisted": 6,
+      "assistedBrick": 3,
+      "bothAssisted": 2
+    },
+    {
+      "name": "C. Loiselle",
+      "shared": 10,
+      "brickAssisted": 6,
+      "assistedBrick": 2,
+      "bothAssisted": 2
+    },
+    {
+      "name": "S. Leach",
+      "shared": 10,
+      "brickAssisted": 6,
+      "assistedBrick": 2,
+      "bothAssisted": 2
+    },
+    {
+      "name": "B. Carpenter",
+      "shared": 10,
+      "brickAssisted": 5,
+      "assistedBrick": 2,
+      "bothAssisted": 3
+    },
+    {
+      "name": "R. Sweeney",
+      "shared": 9,
+      "brickAssisted": 3,
+      "assistedBrick": 5,
+      "bothAssisted": 1
+    },
+    {
+      "name": "D. Brown",
+      "shared": 8,
+      "brickAssisted": 3,
+      "assistedBrick": 3,
+      "bothAssisted": 2
+    }
+  ],
+  "topGoalies": [
+    {
+      "name": "K. McLean",
+      "goals": 5,
+      "games": 3
+    },
+    {
+      "name": "J. Vanbiesbrouck",
+      "goals": 4,
+      "games": 4
+    },
+    {
+      "name": "S. Weeks",
+      "goals": 4,
+      "games": 2
+    },
+    {
+      "name": "C. Terreri",
+      "goals": 4,
+      "games": 2
+    },
+    {
+      "name": "B. Smith",
+      "goals": 3,
+      "games": 3
+    },
+    {
+      "name": "D. Edwards",
+      "goals": 3,
+      "games": 2
+    },
+    {
+      "name": "G. Hanlon",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "R. Low",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "B. Froese",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "K. Hrudey",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "G. Fuhr",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "R. Mason",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "R. Hextall",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "K. Wregget",
+      "goals": 2,
+      "games": 2
+    },
+    {
+      "name": "T. Barrasso",
+      "goals": 2,
+      "games": 2
+    }
+  ],
+  "goalieAudit": {
+    "verifiedGoals": 70,
+    "multiGoalieGamesGoals": 12,
+    "totalGoals": 82
+  }
+}

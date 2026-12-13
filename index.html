@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 94.9th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261213p" />
+  <link rel="stylesheet" href="styles.css?v=20261213q" />
 </head>
 <body>
 
@@ -239,6 +239,50 @@
             </div>
           </div>
           <div id="chart-aging" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Most Productive NHL Linemates (Shared Goals)</h3>
+              <p class="dash-sub">Doug Shedden (29), Mike Bullard (26, 16 Brickley assists), and Hall of Famer Ray Bourque (25, 13 assists to Brickley).</p>
+            </div>
+          </div>
+          <div id="chart-linemates" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>NHL Goalies Torched Most (Single-Goalie Verified)</h3>
+              <p class="dash-sub">5 goals in 3 games vs. Kirk McLean, plus Hall of Famers Billy Smith (3), Grant Fuhr (2), and Tom Barrasso (2).</p>
+            </div>
+          </div>
+          <div id="chart-goalies" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Favorite NHL Opponents to Torch</h3>
+              <p class="dash-sub">Led by the NY Rangers (18 PTS in 22 GP, 27.8% S%) plus revenge production vs. New Jersey (0.812 P/GP) and Pittsburgh (0.750).</p>
+            </div>
+          </div>
+          <div id="chart-opponents" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="pl-cal-title">NHL Scoring Rate by Day of the Week</h3>
+              <p class="dash-sub" id="pl-cal-sub">Friday was Brickley's #1 best NHL day (0.697 P/GP, 20.5% S%), and on Mondays he shot 31.6%.</p>
+            </div>
+            <div class="seg-tabs" id="pl-cal-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="day">By Day</button>
+              <button type="button" class="seg-tab" data-mode="month">By Month</button>
+            </div>
+          </div>
+          <div id="chart-pl-cal" class="echart-box echart-md"></div>
         </div>
       </div>
 
@@ -551,7 +595,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261213p"></script>
-  <script src="app.js?v=20261213p"></script>
+  <script src="data.js?v=20261213q"></script>
+  <script src="app.js?v=20261213q"></script>
 </body>
 </html>

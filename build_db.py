@@ -969,6 +969,7 @@ def main():
         ],
         "travelSummary": travel_summary,
         "bruinsBroadcastSplits": json.loads((BASE_DIR / "bruins_broadcast_splits.json").read_text(encoding="utf-8")),
+        "playingDeepCuts": json.loads((BASE_DIR / "nhl_deepcuts_exact.json").read_text(encoding="utf-8")),
         "shootingAccuracy": {
             "cohortN": 1635,
             "minShots": 400,

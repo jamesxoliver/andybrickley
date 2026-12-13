@@ -6,6 +6,7 @@
     accuracyMode: "bellcurve", // 'bellcurve' | 'seasons' | 'splits'
     cohortMode: "finalpick", // 'finalpick' | 'alltime' | '1980s'
     bcCalMode: "day", // 'day' | 'month'
+    plCalMode: "day", // 'day' | 'month'
     view: "playing",
     search: "",
     competition: "ALL",
@@ -980,6 +981,161 @@
     }, true);
   }
 
+  function renderPlayingDeepCutsCharts() {
+    const dc = CAREER_DATA.playingDeepCuts;
+    if (!dc) return;
+
+    // 1. Most Productive NHL Linemates (Stacked Shared Goals)
+    const cLm = getChart("chart-linemates");
+    if (cLm) {
+      const fullNames = {
+        "D. Shedden": "Doug Shedden", "M. Bullard": "Mike Bullard", "R. Bourque": "Ray Bourque (HOF)",
+        "G. Galley": "Garry Galley", "M. Taylor": "Mark Taylor", "G. Wesley": "Glen Wesley",
+        "C. Neely": "Cam Neely (HOF)", "V. Ruzicka": "Vladimir Ruzicka", "K. Linseman": "Ken Linseman",
+        "C. Janney": "Craig Janney",
+      };
+      const top = dc.topLinemates.slice(0, 10).reverse();
+      cLm.setOption({
+        animationDuration: 550,
+        grid: { left: 132, right: 24, top: 30, bottom: 24 },
+        legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 10 } },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = top[p[0].dataIndex];
+            return `<div style="font-weight:700;">${fullNames[d.name] || d.name} (${d.shared} shared goals)</div>
+                    <div>Brickley assisted teammate: <strong>${d.brickAssisted}</strong></div>
+                    <div>Teammate assisted Brickley: <strong>${d.assistedBrick}</strong></div>
+                    <div style="color:${T.muted};">Both assisted on same goal: ${d.bothAssisted}</div>`;
+          },
+        },
+        xAxis: { type: "value", splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
+        yAxis: { type: "category", data: top.map((d) => fullNames[d.name] || d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 500 } },
+        series: [
+          { name: "Brickley Assisted", type: "bar", stack: "s", barWidth: 16, data: top.map((d) => d.brickAssisted), itemStyle: { color: T.gold } },
+          { name: "Assisted Brickley", type: "bar", stack: "s", barWidth: 16, data: top.map((d) => d.assistedBrick), itemStyle: { color: T.ink } },
+          { name: "Both Assisted", type: "bar", stack: "s", barWidth: 16, data: top.map((d) => d.bothAssisted), itemStyle: { color: "#94a3b8", borderRadius: [0, 4, 4, 0] } },
+        ],
+      }, true);
+    }
+
+    // 2. Goalies Torched Most
+    const cGl = getChart("chart-goalies");
+    if (cGl) {
+      const gNames = {
+        "K. McLean": "Kirk McLean", "J. Vanbiesbrouck": "John Vanbiesbrouck", "S. Weeks": "Steve Weeks",
+        "C. Terreri": "Chris Terreri", "B. Smith": "Billy Smith (HOF)", "D. Edwards": "Don Edwards",
+        "G. Fuhr": "Grant Fuhr (HOF)", "T. Barrasso": "Tom Barrasso (HOF)", "R. Hextall": "Ron Hextall",
+        "K. Hrudey": "Kelly Hrudey",
+      };
+      const pick = dc.topGoalies.filter((g) => gNames[g.name]).slice(0, 10).reverse();
+      cGl.setOption({
+        animationDuration: 550,
+        grid: { left: 138, right: 44, top: 14, bottom: 24 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const g = pick[p[0].dataIndex];
+            return `<div style="font-weight:700;">${gNames[g.name] || g.name}</div>
+                    <div><strong>${g.goals} NHL goals</strong> across ${g.games} single-goalie games</div>`;
+          },
+        },
+        xAxis: { type: "value", max: 6, minInterval: 1, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
+        yAxis: { type: "category", data: pick.map((g) => gNames[g.name] || g.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 500 } },
+        series: [{
+          type: "bar",
+          barWidth: 16,
+          data: pick.map((g) => ({
+            value: g.goals,
+            itemStyle: { color: g.goals >= 4 ? T.gold : (gNames[g.name] || "").includes("HOF") ? T.ink : "#64748b", borderRadius: [0, 5, 5, 0] },
+          })),
+          label: { show: true, position: "right", formatter: "{c} G", color: T.ink, fontSize: 10.5, fontWeight: 700 },
+        }],
+      }, true);
+    }
+
+    // 3. Favorite NHL Opponents to Torch
+    const cOpp = getChart("chart-opponents");
+    if (cOpp) {
+      const oNames = {
+        NYR: "NY Rangers", VAN: "Vancouver", CGY: "Calgary", QUE: "Quebec Nordiques",
+        NJD: "New Jersey", HFD: "Hartford Whalers", TOR: "Toronto", PIT: "Pittsburgh",
+        WSH: "Washington", BUF: "Buffalo",
+      };
+      const top = dc.topOpponents.slice(0, 10).reverse();
+      cOpp.setOption({
+        animationDuration: 550,
+        grid: { left: 120, right: 56, top: 14, bottom: 24 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = top[p[0].dataIndex];
+            return `<div style="font-weight:700;">vs. ${oNames[d.opp] || d.opp} (${d.gp} GP)</div>
+                    <div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A · ${d.ppg.toFixed(3)} P/GP)</div>
+                    <div style="color:${T.muted};">Shooting %: <strong>${d.sPct.toFixed(1)}%</strong> (${d.g}G / ${d.shots} SOG)</div>`;
+          },
+        },
+        xAxis: { type: "value", max: 20, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
+        yAxis: { type: "category", data: top.map((d) => `${oNames[d.opp] || d.opp}`), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 500 } },
+        series: [{
+          type: "bar",
+          barWidth: 16,
+          data: top.map((d) => ({
+            value: d.pts,
+            itemStyle: { color: d.ppg >= 0.80 ? T.gold : d.ppg >= 0.70 ? T.ink : "#64748b", borderRadius: [0, 5, 5, 0] },
+          })),
+          label: { show: true, position: "right", formatter: "{c} PTS", color: T.ink, fontSize: 10.5, fontWeight: 700 },
+        }],
+      }, true);
+    }
+
+    // 4. Playing Scoring by Day of Week / By Month
+    const cPlCal = getChart("chart-pl-cal");
+    if (cPlCal) {
+      const isDay = state.plCalMode === "day";
+      const rows = isDay ? dc.byDay : dc.byMonth.filter((m) => m.gp >= 10);
+      const tEl = document.getElementById("pl-cal-title");
+      const sEl = document.getElementById("pl-cal-sub");
+      if (tEl) tEl.textContent = isDay ? "NHL Scoring Rate by Day of the Week" : "NHL Scoring Rate by Month (Mr. February)";
+      if (sEl) sEl.textContent = isDay
+        ? "Friday was Brickley's #1 best NHL day (0.697 P/GP, 20.5% S%), and on Mondays he shot 31.6%."
+        : "In February, Brickley surged to 0.849 P/GP and 22.1% S% (45 PTS in 53 GP), more than double January (0.397).";
+
+      cPlCal.setOption({
+        animationDuration: 500,
+        grid: { left: 42, right: 16, top: 28, bottom: 30 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = rows[p[0].dataIndex];
+            return `<div style="font-weight:700;">${isDay ? d.day : d.month} (${d.gp} GP)</div>
+                    <div><strong>${d.ppg.toFixed(3)} P/GP</strong> (${d.g}G, ${d.a}A, ${d.pts} PTS)</div>
+                    <div style="color:${T.muted};">Shooting %: <strong>${d.sPct.toFixed(1)}%</strong></div>`;
+          },
+        },
+        xAxis: { type: "category", data: rows.map((d) => (isDay ? d.day : d.month)), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },
+        yAxis: { type: "value", max: isDay ? 0.80 : 0.95, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
+        series: [{
+          type: "bar",
+          barWidth: "54%",
+          data: rows.map((d) => {
+            const isPeak = (isDay && (d.day === "Fri" || d.day === "Tue")) || (!isDay && d.month === "Feb");
+            return { value: d.ppg, itemStyle: { color: isPeak ? T.gold : T.ink, borderRadius: [6, 6, 0, 0] } };
+          }),
+          label: { show: true, position: "top", formatter: (p) => p.value.toFixed(3), fontSize: 10.5, fontWeight: 700, color: T.ink },
+        }],
+      }, true);
+    }
+  }
+
   function renderBroadcastSplitsCharts() {
     const sp = CAREER_DATA.bruinsBroadcastSplits;
     if (!sp) return;
@@ -1340,6 +1496,7 @@
       renderShootingChart();
       renderSweaterChart();
       renderAgingChart();
+      renderPlayingDeepCutsCharts();
     } else {
       renderHeatmapChart();
       renderBruinsTimeline();
@@ -1675,6 +1832,18 @@
         btn.classList.add("active");
         state.bcCalMode = btn.dataset.mode;
         renderBroadcastSplitsCharts();
+      });
+    }
+
+    const plCalTabs = document.getElementById("pl-cal-tabs");
+    if (plCalTabs) {
+      plCalTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        plCalTabs.querySelectorAll(".seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.plCalMode = btn.dataset.mode;
+        renderPlayingDeepCutsCharts();
       });
     }
 

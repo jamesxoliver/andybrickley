@@ -29,24 +29,24 @@
       const allTotals = sumPlaying(CAREER_DATA.playingRecords);
       const minorPo = sumPlaying(CAREER_DATA.playingRecords.filter((r) => r.tier === "Minor Pro" && r.competition === "Playoffs"));
       k = [
-        { label: "NHL Games Played", value: 385, sub: "+17 Playoff GP · 5 Franchises" },
-        { label: "NHL Career Points", value: 222, sub: "82G · 140A · 179.9 Era-Adj" },
-        { label: "All-Levels Points", value: allTotals.pts, sub: `${allTotals.gp} GP · ${(allTotals.pts / allTotals.gp).toFixed(3)} P/GP` },
-        { label: "All-Time #210 Rank", value: "#3 PTS", sub: "Behind Only Taylor & Zetterberg" },
+        { label: "NHL Games", value: "385", sub: "+17 Playoff GP · 5 Teams" },
+        { label: "NHL Points", value: "222", sub: "82G · 140A · 16.94% S%" },
+        { label: "All-Levels PTS", value: allTotals.pts.toLocaleString(), sub: `${allTotals.gp} GP · ${(allTotals.pts / allTotals.gp).toFixed(3)} P/GP` },
+        { label: "All-Time #210", value: "#3", sub: "Behind Taylor & Zetterberg" },
         { label: "Peak 82-GP Pace", value: "96.3", sub: "1991–92 BOS (27 PTS / 23 GP)" },
-        { label: "Minor-Pro Playoffs", value: `${minorPo.pts} PTS`, sub: `${minorPo.gp} GP · 2× Turner Cup` },
+        { label: "Pro Playoffs", value: `${minorPo.pts}`, sub: `${minorPo.gp} GP · 2× Turner Cup` },
       ];
     } else if (state.careerMode === "broadcast") {
       titleEl.textContent = "CAREER SUMMARY — BROADCAST (1996–2026)";
       const bb = CAREER_DATA.splits.allBruinsBooth;
       const je = CAREER_DATA.partnerSplits.find((p) => p.eraGroup.includes("Jack Edwards"));
       k = [
-        { label: "Booth Seasons", value: "30", sub: "1 Radio · 29 TV (WBZ/UPN/NESN)" },
-        { label: "Est. Games Called", value: `${CAREER_DATA.splits.estBroadcastGames.toLocaleString()}+`, sub: `${Math.round(CAREER_DATA.splits.estBroadcastHours).toLocaleString()} Est. On-Air Hrs` },
-        { label: "Bruins Booth PTS%", value: `.${Math.round(bb.ptsPct * 1000)}`, sub: `${bb.w}-${bb.l}-${bb.t}T-${bb.otl}OTL (29 yrs)` },
-        { label: "Edwards Era PTS%", value: `.${Math.round(je.ptsPct * 1000)}`, sub: `${je.w}-${je.l}-${je.otl} · 19 Seasons` },
-        { label: "Playoff Runs", value: bb.playoffAppearances, sub: "2011 Cup · 3 Finals · 3 Pres. Trophies" },
-        { label: "Bruins History Share", value: `~${CAREER_DATA.splits.bruinsHistoryPct}%`, sub: "Played + Called Since 1924" },
+        { label: "Booth Seasons", value: "30", sub: "1 Radio · 29 TV (NESN)" },
+        { label: "Games Called", value: `${CAREER_DATA.splits.estBroadcastGames.toLocaleString()}+`, sub: `~${Math.round(CAREER_DATA.splits.estBroadcastHours).toLocaleString()} On-Air Hrs` },
+        { label: "Booth PTS%", value: `.${Math.round(bb.ptsPct * 1000)}`, sub: `${bb.w}-${bb.l}-${bb.t}T-${bb.otl}OTL` },
+        { label: "Edwards Era", value: `.${Math.round(je.ptsPct * 1000)}`, sub: `${je.w}-${je.l}-${je.otl} · 19 Yrs` },
+        { label: "Playoff Runs", value: `${bb.playoffAppearances}`, sub: "'11 Cup · 3 Finals · 3 Pres." },
+        { label: "Bruins History", value: `~${CAREER_DATA.splits.bruinsHistoryPct}%`, sub: "Played + Called Since 1924" },
       ];
     } else {
       titleEl.textContent = "CAREER SUMMARY — FULL ARCHIVE (1974–2026)";

@@ -329,6 +329,28 @@ a:hover {
   margin-right: 4px;
 }
 
+.hero-raw-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.hero-raw-link .arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.hero-raw-link:hover {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.hero-raw-link:hover .arrow {
+  transform: translateX(3px);
+}
+
 /* Live Interactive Stripe Hero Preview Window */
 .hero-window {
   background: var(--white);

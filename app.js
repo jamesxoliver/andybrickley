@@ -239,11 +239,13 @@
         const bh = (b.count / maxY) * innerH;
         const isGoldBin = b.bin >= 17;
         return `
-          <rect x="${(x1 + 1).toFixed(1)}" y="${(padT + innerH - bh).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2"
-            fill="${isGoldBin ? "rgba(255, 184, 28, 0.24)" : "rgba(29, 61, 99, 0.08)"}"
+          <rect class="chart-item" x="${(x1 + 1).toFixed(1)}" y="${(padT + innerH - bh).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3"
+            fill="${isGoldBin ? "rgba(255, 184, 28, 0.28)" : "rgba(0, 113, 227, 0.11)"}"
+            data-cx="${(x1 + bw / 2).toFixed(1)}"
             data-tip-title="${b.bin}.0% – ${b.bin}.9% Shooting Accuracy"
             data-tip-body="${b.count} NHL forwards (≥400 SOG) · Top ${topShare}% of all-time forwards" />
-          <rect x="${x1.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${innerH}" fill="transparent"
+          <rect x="${x1.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${innerH}" fill="transparent" style="cursor:pointer"
+            data-cx="${(x1 + bw / 2).toFixed(1)}"
             data-tip-title="${b.bin}.0% – ${b.bin}.9% Shooting Accuracy"
             data-tip-body="${b.count} NHL forwards (≥400 SOG) · Top ${topShare}% of all-time forwards" />`;
       }).join("");
@@ -283,7 +285,8 @@
           <!-- Smooth bell curve shaded areas -->
           <path d="${areaLeft}" fill="url(#owidBlueGrad)" pointer-events="none" />
           <path d="${areaRight}" fill="url(#owidGoldGrad)" pointer-events="none" />
-          <path d="${fullCurve}" fill="none" stroke="#1d3d63" stroke-width="2.5" stroke-linejoin="round" pointer-events="none" />
+          <path d="${fullCurve}" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linejoin="round" pointer-events="none" />
+          <line class="crosshair-line" x1="${bx.toFixed(1)}" y1="${padT}" x2="${bx.toFixed(1)}" y2="${baseY}" stroke="#0071e3" stroke-width="1.4" stroke-dasharray="3,3" />
 
           <!-- Benchmark vertical reference lines -->
           ${refs.map((r) => {
@@ -382,16 +385,51 @@
       </svg>`;
   }
 
-  // Global Live OWID Floating Tooltip Engine (Desktop Hover + Mobile Tap)
+  // Global Live Apple/Stripe Floating Tooltip & Hover-Focus Engine (Desktop Hover + Mobile Tap)
   function bindOwidTooltips() {
     const tip = document.getElementById("owid-tooltip");
     if (!tip) return;
+
+    function hydrateSvgTitles(root) {
+      (root || document).querySelectorAll(".svg-wrap svg title").forEach((titleNode) => {
+        const parent = titleNode.parentNode;
+        if (!parent || !parent.classList) return;
+        const raw = titleNode.textContent || "";
+        const parts = raw.split(":");
+        if (parts.length > 1) {
+          parent.dataset.tipTitle = parts[0].trim();
+          parent.dataset.tipBody = parts.slice(1).join(":").trim();
+        } else {
+          parent.dataset.tipBody = raw.trim();
+        }
+        parent.classList.add("chart-item");
+        titleNode.remove();
+      });
+    }
+    hydrateSvgTitles(document);
+    // Re-hydrate whenever tabs re-render SVG charts
+    const mo = new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) hydrateSvgTitles(n); })));
+    document.querySelectorAll(".svg-wrap").forEach((w) => mo.observe(w, { childList: true, subtree: true }));
+
+    let activeSvg = null;
+    let activeNode = null;
+
+    function clearFocus() {
+      if (activeSvg) {
+        activeSvg.classList.remove("is-hovering");
+        const ch = activeSvg.querySelector(".crosshair-line");
+        if (ch) ch.classList.remove("visible");
+      }
+      if (activeNode) activeNode.classList.remove("is-active");
+      activeSvg = null;
+      activeNode = null;
+    }
 
     function getTipData(el) {
       let node = el;
       while (node && node.tagName && node.tagName.toLowerCase() !== "svg") {
         if (node.dataset && (node.dataset.tipTitle || node.dataset.tipBody)) {
-          return { title: node.dataset.tipTitle || "", body: node.dataset.tipBody || "" };
+          return { node, svg: node.closest("svg"), title: node.dataset.tipTitle || "", body: node.dataset.tipBody || "" };
         }
         const titleNode = node.querySelector && node.querySelector(":scope > title");
         if (titleNode && titleNode.textContent) {
@@ -403,11 +441,35 @@
             node.dataset.tipTitle = parts[0].trim();
             node.dataset.tipBody = parts.slice(1).join(":").trim();
           }
-          return { title: node.dataset.tipTitle || "", body: node.dataset.tipBody || "" };
+          if (!node.classList.contains("chart-item")) node.classList.add("chart-item");
+          return { node, svg: node.closest("svg"), title: node.dataset.tipTitle || "", body: node.dataset.tipBody || "" };
         }
         node = node.parentNode;
       }
       return null;
+    }
+
+    function applyFocus(data) {
+      if (activeNode && activeNode !== data.node) activeNode.classList.remove("is-active");
+      if (activeSvg && activeSvg !== data.svg) {
+        activeSvg.classList.remove("is-hovering");
+        const oldCh = activeSvg.querySelector(".crosshair-line");
+        if (oldCh) oldCh.classList.remove("visible");
+      }
+      activeSvg = data.svg;
+      activeNode = data.node;
+      if (activeSvg) {
+        activeSvg.classList.add("is-hovering");
+        if (activeNode && activeNode.classList.contains("chart-item")) {
+          activeNode.classList.add("is-active");
+        }
+        const ch = activeSvg.querySelector(".crosshair-line");
+        if (ch && data.node && data.node.dataset && data.node.dataset.cx) {
+          ch.setAttribute("x1", data.node.dataset.cx);
+          ch.setAttribute("x2", data.node.dataset.cx);
+          ch.classList.add("visible");
+        }
+      }
     }
 
     function positionTip(clientX, clientY) {
@@ -427,8 +489,10 @@
       const data = getTipData(e.target);
       if (!data) {
         tip.classList.remove("visible");
+        clearFocus();
         return;
       }
+      applyFocus(data);
       tip.innerHTML = `${data.title ? `<div class="owid-tip-title">${data.title}</div>` : ""}<div class="owid-tip-body">${data.body}</div>`;
       tip.classList.add("visible");
       positionTip(e.clientX, e.clientY);
@@ -438,8 +502,10 @@
       const data = getTipData(e.target);
       if (!data) {
         tip.classList.remove("visible");
+        clearFocus();
         return;
       }
+      applyFocus(data);
       tip.innerHTML = `${data.title ? `<div class="owid-tip-title">${data.title}</div>` : ""}<div class="owid-tip-body">${data.body}</div>`;
       tip.classList.add("visible");
       positionTip(e.clientX, e.clientY);
@@ -557,7 +623,7 @@
             return `
               ${isBrick ? `<rect x="4" y="${y + 1}" width="${w - 8}" height="${rowH - 2}" rx="4" fill="${C.goldRow}" />` : ""}
               <text x="${padL - 10}" y="${y + 14.5}" text-anchor="end" fill="${isBrick || isBeers ? C.ink : C.muted}" font-family="${C.font}" font-size="10.5" font-weight="${weight}">${d.year} ${d.player}</text>
-              <rect x="${padL}" y="${y + 5}" width="${bw}" height="12" rx="3" fill="${fill}" />
+              <rect class="chart-item" x="${padL}" y="${y + 5}" width="${bw}" height="12" rx="4" fill="${fill}" data-tip-title="${d.year} #210 · ${d.player}" data-tip-body="${d.nhlGp} NHL GP (${d.team}) · ${d.note || "1980s #210 draft cohort"}" />
               <text x="${padL + bw + 7}" y="${y + 14.5}" fill="${isBrick || isBeers ? C.ink : C.muted}" font-family="${C.font}" font-size="10" font-weight="${weight}">${d.nhlGp} GP${isBrick ? " (NESN)" : isBeers ? " (98.5)" : ""}</text>`;
           })
           .join("")}
@@ -671,7 +737,7 @@
         ${bars
           .map((b, i) => {
             const x = positions[i], barH = (b.val / maxVal) * (innerH - 8), y = h - padB - barH;
-            return `<rect x="${x - 26}" y="${y}" width="52" height="${barH}" rx="4" fill="${b.color}" />
+            return `<rect class="chart-item" x="${x - 26}" y="${y}" width="52" height="${barH}" rx="6" fill="${b.color}" data-tip-title="${b.label} (${b.sub})" data-tip-body="${b.val.toFixed(3)} points per game" />
                     <text x="${x}" y="${y - 6}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="700">${b.val.toFixed(3)}</text>
                     <text x="${x}" y="${h - 20}" text-anchor="middle" fill="${C.ink}" font-family="${C.font}" font-size="10" font-weight="600">${b.label}</text>
                     <text x="${x}" y="${h - 7}" text-anchor="middle" fill="${C.muted}" font-family="${C.font}" font-size="9">${b.sub}</text>`;
@@ -734,7 +800,7 @@
             return `${isJE ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
                     <text x="${padL - 10}" y="${y + 17}" text-anchor="end" fill="${isJE ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isJE ? "700" : "600"}">${d.eraGroup}</text>
                     <text x="${padL - 10}" y="${y + 30}" text-anchor="end" fill="${C.muted}" font-family="${C.font}" font-size="9.5">${rec} (${d.seasons} yrs)</text>
-                    <rect x="${padL}" y="${y + 11}" width="${bw}" height="18" rx="3" fill="${isJE ? C.goldFill : C.blue}" />
+                    <rect class="chart-item" x="${padL}" y="${y + 11}" width="${bw}" height="18" rx="5" fill="${isJE ? C.goldFill : C.blue}" data-tip-title="${d.eraGroup}" data-tip-body="${rec} (${d.ptsPct.toFixed(3)} PTS%) across ${d.seasons} seasons · ${d.playoffSeasons} playoff runs" />
                     <text x="${padL + bw + 7}" y="${y + 24}" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="700">${d.ptsPct.toFixed(3)}</text>`;
           })
           .join("")}
@@ -809,7 +875,7 @@
               <rect x="8" y="${y + 7}" width="42" height="22" rx="4" fill="${s.color}" />
               <text x="29" y="${y + 21.5}" text-anchor="middle" fill="${isBos || s.color === C.lightBar ? C.ink : "#ffffff"}" font-family="${C.font}" font-size="10" font-weight="700">${s.num}</text>
               <text x="58" y="${y + 21.5}" fill="${isBos ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isBos ? "700" : "500"}">${s.team}</text>
-              <rect x="${padL}" y="${y + 10}" width="${bw}" height="16" rx="3" fill="${s.color}" />
+              <rect class="chart-item" x="${padL}" y="${y + 10}" width="${bw}" height="16" rx="5" fill="${s.color}" data-tip-title="${s.num} · ${s.team}" data-tip-body="${s.pts} NHL PTS in ${s.gp} GP (${pct}% of career NHL scoring)" />
               <text x="${padL + bw + 7}" y="${y + 21.5}" fill="${isBos ? C.ink : C.subInk}" font-family="${C.font}" font-size="10" font-weight="${isBos ? "700" : "600"}">${s.pts} PTS (${pct}%)</text>`;
           })
           .join("")}
@@ -844,7 +910,7 @@
               ${isBos ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
               <text x="${padL - 10}" y="${y + 16}" text-anchor="end" fill="${i >= 2 ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${i >= 2 ? "700" : "500"}">${b.label}</text>
               <text x="${padL - 10}" y="${y + 29}" text-anchor="end" fill="${C.muted}" font-family="${C.font}" font-size="9">${b.sub}</text>
-              <rect x="${padL}" y="${y + 10}" width="${bw}" height="18" rx="3" fill="${b.color}" />
+              <rect class="chart-item" x="${padL}" y="${y + 10}" width="${bw}" height="18" rx="5" fill="${b.color}" data-tip-title="${b.label}" data-tip-body="${b.val.toFixed(2)} PTS/PIM (${b.sub})" />
               <text x="${padL + bw + 7}" y="${y + 22.5}" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="700">${b.val.toFixed(2)}</text>`;
           })
           .join("")}
@@ -880,7 +946,7 @@
               ${isBrick ? `<rect x="4" y="${y + 2}" width="${w - 8}" height="${rowH - 4}" rx="4" fill="${C.goldRow}" />` : ""}
               <text x="${padL - 10}" y="${y + 15.5}" text-anchor="end" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="10.5" font-weight="${isBrick ? "700" : "600"}">${b.label}</text>
               <text x="${padL - 10}" y="${y + 28}" text-anchor="end" fill="${C.muted}" font-family="${C.font}" font-size="9">${b.sub}</text>
-              <rect x="${padL}" y="${y + 9}" width="${bw}" height="18" rx="3" fill="${b.color}" />
+              <rect class="chart-item" x="${padL}" y="${y + 9}" width="${bw}" height="18" rx="5" fill="${b.color}" data-tip-title="${b.label} · ${b.val.toFixed(2)}% S%" data-tip-body="${b.sub}" />
               <text x="${padL + bw + 7}" y="${y + 21.5}" fill="${isBrick ? C.ink : C.subInk}" font-family="${C.font}" font-size="11" font-weight="${isBrick ? "700" : "600"}">${b.val.toFixed(2)}%</text>`;
           })
           .join("")}
@@ -1202,7 +1268,7 @@
             const inside = barW > 340;
             const textFill = inside ? (t.darkText ? C.ink : "#ffffff") : C.subInk;
             return `<text x="${padL - 10}" y="${y + 21}" text-anchor="end" fill="${C.ink}" font-family="${C.font}" font-size="11" font-weight="600">${t.label}</text>
-                    <rect x="${x1}" y="${y + 6}" width="${barW}" height="21" rx="4" fill="${t.color}" />
+                    <rect class="chart-item" x="${x1}" y="${y + 6}" width="${barW}" height="21" rx="6" fill="${t.color}" data-tip-title="${t.label} (${t.start}–${t.end})" data-tip-body="${t.text}" />
                     <text x="${inside ? x1 + 10 : x2 + 10}" y="${y + 20}" fill="${textFill}" font-family="${C.font}" font-size="10.5" font-weight="${inside && t.darkText ? "700" : "500"}">${t.text}</text>`;
           })
           .join("")}

@@ -509,14 +509,28 @@ h3 {
   display: block;
 }
 
-.svg-wrap svg rect,
-.svg-wrap svg circle {
-  transition: opacity 0.15s ease;
+.svg-wrap svg .chart-item {
+  cursor: pointer;
+  transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
 }
 
-.svg-wrap svg rect:hover,
-.svg-wrap svg circle:hover {
-  opacity: 0.85;
+.svg-wrap svg.is-hovering .chart-item {
+  opacity: 0.32;
+}
+
+.svg-wrap svg.is-hovering .chart-item.is-active {
+  opacity: 1;
+  filter: brightness(1.03);
+}
+
+.svg-wrap svg .crosshair-line {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.svg-wrap svg.is-hovering .crosshair-line.visible {
+  opacity: 1;
 }
 
 .chart-foot,

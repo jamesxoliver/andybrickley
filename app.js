@@ -91,7 +91,7 @@
     const items =
       state.careerMode === "playing"
         ? [
-            { label: "NHL Shooting Percentile", val: "94.9th", note: "16.94% S% (#83 of 1,635 forwards)" },
+            { label: "NHL Shooting Percentile", val: "95th", note: "17% S% (#83 of 1,635 forwards)" },
             { label: "NHL Career Points", val: "222", note: "385 GP · 82G · 140A (+17 PO GP)" },
             { label: "All-Levels Career Points", val: allTotals.pts.toLocaleString(), note: `${allTotals.gp} GP · ${(allTotals.pts / allTotals.gp).toFixed(3)} P/GP` },
             { label: "Peak 82-Game Pace", val: "96.3", note: "1991–92 BOS (27 PTS in 23 GP)" },
@@ -136,7 +136,7 @@
         lbl.textContent = "NHL Playing Career · Season-by-Season Points";
         rk.textContent = "Career NHL Points (385 GP)";
         rv.textContent = "222";
-        rb.textContent = "82G · 140A · 16.94% S%";
+        rb.textContent = "82G · 140A · 17% S%";
         foot.textContent = "Scrub any NHL season from 1982–83 to 1993–94 · Source: Official NHL Stats API";
       };
       defaultState();
@@ -290,11 +290,11 @@
 
     if (state.accuracyMode === "bellcurve") {
       titleEl.textContent = "All-Time NHL Forward Shooting Percentage Distribution";
-      subEl.textContent = "Real 1%-bin histogram and smoothed bell curve across all 1,635 NHL forwards (≥400 SOG). Gold right tail marks the top 5.1%.";
+      subEl.textContent = "Real 1%-bin histogram and smoothed bell curve across all 1,635 NHL forwards (≥400 SOG). Gold right tail marks the top 5%.";
 
       let cum = 0;
       const topShare = acc.bins.map((b) => {
-        const t = (100 - (cum / acc.cohortN) * 100).toFixed(1);
+        const t = Math.round(100 - (cum / acc.cohortN) * 100);
         cum += b.count;
         return t;
       });
@@ -360,23 +360,23 @@
                 {
                   xAxis: "12%",
                   lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
-                  label: { formatter: "Median 11.95%", color: T.muted, fontSize: 10.5, fontWeight: 600, position: "insideEndTop" },
+                  label: { formatter: "Median 12%", color: T.muted, fontSize: 10.5, fontWeight: 600, position: "insideEndTop" },
                 },
                 {
                   xAxis: "13%",
                   lineStyle: { color: "#64748b", width: 1, type: "dotted" },
-                  label: { formatter: "Ovechkin 12.9%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
+                  label: { formatter: "Ovechkin 13%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
                 },
                 {
                   xAxis: "15%",
                   lineStyle: { color: "#64748b", width: 1, type: "dotted" },
-                  label: { formatter: "Hull 15.2%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
+                  label: { formatter: "Hull 15%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
                 },
                 {
                   xAxis: "17%",
                   lineStyle: { color: T.amber, width: 2.2, type: "solid" },
                   label: {
-                    formatter: "Andy Brickley · 16.94%\n94.9th %ile (Top 5.1%)",
+                    formatter: "Andy Brickley · 17%\n95th %ile (Top 5%)",
                     color: T.ink,
                     backgroundColor: "rgba(255, 184, 28, 0.22)",
                     borderColor: T.gold,
@@ -391,7 +391,7 @@
                 {
                   xAxis: "18%",
                   lineStyle: { color: T.blue, width: 1.2, type: "dotted" },
-                  label: { formatter: "Gretzky 17.57%", color: T.blue, fontSize: 10.5, fontWeight: 600, position: "insideMiddleTop" },
+                  label: { formatter: "Gretzky 18%", color: T.blue, fontSize: 10.5, fontWeight: 600, position: "insideMiddleTop" },
                 },
               ],
             },
@@ -403,7 +403,7 @@
 
     if (state.accuracyMode === "seasons") {
       titleEl.textContent = "Season-by-Season NHL Shooting Accuracy (1982–1993)";
-      subEl.textContent = "Three 20%+ seasons in Bruins Gold, peaking at 35.71% (10 goals on 28 shots) with Boston in 1991–92.";
+      subEl.textContent = "Three 20%+ seasons in Bruins Gold, peaking at 36% (10 goals on 28 shots) with Boston in 1991–92.";
 
       chart.setOption({
         animationDuration: 550,
@@ -415,7 +415,7 @@
           formatter: (params) => {
             const r = acc.bySeason[params[0].dataIndex];
             return `<div style="font-weight:700;margin-bottom:3px;">${r.season} · ${r.team}</div>
-                    <div><strong>${r.sPct.toFixed(2)}%</strong> Shooting Percentage</div>
+                    <div><strong>${Math.round(r.sPct)}%</strong> Shooting Percentage</div>
                     <div style="color:${T.muted};margin-top:2px;">${r.g} goals on ${r.shots} shots in ${r.gp} GP</div>`;
           },
         },
@@ -443,12 +443,12 @@
                 borderRadius: [6, 6, 0, 0],
               },
             })),
-            label: { show: true, position: "top", formatter: "{c}%", fontSize: 11, fontWeight: 700, color: T.ink },
+            label: { show: true, position: "top", formatter: (p) => `${Math.round(p.value)}%`, fontSize: 11, fontWeight: 700, color: T.ink },
             markLine: {
               symbol: "none",
               silent: true,
               lineStyle: { color: T.blue, width: 1.4, type: "dashed" },
-              label: { formatter: "NHL Median 11.95%", color: T.blue, fontWeight: 600, fontSize: 11, position: "insideEndTop" },
+              label: { formatter: "NHL Median 12%", color: T.blue, fontWeight: 600, fontSize: 11, position: "insideEndTop" },
               data: [{ yAxis: 11.95 }],
             },
           },
@@ -459,7 +459,7 @@
 
     // Mode 3: By Franchise & Home vs. Road
     titleEl.textContent = "Shooting Accuracy by NHL Franchise & Home vs. Road";
-    subEl.textContent = "Even sharper away from home (17.98% Road S% vs. 16.02% Home S%) and above 16% for PIT, BOS, and NJD.";
+    subEl.textContent = "Even sharper away from home (18% Road S% vs. 16% Home S%) and above 16% for PIT, BOS, and NJD.";
     const splits = [
       { name: "All-Time NHL Median", val: 11.95, sub: "1,635 forwards (≥400 SOG)", color: "#cbd5e1" },
       { name: "NHL Home Games", val: 16.02, sub: "41G / 256 SOG (191 GP · 101 PTS)", color: T.blue },
@@ -477,7 +477,7 @@
         axisPointer: { type: "shadow" },
         formatter: (p) => {
           const s = splits[p[0].dataIndex];
-          return `<div style="font-weight:700;">${s.name}</div><div><strong>${s.val.toFixed(2)}%</strong> S%</div><div style="color:${T.muted};">${s.sub}</div>`;
+          return `<div style="font-weight:700;">${s.name}</div><div><strong>${Math.round(s.val)}%</strong> S%</div><div style="color:${T.muted};">${s.sub}</div>`;
         },
       },
       xAxis: {
@@ -498,7 +498,7 @@
           type: "bar",
           barWidth: 20,
           data: splits.map((s) => ({ value: s.val, itemStyle: { color: s.color, borderRadius: [0, 6, 6, 0] } })),
-          label: { show: true, position: "right", formatter: "{c}%", fontSize: 11.5, fontWeight: 700, color: T.ink },
+          label: { show: true, position: "right", formatter: (p) => `${Math.round(p.value)}%`, fontSize: 11.5, fontWeight: 700, color: T.ink },
         },
       ],
     }, true);
@@ -825,7 +825,7 @@
       { label: "Alex Ovechkin", sub: "Career NHL S%", val: 12.9, color: T.blue },
       { label: "Sidney Crosby", sub: "Career NHL S%", val: 14.6, color: T.blue },
       { label: "Brett Hull", sub: "Career NHL S%", val: 15.2, color: T.blue },
-      { label: "Andy Brickley", sub: "82 G / 484 SOG (94.9th %ile)", val: 16.94, color: T.gold },
+      { label: "Andy Brickley", sub: "82 G / 484 SOG (95th %ile)", val: 16.94, color: T.gold },
       { label: "Wayne Gretzky", sub: "894 G / 5,088 SOG", val: 17.57, color: T.ink },
     ];
     chart.setOption({
@@ -837,7 +837,7 @@
         axisPointer: { type: "shadow" },
         formatter: (p) => {
           const b = bars[p[0].dataIndex];
-          return `<div style="font-weight:700;">${b.label}</div><div><strong>${b.val.toFixed(2)}%</strong> Career S%</div><div style="color:${T.muted};">${b.sub}</div>`;
+          return `<div style="font-weight:700;">${b.label}</div><div><strong>${Math.round(b.val)}%</strong> Career S%</div><div style="color:${T.muted};">${b.sub}</div>`;
         },
       },
       xAxis: { type: "value", max: 20, axisLabel: { formatter: "{value}%", color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
@@ -846,7 +846,7 @@
         type: "bar",
         barWidth: 18,
         data: bars.map((b) => ({ value: b.val, itemStyle: { color: b.color, borderRadius: [0, 6, 6, 0] } })),
-        label: { show: true, position: "right", formatter: (p) => `${p.value.toFixed(2)}%`, color: T.ink, fontSize: 11, fontWeight: 700 },
+        label: { show: true, position: "right", formatter: (p) => `${Math.round(p.value)}%`, color: T.ink, fontSize: 11, fontWeight: 700 },
       }],
     }, true);
   }
@@ -870,7 +870,7 @@
         axisPointer: { type: "shadow" },
         formatter: (p) => {
           const s = sweaters[p[0].dataIndex];
-          return `<div style="font-weight:700;">${s.label}</div><div><strong>${s.pts} NHL PTS</strong> in ${s.gp} GP (${((s.pts / 222) * 100).toFixed(1)}% of career)</div>`;
+          return `<div style="font-weight:700;">${s.label}</div><div><strong>${s.pts} NHL PTS</strong> in ${s.gp} GP (${Math.round((s.pts / 222) * 100)}% of career)</div>`;
         },
       },
       xAxis: { type: "value", max: 125, axisLabel: { color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
@@ -1065,7 +1065,7 @@
             const d = top[p[0].dataIndex];
             return `<div style="font-weight:700;">vs. ${oNames[d.opp] || d.opp} (${d.gp} GP)</div>
                     <div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A · ${d.ppg.toFixed(3)} P/GP)</div>
-                    <div style="color:${T.muted};">Shooting %: <strong>${d.sPct.toFixed(1)}%</strong> (${d.g}G / ${d.shots} SOG)</div>`;
+                    <div style="color:${T.muted};">Shooting %: <strong>${Math.round(d.sPct)}%</strong> (${d.g}G / ${d.shots} SOG)</div>`;
           },
         },
         xAxis: { type: "value", max: 20, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
@@ -1091,8 +1091,8 @@
       const sEl = document.getElementById("pl-cal-sub");
       if (tEl) tEl.textContent = isDay ? "NHL Scoring Rate by Day of the Week" : "NHL Scoring Rate by Month (Mr. February)";
       if (sEl) sEl.textContent = isDay
-        ? "Friday was Brickley's #1 best NHL day (0.697 P/GP, 20.5% S%), and on Mondays he shot 31.6%."
-        : "In February, Brickley surged to 0.849 P/GP and 22.1% S% (45 PTS in 53 GP), more than double January (0.397).";
+        ? "Friday was Brickley's #1 best NHL day (0.697 P/GP, 21% S%), and on Mondays he shot 32%."
+        : "In February, Brickley surged to 0.849 P/GP and 22% S% (45 PTS in 53 GP), more than double January (0.397).";
 
       cPlCal.setOption({
         animationDuration: 500,
@@ -1105,7 +1105,7 @@
             const d = rows[p[0].dataIndex];
             return `<div style="font-weight:700;">${isDay ? d.day : d.month} (${d.gp} GP)</div>
                     <div><strong>${d.ppg.toFixed(3)} P/GP</strong> (${d.g}G, ${d.a}A, ${d.pts} PTS)</div>
-                    <div style="color:${T.muted};">Shooting %: <strong>${d.sPct.toFixed(1)}%</strong></div>`;
+                    <div style="color:${T.muted};">Shooting %: <strong>${Math.round(d.sPct)}%</strong></div>`;
           },
         },
         xAxis: { type: "category", data: rows.map((d) => (isDay ? d.day : d.month)), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },

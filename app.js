@@ -947,7 +947,7 @@
     const data = [...CAREER_DATA.bruinsBroadcasters].reverse();
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 130, right: 56, top: 14, bottom: 26 },
+      grid: { left: 196, right: 64, top: 14, bottom: 26 },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -957,16 +957,22 @@
           return `<div style="font-weight:700;">${d.name} (${d.years})</div><div><strong>${d.seasons} seasons</strong> · ${d.role}</div><div style="color:${T.muted};">${d.note}</div>`;
         },
       },
-      xAxis: { type: "value", max: 46, axisLabel: { formatter: "{value} yrs", color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
-      yAxis: { type: "category", data: data.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11 } },
+      xAxis: { type: "value", max: 48, axisLabel: { formatter: "{value} yrs", color: T.muted, fontSize: 11 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
+      yAxis: {
+        type: "category",
+        data: data.map((d) => `${d.name} (${d.role.includes("Color") ? "Color" : "PBP"})`),
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: T.ink, fontSize: 11.5, fontWeight: 600, fontFamily: T.font },
+      },
       series: [{
         type: "bar",
-        barWidth: 16,
+        barWidth: 20,
         data: data.map((d) => ({
           value: d.seasons,
-          itemStyle: { color: d.name === "Andy Brickley" ? T.gold : d.role.includes("TV") ? T.ink : T.blue, borderRadius: [0, 5, 5, 0] },
+          itemStyle: { color: d.name === "Andy Brickley" ? T.gold : d.role.includes("Color") ? T.ink : "#94a3b8", borderRadius: [0, 6, 6, 0] },
         })),
-        label: { show: true, position: "right", formatter: "{c} yrs", color: T.ink, fontSize: 10.5, fontWeight: 600 },
+        label: { show: true, position: "right", formatter: "{c} yrs", color: T.ink, fontSize: 11.5, fontWeight: 700 },
       }],
     }, true);
   }
@@ -1942,7 +1948,7 @@
     });
 
     const heroGrid = document.getElementById("hero-grid");
-    if (heroGrid) heroGrid.classList.toggle("hero-single", mode === "playing");
+    if (heroGrid) heroGrid.classList.add("hero-single");
 
     renderHeroKpis();
     if (mode === "playing") {

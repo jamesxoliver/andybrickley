@@ -510,69 +510,75 @@
   // 4. LEAD BROADCAST CHART: 30-Season Bruins Booth Calendar Heatmap
   function renderHeatmapChart() {
     const chart = getChart("chart-heatmap");
-    if (!chart) return;
+    const el = document.getElementById("chart-heatmap");
+    if (!chart || !el) return;
+    const isNarrow = el.clientWidth > 0 && el.clientWidth < 680;
+    const cols = isNarrow ? 5 : 10;
+    const rows = isNarrow ? 6 : 3;
+
     const map = new Map(CAREER_DATA.bruinsBoothRecord.map((r) => [r.startYear, r]));
     const data = [];
     for (let i = 0; i < 30; i++) {
       const yr = 1996 + i;
-      const col = i % 10;
-      const row = 2 - Math.floor(i / 10);
+      const col = i % cols;
+      const row = (rows - 1) - Math.floor(i / cols);
       if (yr === 2004) {
         data.push({
           value: [col, row, 0],
           shortYr: "'04–05",
-          badge: "LO",
+          badge: "",
+          ptsLabel: "Lockout",
           tip: "<strong>2004–05</strong><br/>NHL Lockout (Season Cancelled)",
-          itemStyle: { color: "#f1f5f9", borderColor: "#cbd5e1", borderWidth: 1, borderType: "dashed" },
-          labelColor: "#64748b",
+          itemStyle: { color: "#f1f5f9", borderColor: "#ffffff", borderWidth: 5, borderRadius: 10 },
+          label: { color: "#64748b" },
         });
         continue;
       }
       const r = map.get(yr);
       let code = r.madePlayoffs ? 2 : 1;
-      let badge = r.madePlayoffs ? "PO" : "-";
-      let bg = r.madePlayoffs ? "#0b0f17" : "#eef2f6";
+      let badge = "";
+      let bg = r.madePlayoffs ? "#0d131a" : "#eef2f6";
       let fg = r.madePlayoffs ? "#ffffff" : "#425263";
       if (r.season === "2010–11") { code = 5; badge = "CUP"; bg = T.gold; fg = T.ink; }
       else if (r.season === "2012–13" || r.season === "2018–19") { code = 4; badge = "SCF"; bg = "#fde68a"; fg = T.ink; }
       else if (r.season === "2013–14" || r.season === "2019–20" || r.season === "2022–23") { code = 3; badge = "PRES"; bg = "#dbeafe"; fg = "#0c4a6e"; }
 
       const rec = r.t > 0 ? `${r.w}-${r.l}-${r.t}T` : `${r.w}-${r.l}-${r.otl}`;
+      const ptsStr = r.ptsPct.toFixed(3).replace(/^0/, "");
       data.push({
         value: [col, row, code],
         shortYr: `'${String(yr).slice(2)}–${String(yr + 1).slice(2)}`,
         badge,
-        ptsPct: r.ptsPct.toFixed(3),
-        tip: `<div style="font-weight:700;">${r.season} · ${r.partner}</div><div><strong>${rec}</strong> (${r.pts} PTS · ${r.ptsPct.toFixed(3)})</div>${r.note ? `<div style="color:${T.amber};margin-top:2px;">${r.note}</div>` : ""}`,
-        itemStyle: { color: bg, borderRadius: 8, borderColor: "rgba(13,19,26,0.08)", borderWidth: 1 },
+        ptsLabel: badge ? `${badge} ${ptsStr}` : ptsStr,
+        tip: `<div style="font-weight:700;">${r.season} · ${r.partner}</div><div><strong>${rec}</strong> (${r.pts} PTS · ${ptsStr})</div>${r.note ? `<div style="color:${T.amber};margin-top:2px;">${r.note}</div>` : ""}`,
+        itemStyle: { color: bg, borderRadius: 10, borderColor: "#ffffff", borderWidth: 5 },
         label: { color: fg },
       });
     }
 
     chart.setOption({
-      animationDuration: 500,
-      grid: { left: 8, right: 8, top: 10, bottom: 10 },
+      animationDuration: 450,
+      grid: { left: 4, right: 4, top: 6, bottom: 6 },
       tooltip: {
         ...stripeTooltip(false),
         formatter: (p) => p.data.tip,
       },
-      xAxis: { type: "category", data: [0,1,2,3,4,5,6,7,8,9], show: false },
-      yAxis: { type: "category", data: ["2016–26", "2006–16", "1996–06"], show: false },
+      xAxis: { type: "category", data: Array.from({ length: cols }, (_, k) => k), show: false },
+      yAxis: { type: "category", data: Array.from({ length: rows }, (_, k) => k), show: false },
       series: [
         {
           type: "heatmap",
           data,
-          itemStyle: { borderWidth: 4, borderColor: "#ffffff", borderRadius: 8 },
           label: {
             show: true,
-            formatter: (p) => `${p.data.shortYr}  ${p.data.badge}\n${p.data.ptsPct || "Lockout"}`,
+            formatter: (p) => `${p.data.shortYr}\n${p.data.ptsLabel}`,
             fontFamily: T.font,
-            fontSize: 10.5,
+            fontSize: isNarrow ? 10.5 : 11,
             fontWeight: 600,
             lineHeight: 16,
           },
           emphasis: {
-            itemStyle: { shadowBlur: 14, shadowColor: "rgba(13, 19, 26, 0.22)" },
+            itemStyle: { shadowBlur: 12, shadowColor: "rgba(13, 19, 26, 0.22)" },
           },
         },
       ],

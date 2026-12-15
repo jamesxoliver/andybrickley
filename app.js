@@ -918,7 +918,7 @@
     const data = [...CAREER_DATA.partnerSplits].reverse();
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 164, right: 54, top: 14, bottom: 26 },
+      grid: { left: 12, right: 56, top: 26, bottom: 26, containLabel: true },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -929,18 +929,19 @@
           return `<div style="font-weight:700;">${d.eraGroup}</div><div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${rec})</div><div style="color:${T.muted};">${d.seasons} seasons · ${d.playoffSeasons} playoffs</div>`;
         },
       },
-      xAxis: { type: "value", max: 0.72, axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
+      xAxis: { type: "value", max: 0.75, axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
       yAxis: { type: "category", data: data.map((d) => d.eraGroup), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 500 } },
       series: [{
         type: "bar",
         barWidth: 22,
         data: data.map((d) => ({ value: d.ptsPct, itemStyle: { color: d.eraGroup.includes("Jack Edwards") ? T.gold : T.blue, borderRadius: [0, 6, 6, 0] } })),
-        label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11.5, fontWeight: 700 },
+        label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11.5, fontWeight: 700, backgroundColor: "#ffffff", padding: [1, 3] },
         markLine: {
           symbol: "none",
           silent: true,
+          z: 1,
           lineStyle: { color: T.ink, width: 1.4, type: "dashed" },
-          label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end" },
+          label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end", distance: 4 },
           data: [{ xAxis: 0.500 }],
         },
       }],
@@ -953,7 +954,7 @@
     const data = [...CAREER_DATA.bruinsBroadcasters].reverse();
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 196, right: 64, top: 14, bottom: 26 },
+      grid: { left: 12, right: 56, top: 14, bottom: 26, containLabel: true },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -963,7 +964,7 @@
           return `<div style="font-weight:700;">${d.name} (${d.years})</div><div><strong>${d.seasons} seasons</strong> · ${d.role}</div><div style="color:${T.muted};">${d.note}</div>`;
         },
       },
-      xAxis: { type: "value", max: 48, axisLabel: { formatter: "{value} yrs", color: T.muted, fontSize: 11 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
+      xAxis: { type: "value", max: 50, axisLabel: { formatter: "{value} yrs", color: T.muted, fontSize: 11 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
       yAxis: {
         type: "category",
         data: data.map((d) => `${d.name} (${d.role.includes("Color") ? "Color" : "PBP"})`),
@@ -1270,7 +1271,7 @@
       const sorted = [...sp.topRivals].sort((a, b) => a.ptsPct - b.ptsPct);
       cRiv.setOption({
         animationDuration: 550,
-        grid: { left: 162, right: 64, top: 18, bottom: 28 },
+        grid: { left: 12, right: 54, top: 26, bottom: 28, containLabel: true },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1295,7 +1296,7 @@
           data: sorted.map((d) => `${names[d.opp] || d.opp} (${d.gp})`),
           axisLine: { show: false },
           axisTick: { show: false },
-          axisLabel: { color: T.ink, fontSize: 11, fontWeight: 500 },
+          axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 500 },
         },
         series: [{
           type: "bar",
@@ -1307,12 +1308,13 @@
               borderRadius: [0, 5, 5, 0],
             },
           })),
-          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11, fontWeight: 700 },
+          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11, fontWeight: 700, backgroundColor: "#ffffff", padding: [1, 3] },
           markLine: {
             symbol: "none",
             silent: true,
+            z: 1,
             lineStyle: { color: T.ink, width: 1.4, type: "dashed" },
-            label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end" },
+            label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end", distance: 4 },
             data: [{ xAxis: 0.500 }],
           },
         }],
@@ -1335,11 +1337,11 @@
         subEl.textContent = "Dead-even .500 career record (174-174-37) swung from .430 when pointless to .595 with a point and .656 in multi-point games.";
         const r = sc.teamRecords;
         const rows = [
-          { label: "Held Pointless\n(222 GP)", val: r.whenPointless.ptsPct, rec: `${r.whenPointless.w}-${r.whenPointless.l}-${r.whenPointless.t}`, color: "#94a3b8" },
-          { label: "All NHL Games\n(385 GP)", val: r.allGames.ptsPct, rec: `${r.allGames.w}-${r.allGames.l}-${r.allGames.t}`, color: T.blue },
-          { label: "Scored a Goal\n(71 GP)", val: r.whenScoredGoal.ptsPct, rec: `${r.whenScoredGoal.w}-${r.whenScoredGoal.l}-${r.whenScoredGoal.t}`, color: T.ink },
-          { label: "Recorded a Point\n(163 GP)", val: r.whenRecordedPoint.ptsPct, rec: `${r.whenRecordedPoint.w}-${r.whenRecordedPoint.l}-${r.whenRecordedPoint.t}`, color: T.gold },
-          { label: "Multi-Point Game\n(45 GP)", val: r.whenMultiPoint.ptsPct, rec: `${r.whenMultiPoint.w}-${r.whenMultiPoint.l}-${r.whenMultiPoint.t}`, color: T.gold },
+          { label: "Pointless\n(222 GP)", val: r.whenPointless.ptsPct, rec: `${r.whenPointless.w}-${r.whenPointless.l}-${r.whenPointless.t}`, color: "#94a3b8" },
+          { label: "All Games\n(385 GP)", val: r.allGames.ptsPct, rec: `${r.allGames.w}-${r.allGames.l}-${r.allGames.t}`, color: T.blue },
+          { label: "Goal\n(71 GP)", val: r.whenScoredGoal.ptsPct, rec: `${r.whenScoredGoal.w}-${r.whenScoredGoal.l}-${r.whenScoredGoal.t}`, color: T.ink },
+          { label: "Point\n(163 GP)", val: r.whenRecordedPoint.ptsPct, rec: `${r.whenRecordedPoint.w}-${r.whenRecordedPoint.l}-${r.whenRecordedPoint.t}`, color: T.gold },
+          { label: "Multi-Pt\n(45 GP)", val: r.whenMultiPoint.ptsPct, rec: `${r.whenMultiPoint.w}-${r.whenMultiPoint.l}-${r.whenMultiPoint.t}`, color: T.gold },
         ];
         cSwing.setOption({
           animationDuration: 550,
@@ -1363,7 +1365,7 @@
           yAxis: {
             type: "value",
             min: 0.35,
-            max: 0.72,
+            max: 0.75,
             splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
             axisLabel: { color: T.muted, fontSize: 10.5, formatter: (v) => v.toFixed(2) },
           },
@@ -1549,7 +1551,7 @@
       const rows = [...sc.topVisitingVenuesByPpg.slice(0, 8)].reverse();
       cBarns.setOption({
         animationDuration: 550,
-        grid: { left: 168, right: 56, top: 12, bottom: 26 },
+        grid: { left: 12, right: 54, top: 12, bottom: 26, containLabel: true },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1561,7 +1563,7 @@
                     <div style="color:${T.muted};">Shooting %: <strong>${Math.round(d.sPct)}%</strong> · Record: ${d.w}-${d.l}-${d.t}</div>`;
           },
         },
-        xAxis: { type: "value", max: 1.45, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        xAxis: { type: "value", max: 1.5, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
         yAxis: { type: "category", data: rows.map((d) => d.venue), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 } },
         series: [{
           type: "bar",
@@ -1581,7 +1583,7 @@
       const rows = [...ex.iceToBoothBruins].reverse();
       cCross.setOption({
         animationDuration: 550,
-        grid: { left: 120, right: 56, top: 12, bottom: 26 },
+        grid: { left: 12, right: 56, top: 12, bottom: 26, containLabel: true },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1593,7 +1595,7 @@
                     <div style="color:${T.muted};">Bruins teammate (1988–92)</div>`;
           },
         },
-        xAxis: { type: "value", max: 580, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        xAxis: { type: "value", max: 600, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
         yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },
         series: [{
           type: "bar",
@@ -1623,7 +1625,7 @@
         const rows = [...lore.topBruinsGoals.slice(0, 10)].reverse();
         cSc.setOption({
           animationDuration: 550,
-          grid: { left: 124, right: 56, top: 10, bottom: 24 },
+          grid: { left: 12, right: 56, top: 10, bottom: 24, containLabel: true },
           tooltip: {
             ...stripeTooltip(false),
             trigger: "axis",
@@ -1635,7 +1637,7 @@
                       <div style="color:${T.muted};">${d.gwg} Game-Winning Goals</div>`;
             },
           },
-          xAxis: { type: "value", max: 480, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+          xAxis: { type: "value", max: 500, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
           yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },
           series: [{
             type: "bar",
@@ -1686,7 +1688,7 @@
       const rows = [...lore.coaches].sort((a, b) => a.ptsPct - b.ptsPct);
       cCoach.setOption({
         animationDuration: 550,
-        grid: { left: 126, right: 54, top: 10, bottom: 24 },
+        grid: { left: 12, right: 54, top: 26, bottom: 24, containLabel: true },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1699,7 +1701,7 @@
                     <div style="color:${T.muted};">${d.gp} Regular-Season Games</div>`;
           },
         },
-        xAxis: { type: "value", min: 0.3, max: 0.78, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        xAxis: { type: "value", min: 0.3, max: 0.8, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
         yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 } },
         series: [{
           type: "bar",
@@ -1708,12 +1710,13 @@
             value: d.ptsPct,
             itemStyle: { color: d.ptsPct >= 0.61 ? T.gold : d.ptsPct < 0.5 ? "#94a3b8" : T.ink, borderRadius: [0, 6, 6, 0] },
           })),
-          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 10.5, fontWeight: 700 },
+          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 10.5, fontWeight: 700, backgroundColor: "#ffffff", padding: [1, 3] },
           markLine: {
             symbol: "none",
             silent: true,
+            z: 1,
             lineStyle: { color: T.ink, width: 1.2, type: "dashed" },
-            label: { formatter: ".500", color: T.ink, fontSize: 10, fontWeight: 700, position: "end" },
+            label: { formatter: ".500", color: T.ink, fontSize: 10.5, fontWeight: 700, position: "end", distance: 4 },
             data: [{ xAxis: 0.500 }],
           },
         }],
@@ -1723,10 +1726,12 @@
     // 3. 16 Playoff Game 7s (Goal Differential Timeline)
     const cG7 = getChart("chart-bc-game7");
     if (cG7) {
+      const g7El = document.getElementById("chart-bc-game7");
+      const narrow = g7El && g7El.clientWidth > 0 && g7El.clientWidth < 680;
       const rows = lore.playoffGame7s.games;
       cG7.setOption({
         animationDuration: 550,
-        grid: { left: 42, right: 20, top: 28, bottom: 44 },
+        grid: { left: 40, right: 14, top: 28, bottom: 48 },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1741,10 +1746,10 @@
         },
         xAxis: {
           type: "category",
-          data: rows.map((d) => `${d.date.slice(0, 4)}\n${d.opp}`),
+          data: rows.map((d) => (narrow ? `'${d.date.slice(2, 4)}\n${d.opp}` : `${d.date.slice(0, 4)}\n${d.opp}`)),
           axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
           axisTick: { show: false },
-          axisLabel: { color: T.ink, fontSize: 10, fontWeight: 600, interval: 0 },
+          axisLabel: { color: T.ink, fontSize: narrow ? 8.5 : 10, fontWeight: 600, interval: narrow ? 1 : 0 },
         },
         yAxis: {
           type: "value",
@@ -1757,7 +1762,7 @@
         },
         series: [{
           type: "bar",
-          barWidth: "54%",
+          barWidth: "56%",
           data: rows.map((d) => {
             const diff = d.gf - d.ga;
             return {
@@ -1766,19 +1771,16 @@
                 color: d.win ? T.gold : "rgba(13, 19, 26, 0.25)",
                 borderRadius: diff >= 0 ? [5, 5, 0, 0] : [0, 0, 5, 5],
               },
+              label: {
+                show: !narrow,
+                position: diff >= 0 ? "top" : "bottom",
+                formatter: `${d.gf}-${d.ga}`,
+                fontSize: 9.5,
+                fontWeight: 700,
+                color: T.ink,
+              },
             };
           }),
-          label: {
-            show: true,
-            position: "top",
-            formatter: (p) => {
-              const d = rows[p.dataIndex];
-              return `${d.gf}-${d.ga}`;
-            },
-            fontSize: 10,
-            fontWeight: 700,
-            color: T.ink,
-          },
         }],
       }, true);
     }

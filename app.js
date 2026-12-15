@@ -7,6 +7,9 @@
     cohortMode: "finalpick", // 'finalpick' | 'alltime' | '1980s'
     bcCalMode: "day", // 'day' | 'month'
     plCalMode: "day", // 'day' | 'month'
+    winSwingMode: "swing", // 'swing' | 'clutch'
+    restRevMode: "rest", // 'rest' | 'revenge'
+    bcScorersMode: "goals", // 'goals' | 'goalies'
     view: "playing",
     search: "",
     competition: "ALL",
@@ -1305,6 +1308,470 @@
     }
   }
 
+  function renderPlayingSuperCutsCharts() {
+    const sc = CAREER_DATA.playingSuperCuts;
+    const ex = CAREER_DATA.playingExtras;
+    if (!sc || !ex) return;
+
+    // 1. Win% Swing & Clutch / Primary Assists
+    const cSwing = getChart("chart-win-swing");
+    if (cSwing) {
+      const titleEl = document.getElementById("win-swing-title");
+      const subEl = document.getElementById("win-swing-sub");
+      if (state.winSwingMode === "swing") {
+        titleEl.textContent = "Team Record Swing When Brickley Produced";
+        subEl.textContent = "Dead-even .500 career record (174-174-37) swung from .430 when pointless to .595 with a point and .656 in multi-point games.";
+        const r = sc.teamRecords;
+        const rows = [
+          { label: "Held Pointless\n(222 GP)", val: r.whenPointless.ptsPct, rec: `${r.whenPointless.w}-${r.whenPointless.l}-${r.whenPointless.t}`, color: "#94a3b8" },
+          { label: "All NHL Games\n(385 GP)", val: r.allGames.ptsPct, rec: `${r.allGames.w}-${r.allGames.l}-${r.allGames.t}`, color: T.blue },
+          { label: "Scored a Goal\n(71 GP)", val: r.whenScoredGoal.ptsPct, rec: `${r.whenScoredGoal.w}-${r.whenScoredGoal.l}-${r.whenScoredGoal.t}`, color: T.ink },
+          { label: "Recorded a Point\n(163 GP)", val: r.whenRecordedPoint.ptsPct, rec: `${r.whenRecordedPoint.w}-${r.whenRecordedPoint.l}-${r.whenRecordedPoint.t}`, color: T.gold },
+          { label: "Multi-Point Game\n(45 GP)", val: r.whenMultiPoint.ptsPct, rec: `${r.whenMultiPoint.w}-${r.whenMultiPoint.l}-${r.whenMultiPoint.t}`, color: T.gold },
+        ];
+        cSwing.setOption({
+          animationDuration: 550,
+          grid: { left: 42, right: 16, top: 28, bottom: 44 },
+          tooltip: {
+            ...stripeTooltip(false),
+            trigger: "axis",
+            axisPointer: { type: "shadow" },
+            formatter: (p) => {
+              const d = rows[p[0].dataIndex];
+              return `<div style="font-weight:700;">${d.label.replace("\n", " ")}</div><div><strong>${d.val.toFixed(3)} PTS%</strong> (${d.rec})</div>`;
+            },
+          },
+          xAxis: {
+            type: "category",
+            data: rows.map((d) => d.label),
+            axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
+            axisTick: { show: false },
+            axisLabel: { color: T.ink, fontSize: 10, fontWeight: 600 },
+          },
+          yAxis: {
+            type: "value",
+            min: 0.35,
+            max: 0.72,
+            splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+            axisLabel: { color: T.muted, fontSize: 10.5, formatter: (v) => v.toFixed(2) },
+          },
+          series: [{
+            type: "bar",
+            barWidth: "52%",
+            data: rows.map((d) => ({ value: d.val, itemStyle: { color: d.color, borderRadius: [6, 6, 0, 0] } })),
+            label: { show: true, position: "top", formatter: (p) => p.value.toFixed(3), fontSize: 11, fontWeight: 700, color: T.ink },
+            markLine: {
+              symbol: "none",
+              silent: true,
+              lineStyle: { color: T.ink, width: 1.2, type: "dashed" },
+              label: { formatter: ".500", color: T.ink, fontSize: 10, fontWeight: 700, position: "insideEndTop" },
+              data: [{ yAxis: 0.500 }],
+            },
+          }],
+        }, true);
+      } else {
+        titleEl.textContent = "Clutch Scoring & Primary Playmaking Profile";
+        subEl.textContent = "63% of his 140 assists were primary setups, the 3rd period was his top scoring period (78 PTS), and 80 of 82 goals beat a goalie (only 2 empty-netters).";
+        const p = sc.periods;
+        const rows = [
+          { label: "1st Period", g: p.P1.goals, a: p.P1.assists, pts: p.P1.pts },
+          { label: "2nd Period", g: p.P2.goals, a: p.P2.assists, pts: p.P2.pts },
+          { label: "3rd Period", g: p.P3.goals, a: p.P3.assists, pts: p.P3.pts },
+          { label: "Overtime", g: p.OT.goals, a: p.OT.assists, pts: p.OT.pts },
+        ];
+        cSwing.setOption({
+          animationDuration: 550,
+          grid: { left: 40, right: 16, top: 34, bottom: 32 },
+          legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 11 } },
+          tooltip: {
+            ...stripeTooltip(false),
+            trigger: "axis",
+            axisPointer: { type: "shadow" },
+            formatter: (pr) => {
+              const d = rows[pr[0].dataIndex];
+              return `<div style="font-weight:700;">${d.label}</div><div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A)</div>`;
+            },
+          },
+          xAxis: {
+            type: "category",
+            data: rows.map((d) => d.label),
+            axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
+            axisTick: { show: false },
+            axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 },
+          },
+          yAxis: {
+            type: "value",
+            max: 90,
+            splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+            axisLabel: { color: T.muted, fontSize: 10.5 },
+          },
+          series: [
+            { name: "Goals", type: "bar", stack: "tot", barWidth: "46%", data: rows.map((d) => d.g), itemStyle: { color: T.gold } },
+            {
+              name: "Assists",
+              type: "bar",
+              stack: "tot",
+              barWidth: "46%",
+              data: rows.map((d) => d.a),
+              itemStyle: { color: T.ink, borderRadius: [6, 6, 0, 0] },
+              label: { show: true, position: "top", formatter: (pr) => `${rows[pr.dataIndex].pts} PTS`, fontSize: 11, fontWeight: 700, color: T.ink },
+            },
+          ],
+        }, true);
+      }
+    }
+
+    // 2. Rest Splits (2-Days-Rest 31% S% Superpower) & Revenge Games
+    const cRest = getChart("chart-rest-revenge");
+    if (cRest) {
+      const titleEl = document.getElementById("rest-rev-title");
+      const subEl = document.getElementById("rest-rev-sub");
+      if (state.restRevMode === "rest") {
+        titleEl.textContent = "The 2-Days-Rest Superpower (31% Shooting)";
+        subEl.textContent = "On exactly 2 days rest (71 GP), Brickley erupted for 31 goals on 100 shots (31% S%, 0.775 P/GP), over 3x his back-to-back rate (9%).";
+        const rows = ex.restSplits;
+        cRest.setOption({
+          animationDuration: 550,
+          grid: { left: 42, right: 44, top: 34, bottom: 38 },
+          legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 11 } },
+          tooltip: {
+            ...stripeTooltip(false),
+            trigger: "axis",
+            formatter: (p) => {
+              const d = rows[p[0].dataIndex];
+              return `<div style="font-weight:700;">${d.label} (${d.gp} GP)</div>
+                      <div>Shooting %: <strong style="color:${T.amber};">${Math.round(d.sPct)}%</strong> (${d.g}G / ${d.shots} SOG)</div>
+                      <div>Scoring Rate: <strong>${d.ppg.toFixed(3)} P/GP</strong> (${d.pts} PTS)</div>`;
+            },
+          },
+          xAxis: {
+            type: "category",
+            data: rows.map((d) => d.label.replace(" (0 days)", "\n(0 days)")),
+            axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
+            axisTick: { show: false },
+            axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 },
+          },
+          yAxis: [
+            { type: "value", max: 36, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5, formatter: "{value}%" } },
+            { type: "value", max: 0.9, splitLine: { show: false }, axisLabel: { color: T.muted, fontSize: 10, formatter: (v) => v.toFixed(2) } },
+          ],
+          series: [
+            {
+              name: "Shooting %",
+              type: "bar",
+              barWidth: "48%",
+              data: rows.map((d) => ({
+                value: d.sPct,
+                itemStyle: { color: d.sPct >= 25 ? T.gold : "rgba(13, 19, 26, 0.22)", borderRadius: [6, 6, 0, 0] },
+              })),
+              label: { show: true, position: "top", formatter: (p) => `${Math.round(p.value)}%`, fontSize: 11, fontWeight: 700, color: T.ink },
+            },
+            {
+              name: "P/GP",
+              type: "line",
+              yAxisIndex: 1,
+              smooth: 0.25,
+              symbol: "circle",
+              symbolSize: 8,
+              data: rows.map((d) => d.ppg),
+              lineStyle: { color: T.ink, width: 2.2 },
+              itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
+            },
+          ],
+        }, true);
+      } else {
+        titleEl.textContent = "Revenge Games Against Former NHL Teams";
+        subEl.textContent = "Torched New Jersey (0.833 P/GP, 31% S%) and Pittsburgh (0.750 P/GP, 20% S%) after leaving both clubs.";
+        const rev = ex.revengeGames;
+        const rows = [
+          { label: "All Non-Revenge\n(342 GP)", ppg: rev.nonRevenge.ppg, sPct: rev.nonRevenge.sPct, pts: rev.nonRevenge.pts, gp: rev.nonRevenge.gp, color: "#94a3b8" },
+          ...rev.byTeam.map((t) => ({
+            label: `vs. ${t.team}\n(${t.gp} GP)`,
+            ppg: t.ppg,
+            sPct: t.sPct,
+            pts: t.pts,
+            gp: t.gp,
+            color: t.ppg >= 0.7 ? T.gold : T.blue,
+          })),
+        ];
+        cRest.setOption({
+          animationDuration: 550,
+          grid: { left: 42, right: 16, top: 28, bottom: 40 },
+          tooltip: {
+            ...stripeTooltip(false),
+            trigger: "axis",
+            axisPointer: { type: "shadow" },
+            formatter: (p) => {
+              const d = rows[p[0].dataIndex];
+              return `<div style="font-weight:700;">${d.label.replace("\n", " ")}</div>
+                      <div><strong>${d.ppg.toFixed(3)} P/GP</strong> (${d.pts} PTS in ${d.gp} GP)</div>
+                      <div style="color:${T.muted};">Shooting %: <strong>${Math.round(d.sPct)}%</strong></div>`;
+            },
+          },
+          xAxis: {
+            type: "category",
+            data: rows.map((d) => d.label),
+            axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
+            axisTick: { show: false },
+            axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 },
+          },
+          yAxis: {
+            type: "value",
+            max: 1.0,
+            splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+            axisLabel: { color: T.muted, fontSize: 10.5 },
+          },
+          series: [{
+            type: "bar",
+            barWidth: "50%",
+            data: rows.map((d) => ({ value: d.ppg, itemStyle: { color: d.color, borderRadius: [6, 6, 0, 0] } })),
+            label: { show: true, position: "top", formatter: (p) => p.value.toFixed(3), fontSize: 11, fontWeight: 700, color: T.ink },
+          }],
+        }, true);
+      }
+    }
+
+    // 3. Historic NHL Barns Owned (Visiting Arenas + Civic Arena)
+    const cBarns = getChart("chart-barns");
+    if (cBarns) {
+      const rows = [...sc.topVisitingVenuesByPpg.slice(0, 8)].reverse();
+      cBarns.setOption({
+        animationDuration: 550,
+        grid: { left: 168, right: 56, top: 12, bottom: 26 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = rows[p[0].dataIndex];
+            return `<div style="font-weight:700;">${d.venue} (${d.gp} GP)</div>
+                    <div><strong>${d.ppg.toFixed(3)} P/GP</strong> (${d.g}G, ${d.a}A, ${d.pts} PTS)</div>
+                    <div style="color:${T.muted};">Shooting %: <strong>${Math.round(d.sPct)}%</strong> · Record: ${d.w}-${d.l}-${d.t}</div>`;
+          },
+        },
+        xAxis: { type: "value", max: 1.45, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        yAxis: { type: "category", data: rows.map((d) => d.venue), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 } },
+        series: [{
+          type: "bar",
+          barWidth: 16,
+          data: rows.map((d) => ({
+            value: d.ppg,
+            itemStyle: { color: d.ppg >= 0.85 ? T.gold : T.ink, borderRadius: [0, 6, 6, 0] },
+          })),
+          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11, fontWeight: 700 },
+        }],
+      }, true);
+    }
+
+    // 4. Ice-to-Booth Crossover: Bruins Teammates Later Called on TV
+    const cCross = getChart("chart-crossover");
+    if (cCross) {
+      const rows = [...ex.iceToBoothBruins].reverse();
+      cCross.setOption({
+        animationDuration: 550,
+        grid: { left: 120, right: 56, top: 12, bottom: 26 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = rows[p[0].dataIndex];
+            return `<div style="font-weight:700;">${d.name}</div>
+                    <div>Called by Brick on TV: <strong>${d.gpCalledByBrick} GP</strong> (${d.ptsCalledByBrick} PTS)</div>
+                    <div style="color:${T.muted};">Bruins teammate (1988–92)</div>`;
+          },
+        },
+        xAxis: { type: "value", max: 580, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },
+        series: [{
+          type: "bar",
+          barWidth: 15,
+          data: rows.map((d) => ({
+            value: d.gpCalledByBrick,
+            itemStyle: { color: ["Don Sweeney", "Glen Murray", "Ray Bourque"].includes(d.name) ? T.gold : T.ink, borderRadius: [0, 6, 6, 0] },
+          })),
+          label: { show: true, position: "right", formatter: "{c} GP", color: T.ink, fontSize: 11, fontWeight: 700 },
+        }],
+      }, true);
+    }
+  }
+
+  function renderBroadcastLoreCharts() {
+    const lore = CAREER_DATA.broadcastLore;
+    if (!lore) return;
+
+    // 1. Most-Witnessed Bruins Scorers / Goalies
+    const cSc = getChart("chart-bc-scorers");
+    if (cSc) {
+      const titleEl = document.getElementById("bc-scorers-title");
+      const subEl = document.getElementById("bc-scorers-sub");
+      if (state.bcScorersMode === "goals") {
+        titleEl.textContent = "Most-Witnessed Bruins Goal Scorers (1996–2026)";
+        subEl.textContent = "Patrice Bergeron (427G), Brad Marchand (422G), and David Pastrnak (420G) headline the Brickley booth era.";
+        const rows = [...lore.topBruinsGoals.slice(0, 10)].reverse();
+        cSc.setOption({
+          animationDuration: 550,
+          grid: { left: 124, right: 56, top: 10, bottom: 24 },
+          tooltip: {
+            ...stripeTooltip(false),
+            trigger: "axis",
+            axisPointer: { type: "shadow" },
+            formatter: (p) => {
+              const d = rows[p[0].dataIndex];
+              return `<div style="font-weight:700;">${d.name} (${d.gp} GP)</div>
+                      <div><strong>${d.g} Goals</strong> · ${d.a}A · ${d.pts} PTS</div>
+                      <div style="color:${T.muted};">${d.gwg} Game-Winning Goals</div>`;
+            },
+          },
+          xAxis: { type: "value", max: 480, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+          yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },
+          series: [{
+            type: "bar",
+            barWidth: 15,
+            data: rows.map((d) => ({
+              value: d.g,
+              itemStyle: { color: d.g >= 400 ? T.gold : T.ink, borderRadius: [0, 6, 6, 0] },
+            })),
+            label: { show: true, position: "right", formatter: "{c} G", color: T.ink, fontSize: 11, fontWeight: 700 },
+          }],
+        }, true);
+      } else {
+        titleEl.textContent = "Most-Witnessed Bruins Goalies by Wins (1996–2026)";
+        subEl.textContent = "Tuukka Rask (308W, 52 SO) and Tim Thomas (196W, 2011 Conn Smythe) lead Brickley's 30 seasons in the booth.";
+        const rows = [...lore.topBruinsGoalies].reverse();
+        cSc.setOption({
+          animationDuration: 550,
+          grid: { left: 124, right: 56, top: 10, bottom: 24 },
+          tooltip: {
+            ...stripeTooltip(false),
+            trigger: "axis",
+            axisPointer: { type: "shadow" },
+            formatter: (p) => {
+              const d = rows[p[0].dataIndex];
+              return `<div style="font-weight:700;">${d.name} (${d.gp} GP)</div>
+                      <div><strong>${d.w} Wins</strong> (${d.so} Shutouts)</div>
+                      <div style="color:${T.muted};">${d.svPct}% SV% · ${d.gaa} GAA</div>`;
+            },
+          },
+          xAxis: { type: "value", max: 350, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+          yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 } },
+          series: [{
+            type: "bar",
+            barWidth: 16,
+            data: rows.map((d) => ({
+              value: d.w,
+              itemStyle: { color: d.w >= 190 ? T.gold : T.ink, borderRadius: [0, 6, 6, 0] },
+            })),
+            label: { show: true, position: "right", formatter: "{c} W", color: T.ink, fontSize: 11, fontWeight: 700 },
+          }],
+        }, true);
+      }
+    }
+
+    // 2. 12 Bruins Head Coaches Covered (1996-2026)
+    const cCoach = getChart("chart-bc-coaches");
+    if (cCoach) {
+      const rows = [...lore.coaches].sort((a, b) => a.ptsPct - b.ptsPct);
+      cCoach.setOption({
+        animationDuration: 550,
+        grid: { left: 126, right: 54, top: 10, bottom: 24 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = rows[p[0].dataIndex];
+            const rec = d.t > 0 ? `${d.w}-${d.l}-${d.t}T-${d.otl}OTL` : `${d.w}-${d.l}-${d.otl}`;
+            return `<div style="font-weight:700;">${d.name} (${d.years})</div>
+                    <div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${rec})</div>
+                    <div style="color:${T.muted};">${d.gp} Regular-Season Games</div>`;
+          },
+        },
+        xAxis: { type: "value", min: 0.3, max: 0.78, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 } },
+        series: [{
+          type: "bar",
+          barWidth: 14,
+          data: rows.map((d) => ({
+            value: d.ptsPct,
+            itemStyle: { color: d.ptsPct >= 0.61 ? T.gold : d.ptsPct < 0.5 ? "#94a3b8" : T.ink, borderRadius: [0, 6, 6, 0] },
+          })),
+          label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 10.5, fontWeight: 700 },
+          markLine: {
+            symbol: "none",
+            silent: true,
+            lineStyle: { color: T.ink, width: 1.2, type: "dashed" },
+            label: { formatter: ".500", color: T.ink, fontSize: 10, fontWeight: 700, position: "end" },
+            data: [{ xAxis: 0.500 }],
+          },
+        }],
+      }, true);
+    }
+
+    // 3. 16 Playoff Game 7s (Goal Differential Timeline)
+    const cG7 = getChart("chart-bc-game7");
+    if (cG7) {
+      const rows = lore.playoffGame7s.games;
+      cG7.setOption({
+        animationDuration: 550,
+        grid: { left: 42, right: 20, top: 28, bottom: 44 },
+        tooltip: {
+          ...stripeTooltip(false),
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter: (p) => {
+            const d = rows[p[0].dataIndex];
+            const res = d.win ? "WIN" : "LOSS";
+            const loc = d.homeRoad === "H" ? "Home" : "Road";
+            return `<div style="font-weight:700;">${d.season} Game 7 vs. ${d.opp} (${loc})</div>
+                    <div><strong style="color:${d.win ? T.amber : T.ink};">${res} ${d.gf}-${d.ga}</strong> · ${d.date}</div>`;
+          },
+        },
+        xAxis: {
+          type: "category",
+          data: rows.map((d) => `${d.date.slice(0, 4)}\n${d.opp}`),
+          axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
+          axisTick: { show: false },
+          axisLabel: { color: T.ink, fontSize: 10, fontWeight: 600, interval: 0 },
+        },
+        yAxis: {
+          type: "value",
+          min: -6,
+          max: 5,
+          name: "Goal Diff",
+          nameTextStyle: { color: T.muted, fontSize: 10.5 },
+          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+          axisLabel: { color: T.muted, fontSize: 10.5, formatter: (v) => (v > 0 ? `+${v}` : `${v}`) },
+        },
+        series: [{
+          type: "bar",
+          barWidth: "54%",
+          data: rows.map((d) => {
+            const diff = d.gf - d.ga;
+            return {
+              value: diff,
+              itemStyle: {
+                color: d.win ? T.gold : "rgba(13, 19, 26, 0.25)",
+                borderRadius: diff >= 0 ? [5, 5, 0, 0] : [0, 0, 5, 5],
+              },
+            };
+          }),
+          label: {
+            show: true,
+            position: "top",
+            formatter: (p) => {
+              const d = rows[p.dataIndex];
+              return `${d.gf}-${d.ga}`;
+            },
+            fontSize: 10,
+            fontWeight: 700,
+            color: T.ink,
+          },
+        }],
+      }, true);
+    }
+  }
+
   function renderExtraCharts() {
     // Splits
     const cSplits = getChart("chart-splits");
@@ -1484,12 +1951,14 @@
       renderSweaterChart();
       renderAgingChart();
       renderPlayingDeepCutsCharts();
+      renderPlayingSuperCutsCharts();
     } else {
       renderHeatmapChart();
       renderBruinsTimeline();
       renderPartnerChart();
       renderLongevityChart();
       renderBroadcastSplitsCharts();
+      renderBroadcastLoreCharts();
     }
     renderExtraCharts();
     renderWorkbench();
@@ -1831,6 +2300,42 @@
         btn.classList.add("active");
         state.plCalMode = btn.dataset.mode;
         renderPlayingDeepCutsCharts();
+      });
+    }
+
+    const winSwingTabs = document.getElementById("win-swing-tabs");
+    if (winSwingTabs) {
+      winSwingTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        winSwingTabs.querySelectorAll(".seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.winSwingMode = btn.dataset.mode;
+        renderPlayingSuperCutsCharts();
+      });
+    }
+
+    const restRevTabs = document.getElementById("rest-rev-tabs");
+    if (restRevTabs) {
+      restRevTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        restRevTabs.querySelectorAll(".seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.restRevMode = btn.dataset.mode;
+        renderPlayingSuperCutsCharts();
+      });
+    }
+
+    const bcScorersTabs = document.getElementById("bc-scorers-tabs");
+    if (bcScorersTabs) {
+      bcScorersTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        bcScorersTabs.querySelectorAll(".seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.bcScorersMode = btn.dataset.mode;
+        renderBroadcastLoreCharts();
       });
     }
 

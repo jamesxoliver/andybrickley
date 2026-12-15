@@ -1,0 +1,258 @@
+{
+  "revengeGames": {
+    "overall": {
+      "gp": 43,
+      "g": 12,
+      "a": 14,
+      "pts": 26,
+      "shots": 68,
+      "ppg": 0.605,
+      "pace82": 49.6,
+      "sPct": 18
+    },
+    "nonRevenge": {
+      "gp": 342,
+      "g": 70,
+      "a": 126,
+      "pts": 196,
+      "shots": 416,
+      "ppg": 0.573,
+      "pace82": 47.0,
+      "sPct": 17
+    },
+    "byTeam": [
+      {
+        "team": "PIT",
+        "gp": 16,
+        "g": 5,
+        "a": 7,
+        "pts": 12,
+        "shots": 25,
+        "ppg": 0.75,
+        "pace82": 61.5,
+        "sPct": 20
+      },
+      {
+        "team": "PHI",
+        "gp": 21,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "shots": 30,
+        "ppg": 0.429,
+        "pace82": 35.1,
+        "sPct": 10
+      },
+      {
+        "team": "NJD",
+        "gp": 6,
+        "g": 4,
+        "a": 1,
+        "pts": 5,
+        "shots": 13,
+        "ppg": 0.833,
+        "pace82": 68.3,
+        "sPct": 31
+      }
+    ]
+  },
+  "restSplits": [
+    {
+      "label": "Back-to-Back (0 days)",
+      "gp": 83,
+      "g": 10,
+      "a": 29,
+      "pts": 39,
+      "shots": 110,
+      "ppg": 0.47,
+      "pace82": 38.5,
+      "sPct": 9
+    },
+    {
+      "label": "1 Day Rest",
+      "gp": 143,
+      "g": 22,
+      "a": 52,
+      "pts": 74,
+      "shots": 171,
+      "ppg": 0.517,
+      "pace82": 42.4,
+      "sPct": 13
+    },
+    {
+      "label": "2 Days Rest",
+      "gp": 71,
+      "g": 31,
+      "a": 24,
+      "pts": 55,
+      "shots": 100,
+      "ppg": 0.775,
+      "pace82": 63.5,
+      "sPct": 31
+    },
+    {
+      "label": "3+ Days Rest",
+      "gp": 77,
+      "g": 16,
+      "a": 32,
+      "pts": 48,
+      "shots": 89,
+      "ppg": 0.623,
+      "pace82": 51.1,
+      "sPct": 18
+    }
+  ],
+  "newSweaterDebut5": {
+    "overall": {
+      "gp": 23,
+      "g": 4,
+      "a": 5,
+      "pts": 9,
+      "shots": 26,
+      "ppg": 0.391,
+      "pace82": 32.1,
+      "sPct": 15
+    },
+    "byTeam": [
+      {
+        "team": "PHI",
+        "gp": 3,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "shots": 7,
+        "ppg": 0.667,
+        "pace82": 54.7,
+        "sPct": 14
+      },
+      {
+        "team": "PIT",
+        "gp": 5,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "shots": 4,
+        "ppg": 0.2,
+        "pace82": 16.4,
+        "sPct": 25
+      },
+      {
+        "team": "NJD",
+        "gp": 5,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "shots": 7,
+        "ppg": 0.4,
+        "pace82": 32.8,
+        "sPct": 0
+      },
+      {
+        "team": "BOS",
+        "gp": 5,
+        "g": 2,
+        "a": 0,
+        "pts": 2,
+        "shots": 7,
+        "ppg": 0.4,
+        "pace82": 32.8,
+        "sPct": 29
+      },
+      {
+        "team": "WIN",
+        "gp": 5,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "shots": 1,
+        "ppg": 0.4,
+        "pace82": 32.8,
+        "sPct": 0
+      }
+    ]
+  },
+  "healthyStretches": {
+    "healthy15Plus": {
+      "gp": 297,
+      "g": 59,
+      "a": 104,
+      "pts": 163,
+      "shots": 392,
+      "stretches": 11,
+      "ppg": 0.549,
+      "pace82": 45.0,
+      "sPct": 15
+    },
+    "shortStints": {
+      "gp": 88,
+      "g": 23,
+      "a": 36,
+      "pts": 59,
+      "shots": 92,
+      "stretches": 13,
+      "ppg": 0.67,
+      "pace82": 55.0,
+      "sPct": 25
+    },
+    "longestStreakGp": 45,
+    "longestStreakSeason": "1984-85",
+    "longestStreakTeam": "PIT",
+    "longestStreakPts": 22
+  },
+  "iceToBoothBruins": [
+    {
+      "name": "Don Sweeney",
+      "gpWithBrick": 246,
+      "gpCalledByBrick": 523,
+      "ptsCalledByBrick": 106
+    },
+    {
+      "name": "Glen Murray",
+      "gpWithBrick": 5,
+      "gpCalledByBrick": 422,
+      "ptsCalledByBrick": 340
+    },
+    {
+      "name": "Ray Bourque",
+      "gpWithBrick": 292,
+      "gpCalledByBrick": 290,
+      "ptsCalledByBrick": 193
+    },
+    {
+      "name": "Steve Heinze",
+      "gpWithBrick": 14,
+      "gpCalledByBrick": 239,
+      "ptsCalledByBrick": 136
+    },
+    {
+      "name": "Jozef Stumpel",
+      "gpWithBrick": 4,
+      "gpCalledByBrick": 228,
+      "ptsCalledByBrick": 181
+    },
+    {
+      "name": "Ted Donato",
+      "gpWithBrick": 10,
+      "gpCalledByBrick": 223,
+      "ptsCalledByBrick": 105
+    },
+    {
+      "name": "Adam Oates",
+      "gpWithBrick": 26,
+      "gpCalledByBrick": 63,
+      "ptsCalledByBrick": 70
+    },
+    {
+      "name": "Bob Beers",
+      "gpWithBrick": 50,
+      "gpCalledByBrick": 27,
+      "ptsCalledByBrick": 7
+    },
+    {
+      "name": "Gord Murphy",
+      "gpWithBrick": 42,
+      "gpCalledByBrick": 15,
+      "ptsCalledByBrick": 2
+    }
+  ]
+}

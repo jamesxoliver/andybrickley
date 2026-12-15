@@ -3742,6 +3742,1367 @@ const CAREER_DATA = {
       "totalGoals": 82
     }
   },
+  "playingSuperCuts": {
+    "teamRecords": {
+      "allGames": {
+        "w": 174,
+        "l": 174,
+        "t": 37,
+        "gp": 385,
+        "ptsPct": 0.5
+      },
+      "whenScoredGoal": {
+        "w": 35,
+        "l": 29,
+        "t": 7,
+        "gp": 71,
+        "ptsPct": 0.542
+      },
+      "whenRecordedPoint": {
+        "w": 88,
+        "l": 57,
+        "t": 18,
+        "gp": 163,
+        "ptsPct": 0.595
+      },
+      "whenMultiPoint": {
+        "w": 27,
+        "l": 13,
+        "t": 5,
+        "gp": 45,
+        "ptsPct": 0.656
+      },
+      "whenPointless": {
+        "w": 86,
+        "l": 117,
+        "t": 19,
+        "gp": 222,
+        "ptsPct": 0.43
+      }
+    },
+    "clutchScoring": {
+      "totalGoals": 82,
+      "gameOpening": 11,
+      "gameTying": 13,
+      "goAhead": 22,
+      "gwg": 11,
+      "emptyNet": 2,
+      "overtimeGoals": 2,
+      "unassisted": 4
+    },
+    "periods": {
+      "P3": {
+        "goals": 27,
+        "assists": 51,
+        "pts": 78
+      },
+      "P1": {
+        "goals": 24,
+        "assists": 44,
+        "pts": 68
+      },
+      "P2": {
+        "goals": 29,
+        "assists": 44,
+        "pts": 73
+      },
+      "OT": {
+        "goals": 2,
+        "assists": 1,
+        "pts": 3
+      }
+    },
+    "strengths": {
+      "pp": 25,
+      "sh": 5,
+      "ev": 52
+    },
+    "assistSplit": {
+      "primary": 88,
+      "secondary": 52,
+      "total": 140,
+      "primaryPct": 62.9
+    },
+    "topVenuesByPts": [
+      {
+        "venue": "Boston Garden",
+        "gp": 95,
+        "g": 21,
+        "a": 26,
+        "pts": 47,
+        "shots": 126,
+        "w": 51,
+        "l": 31,
+        "t": 13,
+        "ppg": 0.495,
+        "sPct": 16.7
+      },
+      {
+        "venue": "Civic Arena",
+        "gp": 54,
+        "g": 18,
+        "a": 25,
+        "pts": 43,
+        "shots": 91,
+        "w": 21,
+        "l": 26,
+        "t": 7,
+        "ppg": 0.796,
+        "sPct": 19.8
+      },
+      {
+        "venue": "Brendan Byrne Arena",
+        "gp": 57,
+        "g": 11,
+        "a": 16,
+        "pts": 27,
+        "shots": 69,
+        "w": 29,
+        "l": 24,
+        "t": 4,
+        "ppg": 0.474,
+        "sPct": 15.9
+      },
+      {
+        "venue": "Madison Square Garden",
+        "gp": 12,
+        "g": 4,
+        "a": 6,
+        "pts": 10,
+        "shots": 17,
+        "w": 4,
+        "l": 7,
+        "t": 1,
+        "ppg": 0.833,
+        "sPct": 23.5
+      },
+      {
+        "venue": "St. Louis Arena",
+        "gp": 7,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "shots": 7,
+        "w": 4,
+        "l": 3,
+        "t": 0,
+        "ppg": 1.286,
+        "sPct": 42.9
+      },
+      {
+        "venue": "Olympic Saddledome",
+        "gp": 10,
+        "g": 2,
+        "a": 7,
+        "pts": 9,
+        "shots": 9,
+        "w": 3,
+        "l": 5,
+        "t": 2,
+        "ppg": 0.9,
+        "sPct": 22.2
+      },
+      {
+        "venue": "Pacific Coliseum",
+        "gp": 10,
+        "g": 4,
+        "a": 5,
+        "pts": 9,
+        "shots": 15,
+        "w": 3,
+        "l": 7,
+        "t": 0,
+        "ppg": 0.9,
+        "sPct": 26.7
+      },
+      {
+        "venue": "Maple Leaf Gardens",
+        "gp": 9,
+        "g": 4,
+        "a": 4,
+        "pts": 8,
+        "shots": 12,
+        "w": 6,
+        "l": 3,
+        "t": 0,
+        "ppg": 0.889,
+        "sPct": 33.3
+      },
+      {
+        "venue": "Buffalo Memorial Auditorium",
+        "gp": 11,
+        "g": 1,
+        "a": 7,
+        "pts": 8,
+        "shots": 11,
+        "w": 4,
+        "l": 5,
+        "t": 2,
+        "ppg": 0.727,
+        "sPct": 9.1
+      },
+      {
+        "venue": "Hartford Civic Center",
+        "gp": 13,
+        "g": 3,
+        "a": 5,
+        "pts": 8,
+        "shots": 18,
+        "w": 6,
+        "l": 6,
+        "t": 1,
+        "ppg": 0.615,
+        "sPct": 16.7
+      },
+      {
+        "venue": "Le Colis\u00e9e",
+        "gp": 9,
+        "g": 0,
+        "a": 6,
+        "pts": 6,
+        "shots": 8,
+        "w": 4,
+        "l": 3,
+        "t": 2,
+        "ppg": 0.667,
+        "sPct": 0.0
+      },
+      {
+        "venue": "Chicago Stadium",
+        "gp": 7,
+        "g": 2,
+        "a": 3,
+        "pts": 5,
+        "shots": 6,
+        "w": 5,
+        "l": 2,
+        "t": 0,
+        "ppg": 0.714,
+        "sPct": 33.3
+      },
+      {
+        "venue": "Northlands Coliseum",
+        "gp": 8,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "shots": 8,
+        "w": 5,
+        "l": 3,
+        "t": 0,
+        "ppg": 0.625,
+        "sPct": 12.5
+      },
+      {
+        "venue": "Nassau Veterans Memorial Coliseum",
+        "gp": 12,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "shots": 8,
+        "w": 4,
+        "l": 8,
+        "t": 0,
+        "ppg": 0.417,
+        "sPct": 12.5
+      },
+      {
+        "venue": "Winnipeg Arena",
+        "gp": 16,
+        "g": 2,
+        "a": 3,
+        "pts": 5,
+        "shots": 11,
+        "w": 10,
+        "l": 6,
+        "t": 0,
+        "ppg": 0.312,
+        "sPct": 18.2
+      }
+    ],
+    "topVisitingVenuesByPpg": [
+      {
+        "venue": "St. Louis Arena",
+        "gp": 7,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "shots": 7,
+        "w": 4,
+        "l": 3,
+        "t": 0,
+        "ppg": 1.286,
+        "sPct": 42.9
+      },
+      {
+        "venue": "Olympic Saddledome",
+        "gp": 10,
+        "g": 2,
+        "a": 7,
+        "pts": 9,
+        "shots": 9,
+        "w": 3,
+        "l": 5,
+        "t": 2,
+        "ppg": 0.9,
+        "sPct": 22.2
+      },
+      {
+        "venue": "Pacific Coliseum",
+        "gp": 10,
+        "g": 4,
+        "a": 5,
+        "pts": 9,
+        "shots": 15,
+        "w": 3,
+        "l": 7,
+        "t": 0,
+        "ppg": 0.9,
+        "sPct": 26.7
+      },
+      {
+        "venue": "Maple Leaf Gardens",
+        "gp": 9,
+        "g": 4,
+        "a": 4,
+        "pts": 8,
+        "shots": 12,
+        "w": 6,
+        "l": 3,
+        "t": 0,
+        "ppg": 0.889,
+        "sPct": 33.3
+      },
+      {
+        "venue": "Madison Square Garden",
+        "gp": 12,
+        "g": 4,
+        "a": 6,
+        "pts": 10,
+        "shots": 17,
+        "w": 4,
+        "l": 7,
+        "t": 1,
+        "ppg": 0.833,
+        "sPct": 23.5
+      },
+      {
+        "venue": "Buffalo Memorial Auditorium",
+        "gp": 11,
+        "g": 1,
+        "a": 7,
+        "pts": 8,
+        "shots": 11,
+        "w": 4,
+        "l": 5,
+        "t": 2,
+        "ppg": 0.727,
+        "sPct": 9.1
+      },
+      {
+        "venue": "Chicago Stadium",
+        "gp": 7,
+        "g": 2,
+        "a": 3,
+        "pts": 5,
+        "shots": 6,
+        "w": 5,
+        "l": 2,
+        "t": 0,
+        "ppg": 0.714,
+        "sPct": 33.3
+      },
+      {
+        "venue": "Le Colis\u00e9e",
+        "gp": 9,
+        "g": 0,
+        "a": 6,
+        "pts": 6,
+        "shots": 8,
+        "w": 4,
+        "l": 3,
+        "t": 2,
+        "ppg": 0.667,
+        "sPct": 0.0
+      },
+      {
+        "venue": "Northlands Coliseum",
+        "gp": 8,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "shots": 8,
+        "w": 5,
+        "l": 3,
+        "t": 0,
+        "ppg": 0.625,
+        "sPct": 12.5
+      },
+      {
+        "venue": "Met Center",
+        "gp": 7,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "shots": 5,
+        "w": 1,
+        "l": 4,
+        "t": 2,
+        "ppg": 0.429,
+        "sPct": 0.0
+      }
+    ],
+    "legends": [
+      {
+        "name": "Ray Bourque",
+        "brickAssistedLegend": 4,
+        "legendAssistedBrick": 13,
+        "bothAssisted": 8,
+        "total": 25
+      },
+      {
+        "name": "Cam Neely",
+        "brickAssistedLegend": 5,
+        "legendAssistedBrick": 3,
+        "bothAssisted": 6,
+        "total": 14
+      },
+      {
+        "name": "Craig Janney",
+        "brickAssistedLegend": 6,
+        "legendAssistedBrick": 3,
+        "bothAssisted": 2,
+        "total": 11
+      },
+      {
+        "name": "Kirk Muller",
+        "brickAssistedLegend": 2,
+        "legendAssistedBrick": 0,
+        "bothAssisted": 0,
+        "total": 2
+      },
+      {
+        "name": "Pat Verbeek",
+        "brickAssistedLegend": 1,
+        "legendAssistedBrick": 0,
+        "bothAssisted": 0,
+        "total": 1
+      }
+    ],
+    "injuryComebacks": {
+      "gp": 10,
+      "g": 1,
+      "a": 4,
+      "pts": 5,
+      "shots": 14,
+      "ppg": 0.5,
+      "sPct": 7.1,
+      "games": [
+        {
+          "date": "1983-12-20",
+          "season": "1983-84",
+          "team": "PIT",
+          "opp": "NYI",
+          "gapDays": 31,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "shots": 2
+        },
+        {
+          "date": "1984-02-11",
+          "season": "1983-84",
+          "team": "PIT",
+          "opp": "NJD",
+          "gapDays": 14,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "shots": 3
+        },
+        {
+          "date": "1987-12-11",
+          "season": "1987-88",
+          "team": "NJD",
+          "opp": "CGY",
+          "gapDays": 14,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "shots": 0
+        },
+        {
+          "date": "1988-01-07",
+          "season": "1987-88",
+          "team": "NJD",
+          "opp": "VAN",
+          "gapDays": 18,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "shots": 0
+        },
+        {
+          "date": "1988-02-05",
+          "season": "1987-88",
+          "team": "NJD",
+          "opp": "VAN",
+          "gapDays": 29,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "shots": 4
+        },
+        {
+          "date": "1989-01-02",
+          "season": "1988-89",
+          "team": "BOS",
+          "opp": "STL",
+          "gapDays": 21,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "shots": 2
+        },
+        {
+          "date": "1990-02-14",
+          "season": "1989-90",
+          "team": "BOS",
+          "opp": "WIN",
+          "gapDays": 18,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "shots": 1
+        },
+        {
+          "date": "1991-01-10",
+          "season": "1990-91",
+          "team": "BOS",
+          "opp": "QUE",
+          "gapDays": 19,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "shots": 1
+        },
+        {
+          "date": "1992-02-13",
+          "season": "1991-92",
+          "team": "BOS",
+          "opp": "STL",
+          "gapDays": 89,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "shots": 1
+        },
+        {
+          "date": "1993-03-04",
+          "season": "1992-93",
+          "team": "WIN",
+          "opp": "EDM",
+          "gapDays": 50,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "shots": 0
+        }
+      ]
+    }
+  },
+  "playingExtras": {
+    "revengeGames": {
+      "overall": {
+        "gp": 43,
+        "g": 12,
+        "a": 14,
+        "pts": 26,
+        "shots": 68,
+        "ppg": 0.605,
+        "pace82": 49.6,
+        "sPct": 18
+      },
+      "nonRevenge": {
+        "gp": 342,
+        "g": 70,
+        "a": 126,
+        "pts": 196,
+        "shots": 416,
+        "ppg": 0.573,
+        "pace82": 47.0,
+        "sPct": 17
+      },
+      "byTeam": [
+        {
+          "team": "PIT",
+          "gp": 16,
+          "g": 5,
+          "a": 7,
+          "pts": 12,
+          "shots": 25,
+          "ppg": 0.75,
+          "pace82": 61.5,
+          "sPct": 20
+        },
+        {
+          "team": "PHI",
+          "gp": 21,
+          "g": 3,
+          "a": 6,
+          "pts": 9,
+          "shots": 30,
+          "ppg": 0.429,
+          "pace82": 35.1,
+          "sPct": 10
+        },
+        {
+          "team": "NJD",
+          "gp": 6,
+          "g": 4,
+          "a": 1,
+          "pts": 5,
+          "shots": 13,
+          "ppg": 0.833,
+          "pace82": 68.3,
+          "sPct": 31
+        }
+      ]
+    },
+    "restSplits": [
+      {
+        "label": "Back-to-Back (0 days)",
+        "gp": 83,
+        "g": 10,
+        "a": 29,
+        "pts": 39,
+        "shots": 110,
+        "ppg": 0.47,
+        "pace82": 38.5,
+        "sPct": 9
+      },
+      {
+        "label": "1 Day Rest",
+        "gp": 143,
+        "g": 22,
+        "a": 52,
+        "pts": 74,
+        "shots": 171,
+        "ppg": 0.517,
+        "pace82": 42.4,
+        "sPct": 13
+      },
+      {
+        "label": "2 Days Rest",
+        "gp": 71,
+        "g": 31,
+        "a": 24,
+        "pts": 55,
+        "shots": 100,
+        "ppg": 0.775,
+        "pace82": 63.5,
+        "sPct": 31
+      },
+      {
+        "label": "3+ Days Rest",
+        "gp": 77,
+        "g": 16,
+        "a": 32,
+        "pts": 48,
+        "shots": 89,
+        "ppg": 0.623,
+        "pace82": 51.1,
+        "sPct": 18
+      }
+    ],
+    "newSweaterDebut5": {
+      "overall": {
+        "gp": 23,
+        "g": 4,
+        "a": 5,
+        "pts": 9,
+        "shots": 26,
+        "ppg": 0.391,
+        "pace82": 32.1,
+        "sPct": 15
+      },
+      "byTeam": [
+        {
+          "team": "PHI",
+          "gp": 3,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "shots": 7,
+          "ppg": 0.667,
+          "pace82": 54.7,
+          "sPct": 14
+        },
+        {
+          "team": "PIT",
+          "gp": 5,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "shots": 4,
+          "ppg": 0.2,
+          "pace82": 16.4,
+          "sPct": 25
+        },
+        {
+          "team": "NJD",
+          "gp": 5,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "shots": 7,
+          "ppg": 0.4,
+          "pace82": 32.8,
+          "sPct": 0
+        },
+        {
+          "team": "BOS",
+          "gp": 5,
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "shots": 7,
+          "ppg": 0.4,
+          "pace82": 32.8,
+          "sPct": 29
+        },
+        {
+          "team": "WIN",
+          "gp": 5,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "shots": 1,
+          "ppg": 0.4,
+          "pace82": 32.8,
+          "sPct": 0
+        }
+      ]
+    },
+    "healthyStretches": {
+      "healthy15Plus": {
+        "gp": 297,
+        "g": 59,
+        "a": 104,
+        "pts": 163,
+        "shots": 392,
+        "stretches": 11,
+        "ppg": 0.549,
+        "pace82": 45.0,
+        "sPct": 15
+      },
+      "shortStints": {
+        "gp": 88,
+        "g": 23,
+        "a": 36,
+        "pts": 59,
+        "shots": 92,
+        "stretches": 13,
+        "ppg": 0.67,
+        "pace82": 55.0,
+        "sPct": 25
+      },
+      "longestStreakGp": 45,
+      "longestStreakSeason": "1984-85",
+      "longestStreakTeam": "PIT",
+      "longestStreakPts": 22
+    },
+    "iceToBoothBruins": [
+      {
+        "name": "Don Sweeney",
+        "gpWithBrick": 246,
+        "gpCalledByBrick": 523,
+        "ptsCalledByBrick": 106
+      },
+      {
+        "name": "Glen Murray",
+        "gpWithBrick": 5,
+        "gpCalledByBrick": 422,
+        "ptsCalledByBrick": 340
+      },
+      {
+        "name": "Ray Bourque",
+        "gpWithBrick": 292,
+        "gpCalledByBrick": 290,
+        "ptsCalledByBrick": 193
+      },
+      {
+        "name": "Steve Heinze",
+        "gpWithBrick": 14,
+        "gpCalledByBrick": 239,
+        "ptsCalledByBrick": 136
+      },
+      {
+        "name": "Jozef Stumpel",
+        "gpWithBrick": 4,
+        "gpCalledByBrick": 228,
+        "ptsCalledByBrick": 181
+      },
+      {
+        "name": "Ted Donato",
+        "gpWithBrick": 10,
+        "gpCalledByBrick": 223,
+        "ptsCalledByBrick": 105
+      },
+      {
+        "name": "Adam Oates",
+        "gpWithBrick": 26,
+        "gpCalledByBrick": 63,
+        "ptsCalledByBrick": 70
+      },
+      {
+        "name": "Bob Beers",
+        "gpWithBrick": 50,
+        "gpCalledByBrick": 27,
+        "ptsCalledByBrick": 7
+      },
+      {
+        "name": "Gord Murphy",
+        "gpWithBrick": 42,
+        "gpCalledByBrick": 15,
+        "ptsCalledByBrick": 2
+      }
+    ]
+  },
+  "broadcastLore": {
+    "topBruinsGoals": [
+      {
+        "name": "Patrice Bergeron",
+        "gp": 1294,
+        "g": 427,
+        "a": 613,
+        "pts": 1040,
+        "gwg": 81
+      },
+      {
+        "name": "Brad Marchand",
+        "gp": 1090,
+        "g": 422,
+        "a": 554,
+        "pts": 976,
+        "gwg": 82
+      },
+      {
+        "name": "David Pastrnak",
+        "gp": 833,
+        "g": 420,
+        "a": 513,
+        "pts": 933,
+        "gwg": 68
+      },
+      {
+        "name": "David Krejci",
+        "gp": 1032,
+        "g": 231,
+        "a": 555,
+        "pts": 786,
+        "gwg": 43
+      },
+      {
+        "name": "Glen Murray",
+        "gp": 422,
+        "g": 180,
+        "a": 160,
+        "pts": 340,
+        "gwg": 30
+      },
+      {
+        "name": "Joe Thornton",
+        "gp": 532,
+        "g": 169,
+        "a": 285,
+        "pts": 454,
+        "gwg": 27
+      },
+      {
+        "name": "Sergei Samsonov",
+        "gp": 514,
+        "g": 164,
+        "a": 212,
+        "pts": 376,
+        "gwg": 30
+      },
+      {
+        "name": "Zdeno Chara",
+        "gp": 1023,
+        "g": 148,
+        "a": 333,
+        "pts": 481,
+        "gwg": 24
+      },
+      {
+        "name": "Milan Lucic",
+        "gp": 570,
+        "g": 139,
+        "a": 205,
+        "pts": 344,
+        "gwg": 26
+      },
+      {
+        "name": "Jake DeBrusk",
+        "gp": 465,
+        "g": 138,
+        "a": 128,
+        "pts": 266,
+        "gwg": 32
+      },
+      {
+        "name": "Marco Sturm",
+        "gp": 302,
+        "g": 106,
+        "a": 87,
+        "pts": 193,
+        "gwg": 14
+      },
+      {
+        "name": "Jason Allison",
+        "gp": 301,
+        "g": 105,
+        "a": 189,
+        "pts": 294,
+        "gwg": 18
+      }
+    ],
+    "topBruinsPoints": [
+      {
+        "name": "Patrice Bergeron",
+        "gp": 1294,
+        "g": 427,
+        "a": 613,
+        "pts": 1040
+      },
+      {
+        "name": "Brad Marchand",
+        "gp": 1090,
+        "g": 422,
+        "a": 554,
+        "pts": 976
+      },
+      {
+        "name": "David Pastrnak",
+        "gp": 833,
+        "g": 420,
+        "a": 513,
+        "pts": 933
+      },
+      {
+        "name": "David Krejci",
+        "gp": 1032,
+        "g": 231,
+        "a": 555,
+        "pts": 786
+      },
+      {
+        "name": "Zdeno Chara",
+        "gp": 1023,
+        "g": 148,
+        "a": 333,
+        "pts": 481
+      },
+      {
+        "name": "Joe Thornton",
+        "gp": 532,
+        "g": 169,
+        "a": 285,
+        "pts": 454
+      },
+      {
+        "name": "Sergei Samsonov",
+        "gp": 514,
+        "g": 164,
+        "a": 212,
+        "pts": 376
+      },
+      {
+        "name": "Charlie McAvoy",
+        "gp": 573,
+        "g": 71,
+        "a": 290,
+        "pts": 361
+      },
+      {
+        "name": "Milan Lucic",
+        "gp": 570,
+        "g": 139,
+        "a": 205,
+        "pts": 344
+      },
+      {
+        "name": "Glen Murray",
+        "gp": 422,
+        "g": 180,
+        "a": 160,
+        "pts": 340
+      },
+      {
+        "name": "Torey Krug",
+        "gp": 523,
+        "g": 67,
+        "a": 270,
+        "pts": 337
+      },
+      {
+        "name": "Marc Savard",
+        "gp": 304,
+        "g": 74,
+        "a": 231,
+        "pts": 305
+      }
+    ],
+    "topBruinsGoalies": [
+      {
+        "name": "Tuukka Rask",
+        "gp": 564,
+        "w": 308,
+        "l": 165,
+        "so": 52,
+        "svPct": 92,
+        "gaa": 2.28
+      },
+      {
+        "name": "Tim Thomas",
+        "gp": 378,
+        "w": 196,
+        "l": 121,
+        "so": 31,
+        "svPct": 92,
+        "gaa": 2.48
+      },
+      {
+        "name": "Byron Dafoe",
+        "gp": 283,
+        "w": 132,
+        "l": 104,
+        "so": 25,
+        "svPct": 91,
+        "gaa": 2.3
+      },
+      {
+        "name": "Jeremy Swayman",
+        "gp": 245,
+        "w": 132,
+        "l": 80,
+        "so": 18,
+        "svPct": 91,
+        "gaa": 2.61
+      },
+      {
+        "name": "Linus Ullmark",
+        "gp": 131,
+        "w": 88,
+        "l": 26,
+        "so": 5,
+        "svPct": 92,
+        "gaa": 2.28
+      },
+      {
+        "name": "Jaroslav Halak",
+        "gp": 90,
+        "w": 49,
+        "l": 23,
+        "so": 10,
+        "svPct": 92,
+        "gaa": 2.4
+      },
+      {
+        "name": "Andrew Raycroft",
+        "gp": 108,
+        "w": 43,
+        "l": 46,
+        "so": 3,
+        "svPct": 91,
+        "gaa": 2.62
+      },
+      {
+        "name": "Anton Khudobin",
+        "gp": 62,
+        "w": 33,
+        "l": 16,
+        "so": 2,
+        "svPct": 91,
+        "gaa": 2.5
+      }
+    ],
+    "coaches": [
+      {
+        "name": "Steve Kasper",
+        "years": "1996\u20131997",
+        "gp": 82,
+        "w": 26,
+        "l": 47,
+        "t": 9,
+        "otl": 0,
+        "ptsPct": 0.372
+      },
+      {
+        "name": "Pat Burns",
+        "years": "1997\u20132000",
+        "gp": 254,
+        "w": 105,
+        "l": 97,
+        "t": 46,
+        "otl": 6,
+        "ptsPct": 0.516
+      },
+      {
+        "name": "Mike Keenan",
+        "years": "2000\u20132001",
+        "gp": 74,
+        "w": 33,
+        "l": 26,
+        "t": 7,
+        "otl": 8,
+        "ptsPct": 0.547
+      },
+      {
+        "name": "Robbie Ftorek",
+        "years": "2001\u20132003",
+        "gp": 155,
+        "w": 76,
+        "l": 52,
+        "t": 14,
+        "otl": 13,
+        "ptsPct": 0.577
+      },
+      {
+        "name": "Mike O'Connell",
+        "years": "2003",
+        "gp": 9,
+        "w": 3,
+        "l": 3,
+        "t": 3,
+        "otl": 0,
+        "ptsPct": 0.5
+      },
+      {
+        "name": "Mike Sullivan",
+        "years": "2003\u20132006",
+        "gp": 164,
+        "w": 70,
+        "l": 56,
+        "t": 15,
+        "otl": 23,
+        "ptsPct": 0.543
+      },
+      {
+        "name": "Dave Lewis",
+        "years": "2006\u20132007",
+        "gp": 82,
+        "w": 35,
+        "l": 41,
+        "t": 0,
+        "otl": 6,
+        "ptsPct": 0.463
+      },
+      {
+        "name": "Claude Julien",
+        "years": "2007\u20132017",
+        "gp": 759,
+        "w": 419,
+        "l": 246,
+        "t": 0,
+        "otl": 94,
+        "ptsPct": 0.614
+      },
+      {
+        "name": "Bruce Cassidy",
+        "years": "2017\u20132022",
+        "gp": 399,
+        "w": 245,
+        "l": 108,
+        "t": 0,
+        "otl": 46,
+        "ptsPct": 0.672
+      },
+      {
+        "name": "Jim Montgomery",
+        "years": "2022\u20132024",
+        "gp": 184,
+        "w": 120,
+        "l": 41,
+        "t": 0,
+        "otl": 23,
+        "ptsPct": 0.715
+      },
+      {
+        "name": "Joe Sacco",
+        "years": "2024\u20132025",
+        "gp": 62,
+        "w": 25,
+        "l": 30,
+        "t": 0,
+        "otl": 7,
+        "ptsPct": 0.46
+      },
+      {
+        "name": "Marco Sturm",
+        "years": "2025\u20132026",
+        "gp": 82,
+        "w": 45,
+        "l": 27,
+        "t": 0,
+        "otl": 10,
+        "ptsPct": 0.61
+      }
+    ],
+    "playoffGame7s": {
+      "total": 16,
+      "wins": 7,
+      "losses": 9,
+      "games": [
+        {
+          "date": "2004-04-19",
+          "season": "2003-04",
+          "opp": "MTL",
+          "homeRoad": "H",
+          "gf": 0,
+          "ga": 2,
+          "win": false
+        },
+        {
+          "date": "2008-04-21",
+          "season": "2007-08",
+          "opp": "MTL",
+          "homeRoad": "R",
+          "gf": 0,
+          "ga": 5,
+          "win": false
+        },
+        {
+          "date": "2009-05-14",
+          "season": "2008-09",
+          "opp": "CAR",
+          "homeRoad": "H",
+          "gf": 2,
+          "ga": 3,
+          "win": false
+        },
+        {
+          "date": "2010-05-14",
+          "season": "2009-10",
+          "opp": "PHI",
+          "homeRoad": "H",
+          "gf": 3,
+          "ga": 4,
+          "win": false
+        },
+        {
+          "date": "2011-04-27",
+          "season": "2010-11",
+          "opp": "MTL",
+          "homeRoad": "H",
+          "gf": 4,
+          "ga": 3,
+          "win": true
+        },
+        {
+          "date": "2011-05-27",
+          "season": "2010-11",
+          "opp": "TBL",
+          "homeRoad": "H",
+          "gf": 1,
+          "ga": 0,
+          "win": true
+        },
+        {
+          "date": "2011-06-15",
+          "season": "2010-11",
+          "opp": "VAN",
+          "homeRoad": "R",
+          "gf": 4,
+          "ga": 0,
+          "win": true
+        },
+        {
+          "date": "2012-04-25",
+          "season": "2011-12",
+          "opp": "WSH",
+          "homeRoad": "H",
+          "gf": 1,
+          "ga": 2,
+          "win": false
+        },
+        {
+          "date": "2013-05-13",
+          "season": "2012-13",
+          "opp": "TOR",
+          "homeRoad": "H",
+          "gf": 5,
+          "ga": 4,
+          "win": true
+        },
+        {
+          "date": "2014-05-14",
+          "season": "2013-14",
+          "opp": "MTL",
+          "homeRoad": "H",
+          "gf": 1,
+          "ga": 3,
+          "win": false
+        },
+        {
+          "date": "2018-04-25",
+          "season": "2017-18",
+          "opp": "TOR",
+          "homeRoad": "H",
+          "gf": 7,
+          "ga": 4,
+          "win": true
+        },
+        {
+          "date": "2019-04-23",
+          "season": "2018-19",
+          "opp": "TOR",
+          "homeRoad": "H",
+          "gf": 5,
+          "ga": 1,
+          "win": true
+        },
+        {
+          "date": "2019-06-12",
+          "season": "2018-19",
+          "opp": "STL",
+          "homeRoad": "H",
+          "gf": 1,
+          "ga": 4,
+          "win": false
+        },
+        {
+          "date": "2022-05-14",
+          "season": "2021-22",
+          "opp": "CAR",
+          "homeRoad": "R",
+          "gf": 2,
+          "ga": 3,
+          "win": false
+        },
+        {
+          "date": "2023-04-30",
+          "season": "2022-23",
+          "opp": "FLA",
+          "homeRoad": "H",
+          "gf": 3,
+          "ga": 4,
+          "win": false
+        },
+        {
+          "date": "2024-05-04",
+          "season": "2023-24",
+          "opp": "TOR",
+          "homeRoad": "H",
+          "gf": 2,
+          "ga": 1,
+          "win": true
+        }
+      ]
+    },
+    "playoffTotalGames": 232
+  },
   "shootingAccuracy": {
     "cohortN": 1635,
     "minShots": 400,

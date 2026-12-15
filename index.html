@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 95th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261214a" />
+  <link rel="stylesheet" href="styles.css?v=20261214b" />
 </head>
 <body>
 
@@ -60,7 +60,7 @@
       <div data-scope="playing" id="sec-mr-irrelevant">
         <div class="section-intro section-intro-dark">
           <p class="eyebrow eyebrow-gold">1980 NHL Draft · Final Pick (#210 of 210)</p>
-          <h2>The greatest American “Mr. Irrelevant” in NHL history.</h2>
+          <h2>The greatest American Mr. Irrelevant in NHL history.</h2>
           <p class="section-sub">Only two U.S.-born final overall picks have ever played an NHL game. Brickley was the first, and holds the all-time American records for both points (222) and goals (82) from the final draft slot.</p>
         </div>
 
@@ -194,8 +194,36 @@
         <h2 id="bento-heading">Deep-cut playing splits &amp; benchmarks.</h2>
       </div>
 
-      <!-- PLAYING 2x2 BENTO -->
+      <!-- PLAYING 2x2 BENTO (Ordered Most -> Least Notable) -->
       <div class="bento-grid-2" data-scope="playing">
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="win-swing-title">Team Record Swing When Brickley Produced</h3>
+              <p class="dash-sub" id="win-swing-sub">Dead-even .500 career record (174-174-37) swung from .430 when pointless to .595 with a point and .656 in multi-point games.</p>
+            </div>
+            <div class="seg-tabs" id="win-swing-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="swing">Win% Swing</button>
+              <button type="button" class="seg-tab" data-mode="clutch">Clutch &amp; Primary</button>
+            </div>
+          </div>
+          <div id="chart-win-swing" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="rest-rev-title">The 2-Days-Rest Superpower (31% Shooting)</h3>
+              <p class="dash-sub" id="rest-rev-sub">On exactly 2 days rest (71 GP), Brickley erupted for 31 goals on 100 shots (31% S%, 0.775 P/GP), over 3x his back-to-back rate (9%).</p>
+            </div>
+            <div class="seg-tabs" id="rest-rev-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="rest">By Rest</button>
+              <button type="button" class="seg-tab" data-mode="revenge">Revenge Games</button>
+            </div>
+          </div>
+          <div id="chart-rest-revenge" class="echart-box echart-md"></div>
+        </div>
+
         <div class="dash-card">
           <div class="dash-head">
             <div>
@@ -204,6 +232,16 @@
             </div>
           </div>
           <div id="chart-pace" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Inverted Aging Curve vs. Typical NHL Winger</h3>
+              <p class="dash-sub">While NHL wingers peak at 24–25, Brickley peaked in the NHL at age 30 (1.174 P/GP).</p>
+            </div>
+          </div>
+          <div id="chart-aging" class="echart-box echart-md"></div>
         </div>
 
         <div class="dash-card">
@@ -219,21 +257,11 @@
         <div class="dash-card">
           <div class="dash-head">
             <div>
-              <h3>NHL Career Points by Sweater Number</h3>
-              <p class="dash-sub">Wearing #25 in Boston accounted for 113 points (51% of his NHL total) in 177 games.</p>
+              <h3>Historic NHL Barns Brickley Owned (P/GP)</h3>
+              <p class="dash-sub">Torched St. Louis Arena (1.286 P/GP, 43% S%), Maple Leaf Gardens (0.889, 33% S%), and Madison Square Garden (0.833, 24% S%).</p>
             </div>
           </div>
-          <div id="chart-sweater" class="echart-box echart-md"></div>
-        </div>
-
-        <div class="dash-card">
-          <div class="dash-head">
-            <div>
-              <h3>Inverted Aging Curve vs. Typical NHL Winger</h3>
-              <p class="dash-sub">While NHL wingers peak at 24–25, Brickley peaked in the NHL at age 30 (1.174 P/GP).</p>
-            </div>
-          </div>
-          <div id="chart-aging" class="echart-box echart-md"></div>
+          <div id="chart-barns" class="echart-box echart-md"></div>
         </div>
 
         <div class="dash-card">
@@ -269,6 +297,16 @@
         <div class="dash-card">
           <div class="dash-head">
             <div>
+              <h3>NHL Career Points by Sweater Number</h3>
+              <p class="dash-sub">Wearing #25 in Boston accounted for 113 points (51% of his NHL total) in 177 games.</p>
+            </div>
+          </div>
+          <div id="chart-sweater" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
               <h3 id="pl-cal-title">NHL Scoring Rate by Day of the Week</h3>
               <p class="dash-sub" id="pl-cal-sub">Friday was Brickley's #1 best NHL day (0.697 P/GP, 21% S%), and on Mondays he shot 32%.</p>
             </div>
@@ -279,10 +317,44 @@
           </div>
           <div id="chart-pl-cal" class="echart-box echart-md"></div>
         </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>Ice-to-Booth Crossover: Bruins Teammates He Later Called</h3>
+              <p class="dash-sub">9 former Bruins teammates Brickley played alongside (1988–92) and later called on TV, led by Don Sweeney (523 GP), Glen Murray (422), and Ray Bourque (290).</p>
+            </div>
+          </div>
+          <div id="chart-crossover" class="echart-box echart-md"></div>
+        </div>
       </div>
 
-      <!-- BROADCAST 2x2 BENTO + FULL-WIDTH RIVALS -->
+      <!-- BROADCAST 2x2 BENTO (Ordered Most -> Least Notable) -->
       <div class="bento-grid-2" data-scope="broadcast">
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3 id="bc-scorers-title">Most-Witnessed Bruins Goal Scorers (1996–2026)</h3>
+              <p class="dash-sub" id="bc-scorers-sub">Patrice Bergeron (427G), Brad Marchand (422G), and David Pastrnak (420G) headline the Brickley booth era.</p>
+            </div>
+            <div class="seg-tabs" id="bc-scorers-tabs" role="tablist">
+              <button type="button" class="seg-tab active" data-mode="goals">Top Scorers</button>
+              <button type="button" class="seg-tab" data-mode="goalies">Top Goalies</button>
+            </div>
+          </div>
+          <div id="chart-bc-scorers" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-head">
+            <div>
+              <h3>12 Bruins Head Coaches Covered (1996–2026)</h3>
+              <p class="dash-sub">Exact regular-season PTS% across every bench boss from Steve Kasper (.372) to Claude Julien (759 GP, .614), Bruce Cassidy (.672), and Jim Montgomery (.715).</p>
+            </div>
+          </div>
+          <div id="chart-bc-coaches" class="echart-box echart-md"></div>
+        </div>
+
         <div class="dash-card">
           <div class="dash-head">
             <div>
@@ -326,6 +398,16 @@
             </div>
           </div>
           <div id="chart-bc-cal" class="echart-box echart-md"></div>
+        </div>
+
+        <div class="dash-card" style="grid-column: 1 / -1;">
+          <div class="dash-head">
+            <div>
+              <h3>16 Playoff Game 7s in the Booth (2004–2024)</h3>
+              <p class="dash-sub">7-9 overall across 16 elimination thrillers, including 3-0 in the 2011 Stanley Cup run and an undefeated 4-0 vs. Toronto.</p>
+            </div>
+          </div>
+          <div id="chart-bc-game7" class="echart-box echart-md"></div>
         </div>
       </div>
 
@@ -584,7 +666,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261214a"></script>
-  <script src="app.js?v=20261214a"></script>
+  <script src="data.js?v=20261214b"></script>
+  <script src="app.js?v=20261214b"></script>
 </body>
 </html>

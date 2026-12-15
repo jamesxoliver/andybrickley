@@ -262,6 +262,10 @@ a:hover {
   align-items: center;
 }
 
+.hero-grid.hero-single {
+  grid-template-columns: minmax(0, 740px);
+}
+
 .eyebrow {
   margin: 0 0 14px;
   font-size: 14px;

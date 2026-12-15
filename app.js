@@ -1941,8 +1941,10 @@
       el.classList.toggle("active", el.dataset.preset === targetPreset);
     });
 
+    const heroGrid = document.getElementById("hero-grid");
+    if (heroGrid) heroGrid.classList.toggle("hero-single", mode === "playing");
+
     renderHeroKpis();
-    renderHeroPreview();
     if (mode === "playing") {
       renderAccuracyChart();
       renderCohortChart();
@@ -1953,6 +1955,7 @@
       renderPlayingDeepCutsCharts();
       renderPlayingSuperCutsCharts();
     } else {
+      renderHeroPreview();
       renderHeatmapChart();
       renderBruinsTimeline();
       renderPartnerChart();

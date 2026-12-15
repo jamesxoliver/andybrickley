@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 95th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261214b" />
+  <link rel="stylesheet" href="styles.css?v=20261214c" />
 </head>
 <body>
 
   <!-- 1. HERO BAND (Pure White + Subtle Luminous Gold/Ice Corner Wash + 4-Column Guide Rails) -->
   <header class="band band-white hero-band" id="top">
 
-    <div class="container hero-grid">
+    <div class="container hero-grid hero-single" id="hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Andy Brickley · No. 25 · Melrose, Mass.</p>
         <h1>From Mr. Irrelevant to Brick.</h1>
@@ -34,20 +34,20 @@
         </div>
       </div>
 
-      <!-- Live Interactive Stripe Hero Preview Window -->
-      <div class="hero-window">
+      <!-- Live Interactive Stripe Hero Preview Window (Broadcast Mode Only) -->
+      <div class="hero-window" data-scope="broadcast">
         <div class="window-chrome">
-          <span class="window-label" id="hero-win-label">NHL Playing Career · Season-by-Season Points</span>
+          <span class="window-label" id="hero-win-label">Boston Bruins Booth · 30-Season PTS%</span>
         </div>
         <div class="window-readout">
           <div>
-            <div class="readout-k" id="hero-readout-k">Career NHL Points (385 GP)</div>
-            <div class="readout-v" id="hero-readout-v">222</div>
+            <div class="readout-k" id="hero-readout-k">Jack Edwards Era (19 Seasons)</div>
+            <div class="readout-v" id="hero-readout-v">.627</div>
           </div>
-          <div class="readout-badge" id="hero-readout-badge">82G · 140A · 17% S%</div>
+          <div class="readout-badge" id="hero-readout-badge">840–464–182 · 2011 Cup</div>
         </div>
         <div id="chart-hero-preview" class="echart-box echart-hero"></div>
-        <div class="window-foot" id="hero-win-foot">Scrub any NHL season from 1982–83 to 1993–94 · Source: Official NHL Stats API</div>
+        <div class="window-foot" id="hero-win-foot">Scrub any season from 1996–97 to 2025–26 · Source: Bruins Franchise Index</div>
       </div>
     </div>
   </header>
@@ -666,7 +666,7 @@
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261214b"></script>
-  <script src="app.js?v=20261214b"></script>
+  <script src="data.js?v=20261214c"></script>
+  <script src="app.js?v=20261214c"></script>
 </body>
 </html>

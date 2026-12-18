@@ -72,10 +72,13 @@
   function stripeTooltip(dark = false) {
     return {
       confine: true,
-      backgroundColor: dark ? "rgba(18, 24, 36, 0.96)" : "rgba(255, 255, 255, 0.97)",
-      borderColor: dark ? "rgba(255, 255, 255, 0.14)" : "rgba(13, 19, 26, 0.10)",
+      backgroundColor: dark ? "rgba(18, 24, 36, 0.82)" : "rgba(255, 255, 255, 0.78)",
+      borderColor: dark ? "rgba(255, 255, 255, 0.22)" : "rgba(255, 255, 255, 0.92)",
       borderWidth: 1,
       padding: [10, 14],
+      extraCssText: dark
+        ? "backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%); border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 30px rgba(0,0,0,0.34);"
+        : "backdrop-filter: blur(20px) saturate(190%); -webkit-backdrop-filter: blur(20px) saturate(190%); border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.96), 0 12px 28px -6px rgba(13,19,26,0.16), 0 0 0 1px rgba(13,19,26,0.07);",
       textStyle: {
         color: dark ? "#ffffff" : T.ink,
         fontFamily: T.font,

@@ -1911,7 +1911,7 @@
   function applyCareerMode(mode) {
     state.careerMode = mode;
 
-    document.querySelectorAll("#career-mode-tabs .mode-btn").forEach((btn) => {
+    document.querySelectorAll("#career-mode-tabs .mode-btn, #dock-mode-tabs .dock-btn").forEach((btn) => {
       const active = btn.dataset.mode === mode;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -1980,6 +1980,133 @@
     renderExtraCharts();
     renderWorkbench();
     resizeVisibleCharts();
+    requestAnimationFrame(() => {
+      syncAllSliders();
+      refreshAppleReveals();
+    });
+  }
+
+  // APPLE 2026 LIQUID GLASS INTERACTION ENGINE
+  // 1. Physical Sliding Liquid Glass Pill Indicator
+  function ensureSlider(container, darkStyle) {
+    if (!container) return null;
+    let slider = container.querySelector(":scope > .glass-slider");
+    if (!slider) {
+      slider = document.createElement("span");
+      slider.className = `glass-slider ${darkStyle ? "glass-slider-dark" : "glass-slider-light"}`;
+      slider.setAttribute("aria-hidden", "true");
+      container.prepend(slider);
+      container.classList.add("has-slider");
+    }
+    return slider;
+  }
+
+  function positionSlider(container, darkStyle) {
+    if (!container) return;
+    const active = container.querySelector(".active");
+    if (!active || container.offsetParent === null) return;
+    const slider = ensureSlider(container, darkStyle);
+    if (!slider) return;
+    const w = active.offsetWidth;
+    const x = active.offsetLeft;
+    if (w > 0) {
+      slider.style.width = `${w}px`;
+      slider.style.transform = `translateX(${x}px)`;
+    }
+  }
+
+  function syncAllSliders() {
+    positionSlider(document.getElementById("career-mode-tabs"), true);
+    positionSlider(document.getElementById("dock-mode-tabs"), true);
+    document.querySelectorAll(".seg-tabs").forEach((el) => positionSlider(el, false));
+  }
+
+  // 2. Cursor-Tracked Specular Glass Sheen
+  function initGlassSheen() {
+    if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+    const cards = document.querySelectorAll(".dash-card, .dash-card-dark, .monument-stat");
+    cards.forEach((card) => {
+      let raf = 0;
+      card.addEventListener("pointermove", (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+        });
+      });
+    });
+  }
+
+  // 3. Floating Bottom Liquid Glass Dock
+  function initFloatingDock() {
+    const dock = document.getElementById("floating-dock");
+    const heroTabs = document.getElementById("career-mode-tabs");
+    const dockTabs = document.getElementById("dock-mode-tabs");
+    if (!dock || !heroTabs || !dockTabs) return;
+
+    dockTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".dock-btn");
+      if (!btn) return;
+      applyCareerMode(btn.dataset.mode);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const heroVisible = entries[0].isIntersecting;
+          dock.classList.toggle("is-visible", !heroVisible);
+          if (!heroVisible) {
+            requestAnimationFrame(() => positionSlider(dockTabs, true));
+          }
+        },
+        { threshold: 0 }
+      );
+      io.observe(heroTabs);
+    }
+  }
+
+  // 4. Apple-Choreographed Scroll Reveals
+  let revealObserver = null;
+  function initAppleReveals() {
+    const targets = document.querySelectorAll(".monument-stat, .dash-card, .section-intro");
+    targets.forEach((el) => el.classList.add("apple-reveal"));
+
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    targets.forEach((el) => revealObserver.observe(el));
+  }
+
+  function refreshAppleReveals() {
+    if (!revealObserver) return;
+    document.querySelectorAll(".apple-reveal:not(.is-visible)").forEach((el) => {
+      if (el.offsetParent !== null) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          el.classList.add("is-visible");
+          revealObserver.unobserve(el);
+        } else {
+          revealObserver.observe(el);
+        }
+      }
+    });
   }
 
   // 9. INTERACTIVE RAW DATA WORKBENCH & REFERENCE TABLES
@@ -2395,10 +2522,30 @@
     const jumpRaw = document.getElementById("jump-raw-data");
     if (jumpRaw) jumpRaw.addEventListener("click", () => { const det = document.getElementById("sec-playing"); if (det) det.open = true; });
     openDetailsFromHash();
+
+    // Keep sliding Liquid Glass pills synced on any seg-tab click or resize
+    document.addEventListener("click", (e) => {
+      const tab = e.target.closest(".seg-tab");
+      if (tab && tab.parentElement) {
+        requestAnimationFrame(() => positionSlider(tab.parentElement, false));
+      }
+    });
+    window.addEventListener("resize", () => {
+      requestAnimationFrame(() => {
+        syncAllSliders();
+        if (state.careerMode === "broadcast") renderHeatmapChart();
+      });
+    });
   }
 
   populateTeams();
   renderReferenceTables();
   bindEvents();
+  initAppleReveals();
+  initGlassSheen();
+  initFloatingDock();
   applyCareerMode("playing");
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncAllSliders());
+  }
 })();

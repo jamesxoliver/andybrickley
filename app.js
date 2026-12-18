@@ -2384,21 +2384,6 @@
     document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
     document.getElementById("export-json-btn").addEventListener("click", exportJSON);
 
-    // Click-to-play Liquid Glass YouTube highlight cards
-    document.querySelectorAll(".reel-thumb[data-yt]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.yt;
-        if (!id) return;
-        const iframe = document.createElement("iframe");
-        iframe.className = "reel-iframe";
-        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-        iframe.title = btn.getAttribute("aria-label") || "Andy Brickley video highlight";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
-        btn.replaceWith(iframe);
-      });
-    });
-
     // Deep-link auto-open for collapsible raw data & reference archive
     const openDetailsFromHash = () => {
       const id = window.location.hash.replace(/^#/, "");

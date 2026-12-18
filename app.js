@@ -201,11 +201,11 @@
     // Broadcast Hero Live Preview: 30-Season Bruins PTS%
     const data = CAREER_DATA.bruinsBoothRecord;
     const defaultBc = () => {
-      lbl.textContent = "Boston Bruins Booth · 30-Season PTS%";
+      lbl.textContent = "Boston Bruins 30-Season PTS% by Broadcast Era";
       rk.textContent = "Jack Edwards Era (19 Seasons)";
       rv.textContent = ".627";
-      rb.textContent = "840–464–182 · 2011 Cup";
-      foot.textContent = "Scrub any season from 1996–97 to 2025–26 · Source: Bruins Franchise Index";
+      rb.textContent = "840–464–182 (2011 Cup)";
+      foot.textContent = "Scrub any season from 1996–97 to 2025–26. Dashed line marks .500; vertical dividers mark broadcast partner eras.";
     };
     defaultBc();
 
@@ -275,7 +275,7 @@
       const d = data[info.value];
       if (!d) return;
       const rec = d.t > 0 ? `${d.w}-${d.l}-${d.t}T` : `${d.w}-${d.l}-${d.otl}`;
-      rk.textContent = `${d.season} · ${d.partner}`;
+      rk.textContent = `${d.season} (${d.partner})`;
       rv.textContent = d.ptsPct.toFixed(3);
       rb.textContent = `${rec} (${d.pts} PTS)`;
     });
@@ -379,7 +379,7 @@
                   xAxis: "17%",
                   lineStyle: { color: T.amber, width: 2.2, type: "solid" },
                   label: {
-                    formatter: "Andy Brickley · 17%\n95th %ile (Top 5%)",
+                    formatter: "Andy Brickley (17%)\n95th %ile (Top 5%)",
                     color: T.ink,
                     backgroundColor: "rgba(255, 184, 28, 0.22)",
                     borderColor: T.gold,
@@ -1938,14 +1938,14 @@
       if (bentoEye) bentoEye.textContent = "Performance analytics";
       if (bentoHead) bentoHead.textContent = "Deep-cut playing splits & benchmarks.";
       if (moreSum) moreSum.textContent = "More Playing Analytics (Conditional Splits, Era-Adjusted Points, Playmaker Evolution & Discipline)";
-      if (ledgerHead) ledgerHead.textContent = "Interactive Playing Stats Explorer (34 rows · Filter, Sort, SQL & CSV/JSON)";
+      if (ledgerHead) ledgerHead.textContent = "Interactive Playing Stats Explorer (34 rows: Filter, Sort, SQL & Export)";
       state.view = "playing";
     } else {
       if (navCenter) navCenter.textContent = "30-Year Legacy";
       if (bentoEye) bentoEye.textContent = "Broadcast analytics";
       if (bentoHead) bentoHead.textContent = "Partner splits & all-time Bruins booth longevity.";
       if (moreSum) moreSum.textContent = "Cumulative Broadcast Games Trajectory (1996–2026)";
-      if (ledgerHead) ledgerHead.textContent = "Interactive Bruins Broadcast Ledger (29 seasons · Filter, Sort, SQL & CSV/JSON)";
+      if (ledgerHead) ledgerHead.textContent = "Interactive Bruins Broadcast Ledger (29 seasons: Filter, Sort, SQL & Export)";
       state.view = "bruins-record";
     }
 
@@ -2021,25 +2021,7 @@
     document.querySelectorAll(".seg-tabs").forEach((el) => positionSlider(el, false));
   }
 
-  // 2. Cursor-Tracked Specular Glass Sheen
-  function initGlassSheen() {
-    if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
-    const cards = document.querySelectorAll(".dash-card, .dash-card-dark, .monument-stat");
-    cards.forEach((card) => {
-      let raf = 0;
-      card.addEventListener("pointermove", (e) => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-          card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-        });
-      });
-    });
-  }
-
-  // 3. Floating Bottom Liquid Glass Dock
+  // 2. Floating Bottom Liquid Glass Dock
   function initFloatingDock() {
     const dock = document.getElementById("floating-dock");
     const heroTabs = document.getElementById("career-mode-tabs");
@@ -2553,7 +2535,6 @@
   renderReferenceTables();
   bindEvents();
   initAppleReveals();
-  initGlassSheen();
   initFloatingDock();
   applyCareerMode("playing");
   if (document.fonts && document.fonts.ready) {

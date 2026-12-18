@@ -1096,6 +1096,18 @@
         WSH: "Washington", BUF: "Buffalo",
       };
       const top = dc.topOpponents.slice(0, 10).reverse();
+      const activeLogoCodes = new Set(["NYR", "VAN", "CGY", "NJD", "TOR", "PIT", "WSH", "BUF", "PHI", "MTL", "BOS", "CHI", "DET", "LAK", "STL", "EDM", "NYI", "WPG"]);
+      const oppRich = { nm: { color: T.ink, fontSize: 10.5, fontWeight: 500, fontFamily: T.font } };
+      top.forEach((d) => {
+        if (activeLogoCodes.has(d.opp)) {
+          oppRich[d.opp] = {
+            height: 17,
+            width: 17,
+            align: "center",
+            backgroundColor: { image: `https://assets.nhle.com/logos/nhl/svg/${d.opp}_light.svg` },
+          };
+        }
+      });
       cOpp.setOption({
         animationDuration: 550,
         grid: { left: 10, right: 50, top: 14, bottom: 24, containLabel: true },
@@ -1106,12 +1118,24 @@
           formatter: (p) => {
             const d = top[p[0].dataIndex];
             return `<div style="font-weight:700;">vs. ${oNames[d.opp] || d.opp} (${d.gp} GP)</div>
-                    <div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A · ${d.ppg.toFixed(3)} P/GP)</div>
+                    <div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A, ${d.ppg.toFixed(3)} P/GP)</div>
                     <div style="color:${T.muted};">Shooting %: <strong>${Math.round(d.sPct)}%</strong> (${d.g}G / ${d.shots} SOG)</div>`;
           },
         },
         xAxis: { type: "value", max: 20, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
-        yAxis: { type: "category", data: top.map((d) => `${oNames[d.opp] || d.opp}`), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 500 } },
+        yAxis: {
+          type: "category",
+          data: top.map((d) => d.opp),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            formatter: (code) => {
+              const label = oNames[code] || code;
+              return activeLogoCodes.has(code) ? `{${code}|}  {nm|${label}}` : `{nm|${label}}`;
+            },
+            rich: oppRich,
+          },
+        },
         series: [{
           type: "bar",
           barWidth: 16,
@@ -1295,6 +1319,15 @@
         WSH: "Washington Capitals", MTL: "Montreal Canadiens", NYR: "New York Rangers",
       };
       const sorted = [...sp.topRivals].sort((a, b) => a.ptsPct - b.ptsPct);
+      const rivRich = { nm: { color: T.ink, fontSize: 10.5, fontWeight: 500, fontFamily: T.font } };
+      sorted.forEach((d) => {
+        rivRich[d.opp] = {
+          height: 17,
+          width: 17,
+          align: "center",
+          backgroundColor: { image: `https://assets.nhle.com/logos/nhl/svg/${d.opp}_light.svg` },
+        };
+      });
       cRiv.setOption({
         animationDuration: 550,
         grid: { left: 12, right: 54, top: 26, bottom: 28, containLabel: true },
@@ -1319,10 +1352,17 @@
         },
         yAxis: {
           type: "category",
-          data: sorted.map((d) => `${names[d.opp] || d.opp} (${d.gp})`),
+          data: sorted.map((d) => d.opp),
           axisLine: { show: false },
           axisTick: { show: false },
-          axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 500 },
+          axisLabel: {
+            formatter: (code) => {
+              const row = sorted.find((x) => x.opp === code);
+              const nm = isMobile() ? code : (names[code] || code);
+              return `{${code}|}  {nm|${nm} (${row ? row.gp : ""})}`;
+            },
+            rich: rivRich,
+          },
         },
         series: [{
           type: "bar",

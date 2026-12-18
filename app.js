@@ -37,6 +37,7 @@
 
   const fmtNum = (n) => (n === null || n === undefined ? "-" : n.toLocaleString());
   const fmtRate = (n, d = 3) => (n === null || n === undefined ? "-" : Number(n).toFixed(d));
+  const isMobile = () => window.innerWidth < 680;
 
   // ECharts instance registry with automatic ResizeObserver
   const chartMap = new Map();
@@ -70,6 +71,7 @@
 
   function stripeTooltip(dark = false) {
     return {
+      confine: true,
       backgroundColor: dark ? "rgba(18, 24, 36, 0.96)" : "rgba(255, 255, 255, 0.97)",
       borderColor: dark ? "rgba(255, 255, 255, 0.14)" : "rgba(13, 19, 26, 0.10)",
       borderWidth: 1,
@@ -359,44 +361,68 @@
             markLine: {
               symbol: "none",
               silent: true,
-              data: [
-                {
-                  xAxis: "12%",
-                  lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
-                  label: { formatter: "Median 12%", color: T.muted, fontSize: 10.5, fontWeight: 600, position: "insideEndTop" },
-                },
-                {
-                  xAxis: "13%",
-                  lineStyle: { color: "#64748b", width: 1, type: "dotted" },
-                  label: { formatter: "Ovechkin 13%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
-                },
-                {
-                  xAxis: "15%",
-                  lineStyle: { color: "#64748b", width: 1, type: "dotted" },
-                  label: { formatter: "Hull 15%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
-                },
-                {
-                  xAxis: "17%",
-                  lineStyle: { color: T.amber, width: 2.2, type: "solid" },
-                  label: {
-                    formatter: "Andy Brickley (17%)\n95th %ile (Top 5%)",
-                    color: T.ink,
-                    backgroundColor: "rgba(255, 184, 28, 0.22)",
-                    borderColor: T.gold,
-                    borderWidth: 1,
-                    borderRadius: 6,
-                    padding: [4, 8],
-                    fontWeight: 700,
-                    fontSize: 11,
-                    position: "end",
-                  },
-                },
-                {
-                  xAxis: "18%",
-                  lineStyle: { color: T.blue, width: 1.2, type: "dotted" },
-                  label: { formatter: "Gretzky 18%", color: T.blue, fontSize: 10.5, fontWeight: 600, position: "insideMiddleTop" },
-                },
-              ],
+              data: isMobile()
+                ? [
+                    {
+                      xAxis: "12%",
+                      lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
+                      label: { formatter: "Median 12%", color: T.muted, fontSize: 10, fontWeight: 600, position: "insideEndTop" },
+                    },
+                    {
+                      xAxis: "17%",
+                      lineStyle: { color: T.amber, width: 2.2, type: "solid" },
+                      label: {
+                        formatter: "Brickley 17%\n95th %ile",
+                        color: T.ink,
+                        backgroundColor: "rgba(255, 184, 28, 0.24)",
+                        borderColor: T.gold,
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        padding: [3, 6],
+                        fontWeight: 700,
+                        fontSize: 10,
+                        position: "end",
+                      },
+                    },
+                  ]
+                : [
+                    {
+                      xAxis: "12%",
+                      lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
+                      label: { formatter: "Median 12%", color: T.muted, fontSize: 10.5, fontWeight: 600, position: "insideEndTop" },
+                    },
+                    {
+                      xAxis: "13%",
+                      lineStyle: { color: "#64748b", width: 1, type: "dotted" },
+                      label: { formatter: "Ovechkin 13%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
+                    },
+                    {
+                      xAxis: "15%",
+                      lineStyle: { color: "#64748b", width: 1, type: "dotted" },
+                      label: { formatter: "Hull 15%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
+                    },
+                    {
+                      xAxis: "17%",
+                      lineStyle: { color: T.amber, width: 2.2, type: "solid" },
+                      label: {
+                        formatter: "Andy Brickley (17%)\n95th %ile (Top 5%)",
+                        color: T.ink,
+                        backgroundColor: "rgba(255, 184, 28, 0.22)",
+                        borderColor: T.gold,
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        padding: [4, 8],
+                        fontWeight: 700,
+                        fontSize: 11,
+                        position: "end",
+                      },
+                    },
+                    {
+                      xAxis: "18%",
+                      lineStyle: { color: T.blue, width: 1.2, type: "dotted" },
+                      label: { formatter: "Gretzky 18%", color: T.blue, fontSize: 10.5, fontWeight: 600, position: "insideMiddleTop" },
+                    },
+                  ],
             },
           },
         ],
@@ -473,7 +499,7 @@
     ];
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 158, right: 56, top: 20, bottom: 28 },
+      grid: { left: 10, right: 48, top: 20, bottom: 28, containLabel: true },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -631,7 +657,7 @@
 
     chart.setOption({
       animationDuration: 500,
-      grid: { left: 152, right: 64, top: 10, bottom: 26 },
+      grid: { left: 10, right: 56, top: 10, bottom: 26, containLabel: true },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -839,7 +865,7 @@
     ];
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 118, right: 50, top: 14, bottom: 26 },
+      grid: { left: 10, right: 46, top: 14, bottom: 26, containLabel: true },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -872,7 +898,7 @@
     ];
     chart.setOption({
       animationDuration: 550,
-      grid: { left: 124, right: 64, top: 14, bottom: 26 },
+      grid: { left: 10, right: 56, top: 14, bottom: 26, containLabel: true },
       tooltip: {
         ...stripeTooltip(false),
         trigger: "axis",
@@ -1000,7 +1026,7 @@
       const top = dc.topLinemates.slice(0, 10).reverse();
       cLm.setOption({
         animationDuration: 550,
-        grid: { left: 132, right: 24, top: 30, bottom: 24 },
+        grid: { left: 10, right: 20, top: 30, bottom: 24, containLabel: true },
         legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 10 } },
         tooltip: {
           ...stripeTooltip(false),
@@ -1036,7 +1062,7 @@
       const pick = dc.topGoalies.filter((g) => gNames[g.name]).slice(0, 10).reverse();
       cGl.setOption({
         animationDuration: 550,
-        grid: { left: 138, right: 44, top: 14, bottom: 24 },
+        grid: { left: 10, right: 40, top: 14, bottom: 24, containLabel: true },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1072,7 +1098,7 @@
       const top = dc.topOpponents.slice(0, 10).reverse();
       cOpp.setOption({
         animationDuration: 550,
-        grid: { left: 120, right: 56, top: 14, bottom: 24 },
+        grid: { left: 10, right: 50, top: 14, bottom: 24, containLabel: true },
         tooltip: {
           ...stripeTooltip(false),
           trigger: "axis",
@@ -1836,7 +1862,7 @@
         { label: "UNH (NCAA)", g: 68, a: 69 },
       ];
       cPlay.setOption({
-        grid: { left: 96, right: 18, top: 30, bottom: 22 },
+        grid: { left: 10, right: 16, top: 30, bottom: 22, containLabel: true },
         legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 10.5 } },
         tooltip: { ...stripeTooltip(false), trigger: "axis", axisPointer: { type: "shadow" } },
         xAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%", color: T.muted, fontSize: 10 }, splitLine: { show: false } },
@@ -1858,7 +1884,7 @@
         { label: "Boston Bruins", val: 2.97, color: T.gold },
       ];
       cDisc.setOption({
-        grid: { left: 118, right: 44, top: 14, bottom: 24 },
+        grid: { left: 10, right: 42, top: 14, bottom: 24, containLabel: true },
         tooltip: { ...stripeTooltip(false), trigger: "axis", axisPointer: { type: "shadow" } },
         xAxis: { type: "value", max: 3.3, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10 } },
         yAxis: { type: "category", data: bars.map((b) => b.label), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11 } },

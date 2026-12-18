@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Brickley | Career Hockey &amp; Broadcast Archive | andybrickley.com</title>
   <meta name="description" content="Complete career hockey and broadcasting analytics for Andy Brickley: 95th-percentile NHL shooting accuracy, #1 U.S.-born NHL Mr. Irrelevant (#210), and 30 seasons calling Boston Bruins games." />
-  <link rel="stylesheet" href="styles.css?v=20261218c" />
+  <link rel="stylesheet" href="styles.css?v=20261218d" />
 </head>
 <body>
 
@@ -26,10 +26,22 @@
           <button type="button" class="mode-btn" data-mode="broadcast" role="tab" aria-selected="false">Broadcast Career (1996–Present)</button>
         </div>
 
+        <!-- Official NHL Team Logo Journey Pills (Mode-Aware) -->
+        <div class="team-pills" data-scope="playing" aria-label="NHL Franchises Played For">
+          <span class="team-pill"><img src="https://assets.nhle.com/logos/nhl/svg/PHI_light.svg" alt="Philadelphia Flyers" />PHI <em>#21</em></span>
+          <span class="team-pill"><img src="https://assets.nhle.com/logos/nhl/svg/PIT_light.svg" alt="Pittsburgh Penguins" />PIT <em>#2</em></span>
+          <span class="team-pill"><img src="https://assets.nhle.com/logos/nhl/svg/NJD_light.svg" alt="New Jersey Devils" />NJD <em>#4</em></span>
+          <span class="team-pill team-pill-bos"><img src="https://assets.nhle.com/logos/nhl/svg/BOS_light.svg" alt="Boston Bruins" />BOS <em>#25</em></span>
+          <span class="team-pill"><img src="https://assets.nhle.com/logos/nhl/svg/WPG_light.svg" alt="Winnipeg Jets" />WPG <em>#9/#10</em></span>
+        </div>
+
+        <div class="team-pills" data-scope="broadcast" aria-label="Boston Bruins Broadcast Tenure">
+          <span class="team-pill team-pill-bos"><img src="https://assets.nhle.com/logos/nhl/svg/BOS_light.svg" alt="Boston Bruins" />Boston Bruins <em>30 Seasons · 1996–Present</em></span>
+        </div>
+
         <div class="hero-meta">
           <span><strong>Draft</strong> 1980 Rd. 10, #210 (PHI)</span>
           <span><strong>College</strong> UNH Walk-On All-American</span>
-          <span><strong>Sweaters</strong> #21 · #2 · #4 · #25 · #9/#10</span>
           <a href="#sec-playing" id="jump-raw-data" class="hero-raw-link">Raw Data <span class="arrow">→</span></a>
         </div>
       </div>
@@ -675,7 +687,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261218c"></script>
-  <script src="app.js?v=20261218c"></script>
+  <script src="data.js?v=20261218d"></script>
+  <script src="app.js?v=20261218d"></script>
 </body>
 </html>

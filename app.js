@@ -2236,11 +2236,22 @@
         <th data-sort="eraAdjPts" class="num">Era-Adj${arrow("eraAdjPts")}</th>
         <th class="notes-col">Milestone</th>
       </tr>`;
+      const nhlLogos = {
+        "Philadelphia Flyers": "PHI",
+        "Pittsburgh Penguins": "PIT",
+        "New Jersey Devils": "NJD",
+        "Boston Bruins": "BOS",
+        "Winnipeg Jets": "WPG",
+      };
+      const teamLogo = (team) => {
+        const c = nhlLogos[team];
+        return c ? `<img class="tbl-logo" src="https://assets.nhle.com/logos/nhl/svg/${c}_light.svg" alt="" loading="lazy" />` : "";
+      };
       tbody.innerHTML = rows
         .map((r) => `<tr class="${r.competition === "Playoffs" && r.pts >= 15 ? "row-highlight" : ""}">
           <td>${r.season}</td>
           <td class="num">${r.age}</td>
-          <td><strong>${r.team}</strong></td>
+          <td>${teamLogo(r.team)}<strong>${r.team}</strong></td>
           <td>${r.league}</td>
           <td>${r.competition === "Playoffs" ? '<span class="po-tag">Playoffs</span>' : r.competition}</td>
           <td class="num">${fmtNum(r.gp)}</td>

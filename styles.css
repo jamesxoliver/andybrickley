@@ -2254,20 +2254,32 @@ body {
 }
 
 .jd-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(13, 19, 26, 0.08);
 }
 
-.jd-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+.jd-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jd-metric strong {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   color: var(--ink);
-  background: rgba(13, 19, 26, 0.055);
+  font-variant-numeric: tabular-nums;
+}
+
+.jd-metric span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-muted);
 }
 
 @media (max-width: 680px) {

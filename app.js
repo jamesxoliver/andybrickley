@@ -2622,32 +2622,48 @@
         alt: "Andy Brickley at UNH",
         year: "1979–1982",
         title: "UNH Walk-On to First-Team All-American",
-        text: "Melrose High kid who walked onto Charlie Holt's roster at the University of New Hampshire, racked up 137 points (68G, 69A) in 93 games, earned 1982 First-Team All-American and Hobey Baker finalist honors, and led the Wildcats to the NCAA Frozen Four.",
-        stats: ["93 GP", "68G, 69A (137 PTS)", "1982 All-American", "UNH Hall of Fame (1998)"],
+        text: "Melrose High kid who walked onto Charlie Holt's roster at the University of New Hampshire, earned First-Team All-American and Hobey Baker finalist honors, and led the Wildcats to the 1982 NCAA Frozen Four.",
+        stats: [
+          { num: "137", label: "Points in 93 GP (68G, 69A)" },
+          { num: "1982", label: "First-Team All-American" },
+          { num: "1998", label: "UNH Athletics Hall of Fame" },
+        ],
       },
       draft: {
         img: "img/brick-flyers.jpg?v=3",
         alt: "Andy Brickley drafted by Philadelphia Flyers",
         year: "June 11, 1980",
         title: "Pick #210 of 210: The Greatest American Mr. Irrelevant",
-        text: "Selected dead last by the Philadelphia Flyers in Montreal. Eight of the ten players taken 210th overall in the 1980s never played an NHL game. Brickley became the first American last-overall pick to reach the NHL and still holds the U.S. final-pick records for points and goals.",
-        stats: ["#210 of 210 (PHI)", "1st U.S. Final Pick in NHL", "#1 U.S. Final Pick PTS (222)", "#1 U.S. Final Pick Goals (82)"],
+        text: "Selected dead last by the Philadelphia Flyers in Montreal. Eight of the ten players taken 210th overall in the 1980s never played an NHL game. Brickley became the first American last-overall pick to reach the NHL.",
+        stats: [
+          { num: "#210", label: "Final Pick of 1980 Draft (PHI)" },
+          { num: "1st", label: "U.S. Final Pick to Play in NHL" },
+          { num: "222", label: "#1 U.S. Final-Pick NHL Points" },
+        ],
       },
       nhl: {
         img: "img/brick-bruins.jpg?v=3",
         alt: "Andy Brickley with the Boston Bruins",
         year: "1982–1994",
         title: "11 NHL Seasons, 95th-Percentile Sharpshooter",
-        text: "Played 385 NHL games across five franchises (PHI, PIT, NJD, BOS, WPG) and finished in the 95th percentile of all-time NHL forwards in shooting accuracy (17%). Wearing #25 at Boston Garden, he peaked at age 30 with a 96.3-point 82-game pace and 36% shooting.",
-        stats: ["385 NHL GP", "82G, 140A (222 PTS)", "17% S% (95th Percentile)", "113 PTS in Boston #25"],
+        text: "Skated across five franchises (PHI, PIT, NJD, BOS, WPG) and finished #83 all-time among NHL forwards in shooting accuracy. Wearing #25 at Boston Garden, he peaked at age 30 with a 96.3-point 82-game pace.",
+        stats: [
+          { num: "385", label: "NHL Games (82G, 140A)" },
+          { num: "17%", label: "Career Shooting (95th Percentile)" },
+          { num: "113", label: "NHL Points in Boston #25" },
+        ],
       },
       nesn: {
         img: "img/brick-nesn.jpg?v=3",
         alt: "Andy Brickley NESN Bruins broadcaster",
         year: "1996–Present",
         title: "30 Seasons Calling the Boston Bruins",
-        text: "The longest-tenured color analyst in Boston Bruins history (30 seasons, 29 on TV, 2,000+ broadcasts). Called 21 playoff runs, 3 Stanley Cup Finals, 16 Game 7s, and the 2011 Stanley Cup championship, plus won a 2018 Emmy hosting On Course with Andy Brickley.",
-        stats: ["#1 Bruins Color Analyst", "29% of Franchise History", "21 Playoff Runs", "2011 Stanley Cup"],
+        text: "The longest-tenured color analyst in Boston Bruins history (29 seasons on TV, 2,000+ broadcasts). Called 21 playoff runs, 3 Stanley Cup Finals, 16 Game 7s, and won a 2018 Emmy hosting On Course with Andy Brickley.",
+        stats: [
+          { num: "#1", label: "All-Time Bruins Color Analyst" },
+          { num: "29%", label: "of Bruins History Played or Called" },
+          { num: "2011", label: "Stanley Cup Championship Called" },
+        ],
       },
     };
 
@@ -2683,7 +2699,9 @@
       yrEl.textContent = d.year;
       tEl.textContent = d.title;
       txtEl.textContent = d.text;
-      stEl.innerHTML = d.stats.map((s) => `<span class="jd-chip">${s}</span>`).join("");
+      stEl.innerHTML = d.stats
+        .map((s) => `<div class="jd-metric"><strong>${s.num}</strong><span>${s.label}</span></div>`)
+        .join("");
 
       list.querySelectorAll(".journey-btn").forEach((b) => {
         const isAct = b.dataset.era === key;

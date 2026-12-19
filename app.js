@@ -375,7 +375,7 @@
                       xAxis: "17%",
                       lineStyle: { color: T.amber, width: 2.2, type: "solid" },
                       label: {
-                        formatter: "Brickley 17%\n95th %ile",
+                        formatter: "Brickley 17%\n95th percentile",
                         color: T.ink,
                         backgroundColor: "rgba(255, 184, 28, 0.24)",
                         borderColor: T.gold,
@@ -408,7 +408,7 @@
                       xAxis: "17%",
                       lineStyle: { color: T.amber, width: 2.2, type: "solid" },
                       label: {
-                        formatter: "Andy Brickley (17%)\n95th %ile (Top 5%)",
+                        formatter: "Andy Brickley (17%)\n95th percentile (Top 5%)",
                         color: T.ink,
                         backgroundColor: "rgba(255, 184, 28, 0.22)",
                         borderColor: T.gold,
@@ -864,7 +864,7 @@
       { label: "Alex Ovechkin", sub: "Career NHL S%", val: 12.9, color: T.blue },
       { label: "Sidney Crosby", sub: "Career NHL S%", val: 14.6, color: T.blue },
       { label: "Brett Hull", sub: "Career NHL S%", val: 15.2, color: T.blue },
-      { label: "Andy Brickley", sub: "82 G / 484 SOG (95th %ile)", val: 16.94, color: T.gold },
+      { label: "Andy Brickley", sub: "82 G / 484 SOG (95th percentile)", val: 16.94, color: T.gold },
       { label: "Wayne Gretzky", sub: "894 G / 5,088 SOG", val: 17.57, color: T.ink },
     ];
     chart.setOption({

@@ -263,7 +263,7 @@
               {
                 yAxis: 0.500,
                 lineStyle: { color: "rgba(13,19,26,0.35)", width: 1.2, type: "dashed" },
-                label: { formatter: ".500", color: T.ink, fontSize: 9.5, fontWeight: 700, position: "insideStartTop" },
+                label: { formatter: ".500", color: T.ink, fontSize: 9.5, fontWeight: 700, position: "insideEndTop", backgroundColor: "rgba(255,255,255,0.88)", padding: [1, 4], borderRadius: 4 },
               },
               { xAxis: "2000", lineStyle: { color: "rgba(13,19,26,0.16)", width: 1, type: "solid" }, label: { show: false } },
               { xAxis: "2005", lineStyle: { color: "rgba(181,122,0,0.45)", width: 1.2, type: "solid" }, label: { show: false } },
@@ -369,7 +369,7 @@
                     {
                       xAxis: "12%",
                       lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
-                      label: { formatter: "Median 12%", color: T.muted, fontSize: 10, fontWeight: 600, position: "insideEndTop" },
+                      label: { formatter: "Median 12%", color: T.muted, fontSize: 10, fontWeight: 600, position: "end", distance: 6 },
                     },
                     {
                       xAxis: "17%",
@@ -480,7 +480,7 @@
               symbol: "none",
               silent: true,
               lineStyle: { color: T.blue, width: 1.4, type: "dashed" },
-              label: { formatter: "NHL Median 12%", color: T.blue, fontWeight: 600, fontSize: 11, position: "insideEndTop" },
+              label: { formatter: "NHL Median 12%", color: T.blue, fontWeight: 600, fontSize: 10.5, position: "insideEndTop", backgroundColor: "rgba(255,255,255,0.92)", padding: [2, 5], borderRadius: 4 },
               data: [{ yAxis: 11.95 }],
             },
           },
@@ -669,6 +669,7 @@
       },
       xAxis: {
         type: "value",
+        splitNumber: isMobile() ? 3 : 5,
         splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
         axisLabel: { color: T.muted, fontSize: 10.5 },
       },
@@ -958,10 +959,11 @@
           return `<div style="font-weight:700;">${d.eraGroup}</div><div><strong>${d.ptsPct.toFixed(3)} PTS%</strong> (${rec})</div><div style="color:${T.muted};">${d.seasons} seasons · ${d.playoffSeasons} playoffs</div>`;
         },
       },
-      xAxis: { type: "value", max: 0.75, axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
-      yAxis: { type: "category", data: data.map((d) => d.eraGroup), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 500 } },
+      xAxis: { type: "value", max: 0.75, splitNumber: isMobile() ? 3 : 5, axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
+      yAxis: { type: "category", data: data.map((d) => d.eraGroup), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 11, fontWeight: 500, interval: 0 } },
       series: [{
         type: "bar",
+        z: 5,
         barWidth: 22,
         data: data.map((d) => ({ value: d.ptsPct, itemStyle: { color: d.eraGroup.includes("Jack Edwards") ? T.gold : T.blue, borderRadius: [0, 6, 6, 0] } })),
         label: { show: true, position: "right", formatter: (p) => p.value.toFixed(3), color: T.ink, fontSize: 11.5, fontWeight: 700, backgroundColor: "#ffffff", padding: [1, 3] },
@@ -993,7 +995,7 @@
           return `<div style="font-weight:700;">${d.name} (${d.years})</div><div><strong>${d.seasons} seasons</strong> · ${d.role}</div><div style="color:${T.muted};">${d.note}</div>`;
         },
       },
-      xAxis: { type: "value", max: 50, axisLabel: { formatter: "{value} yrs", color: T.muted, fontSize: 11 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
+      xAxis: { type: "value", max: 50, splitNumber: isMobile() ? 3 : 5, axisLabel: { formatter: (v) => (isMobile() ? `${v}` : `${v} yrs`), color: T.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } } },
       yAxis: {
         type: "category",
         data: data.map((d) => `${d.name} (${d.role.includes("Color") ? "Color" : "PBP"})`),
@@ -1029,7 +1031,7 @@
       const top = dc.topLinemates.slice(0, 10).reverse();
       cLm.setOption({
         animationDuration: 550,
-        grid: { left: 10, right: 20, top: 30, bottom: 24, containLabel: true },
+        grid: { left: 10, right: 20, top: isMobile() ? 46 : 34, bottom: 24, containLabel: true },
         legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 10 } },
         tooltip: {
           ...stripeTooltip(false),
@@ -1132,6 +1134,7 @@
           axisLine: { show: false },
           axisTick: { show: false },
           axisLabel: {
+            interval: 0,
             formatter: (code) => {
               const label = oNames[code] || code;
               return activeLogoCodes.has(code) ? `{${code}|}  {nm|${label}}` : `{nm|${label}}`;
@@ -1350,6 +1353,7 @@
           type: "value",
           min: 0.45,
           max: 0.70,
+          splitNumber: isMobile() ? 3 : 5,
           axisLabel: { formatter: (v) => `.${Math.round(v * 1000)}`, color: T.muted, fontSize: 10.5 },
           splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
         },
@@ -1359,6 +1363,7 @@
           axisLine: { show: false },
           axisTick: { show: false },
           axisLabel: {
+            interval: 0,
             formatter: (code) => {
               const row = sorted.find((x) => x.opp === code);
               const nm = isMobile() ? code : (names[code] || code);
@@ -1369,6 +1374,7 @@
         },
         series: [{
           type: "bar",
+          z: 5,
           barWidth: 16,
           data: sorted.map((d) => ({
             value: d.ptsPct,
@@ -1429,7 +1435,7 @@
             data: rows.map((d) => d.label),
             axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
             axisTick: { show: false },
-            axisLabel: { color: T.ink, fontSize: 10, fontWeight: 600 },
+            axisLabel: { color: T.ink, fontSize: 10, fontWeight: 600, interval: 0 },
           },
           yAxis: {
             type: "value",
@@ -1440,14 +1446,16 @@
           },
           series: [{
             type: "bar",
+            z: 5,
             barWidth: "52%",
             data: rows.map((d) => ({ value: d.val, itemStyle: { color: d.color, borderRadius: [6, 6, 0, 0] } })),
             label: { show: true, position: "top", formatter: (p) => p.value.toFixed(3), fontSize: 11, fontWeight: 700, color: T.ink },
             markLine: {
               symbol: "none",
               silent: true,
+              z: 1,
               lineStyle: { color: T.ink, width: 1.2, type: "dashed" },
-              label: { formatter: ".500", color: T.ink, fontSize: 10, fontWeight: 700, position: "insideEndTop" },
+              label: { formatter: ".500", color: T.ink, fontSize: 10, fontWeight: 700, position: "insideStartTop", backgroundColor: "rgba(255,255,255,0.92)", padding: [1, 4], borderRadius: 4 },
               data: [{ yAxis: 0.500 }],
             },
           }],
@@ -1477,10 +1485,10 @@
           },
           xAxis: {
             type: "category",
-            data: rows.map((d) => d.label),
+            data: rows.map((d) => (isMobile() ? d.label.replace(" Period", "").replace("Overtime", "OT") : d.label)),
             axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
             axisTick: { show: false },
-            axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600 },
+            axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600, interval: 0 },
           },
           yAxis: {
             type: "value",
@@ -1593,10 +1601,10 @@
           },
           xAxis: {
             type: "category",
-            data: rows.map((d) => d.label),
+            data: rows.map((d) => (isMobile() ? d.label.replace("All Non-Revenge", "Non-Rev") : d.label)),
             axisLine: { lineStyle: { color: "rgba(13,19,26,0.16)" } },
             axisTick: { show: false },
-            axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 },
+            axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600, interval: 0 },
           },
           yAxis: {
             type: "value",
@@ -1770,10 +1778,11 @@
                     <div style="color:${T.muted};">${d.gp} Regular-Season Games</div>`;
           },
         },
-        xAxis: { type: "value", min: 0.3, max: 0.8, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
-        yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600 } },
+        xAxis: { type: "value", min: 0.3, max: 0.8, splitNumber: isMobile() ? 3 : 5, splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } }, axisLabel: { color: T.muted, fontSize: 10.5 } },
+        yAxis: { type: "category", data: rows.map((d) => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: T.ink, fontSize: 10.5, fontWeight: 600, interval: 0 } },
         series: [{
           type: "bar",
+          z: 5,
           barWidth: 14,
           data: rows.map((d) => ({
             value: d.ptsPct,

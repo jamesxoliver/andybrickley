@@ -973,6 +973,7 @@ def main():
         "playingSuperCuts": json.loads((BASE_DIR / "nhl_supercuts_exact.json").read_text(encoding="utf-8")),
         "playingExtras": json.loads((BASE_DIR / "nhl_playing_extras.json").read_text(encoding="utf-8")),
         "broadcastLore": json.loads((BASE_DIR / "bruins_broadcast_lore.json").read_text(encoding="utf-8")),
+        "nhlForwardsCohort": json.loads((BASE_DIR / "nhl_forwards_cohort.json").read_text(encoding="utf-8")),
         "shootingAccuracy": {
             "cohortN": 1635,
             "minShots": 400,

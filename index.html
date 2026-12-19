@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="From Mr. Irrelevant to Brick. | andybrickley.com" />
   <meta name="twitter:description" content="11-year NHL career, #1 American Mr. Irrelevant (#210), 95th-percentile shooter, and 30 seasons as the television voice of the Boston Bruins." />
   <meta name="twitter:image" content="https://andybrickley.com/og-card.png" />
-  <link rel="stylesheet" href="styles.css?v=20261219r" />
+  <link rel="stylesheet" href="styles.css?v=20261219s" />
 </head>
 <body>
 
@@ -213,21 +213,20 @@
           </div>
 
           <div class="star-compare-bar" id="star-compare-bar">
-            <label for="star-compare-select" class="star-compare-label">Compare on bell curve:</label>
-            <select id="star-compare-select" class="star-compare-select" aria-label="Compare Andy Brickley shooting accuracy to an NHL star">
-              <option value="">Choose an NHL star...</option>
-              <option value="David Pastrnak">David Pastrnak (BOS)</option>
-              <option value="Patrice Bergeron">Patrice Bergeron (BOS)</option>
-              <option value="Brad Marchand">Brad Marchand (BOS)</option>
-              <option value="Connor McDavid">Connor McDavid (EDM)</option>
-              <option value="Auston Matthews">Auston Matthews (TOR)</option>
-              <option value="Nathan MacKinnon">Nathan MacKinnon (COL)</option>
-              <option value="Alex Ovechkin">Alex Ovechkin (WSH)</option>
-              <option value="Sidney Crosby">Sidney Crosby (PIT)</option>
-              <option value="Brett Hull">Brett Hull (HOF)</option>
-              <option value="Wayne Gretzky">Wayne Gretzky (HOF)</option>
-              <option value="Mario Lemieux">Mario Lemieux (HOF)</option>
-            </select>
+            <label for="star-compare-input" class="star-compare-label">Compare on bell curve:</label>
+            <div class="star-search-wrap">
+              <input
+                type="text"
+                id="star-compare-input"
+                class="star-compare-input"
+                placeholder="Search any of 1,681 NHL forwards (e.g. Pastrnak, Neely, Gretzky)..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search any NHL forward to compare shooting accuracy"
+              />
+              <button type="button" id="star-compare-clear" class="star-clear-btn" hidden aria-label="Clear selected player">×</button>
+              <div id="star-compare-menu" class="star-search-menu" hidden role="listbox"></div>
+            </div>
             <span class="star-compare-readout" id="star-compare-readout"></span>
           </div>
 
@@ -743,7 +742,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261219r"></script>
-  <script src="app.js?v=20261219r"></script>
+  <script src="data.js?v=20261219s"></script>
+  <script src="app.js?v=20261219s"></script>
 </body>
 </html>

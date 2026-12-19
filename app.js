@@ -304,7 +304,13 @@
   };
 
   function getSelectedStar() {
-    return state.compareStar && STAR_BENCHMARKS[state.compareStar]
+    if (!state.compareStar) return null;
+    const cohort = CAREER_DATA.nhlForwardsCohort || [];
+    const hit = cohort.find((r) => r[0] === state.compareStar);
+    if (hit) {
+      return { name: hit[0], g: hit[1], shots: hit[2], sPct: hit[3], rank: hit[4], pct: hit[5] };
+    }
+    return STAR_BENCHMARKS[state.compareStar]
       ? { name: state.compareStar, ...STAR_BENCHMARKS[state.compareStar] }
       : null;
   }
@@ -323,7 +329,8 @@
       : diff < 0
         ? `<em>Within ${Math.abs(diff)}% of ${selStar.name.split(" ").slice(-1)[0]}</em> (17% vs. ${selStar.sPct}%)`
         : `<em>Tied at 17%</em>`;
-    cmpOut.innerHTML = `${verdict}, ${selStar.g}G on ${selStar.shots.toLocaleString()} SOG`;
+    const rankStr = selStar.rank ? `, #${selStar.rank.toLocaleString()} all-time` : "";
+    cmpOut.innerHTML = `${verdict} (${selStar.g}G / ${selStar.shots.toLocaleString()} SOG${rankStr})`;
   }
 
   function buildBellMarkLines() {
@@ -353,8 +360,9 @@
     ];
 
     if (selStar) {
+      const clampedBin = Math.max(4, Math.min(23, selStar.sPct));
       lines.push({
-        xAxis: `${selStar.sPct}%`,
+        xAxis: `${clampedBin}%`,
         lineStyle: { color: T.blue, width: 2.2, type: "solid" },
         label: {
           formatter: `${selStar.name.split(" ").slice(-1)[0]} (${selStar.sPct}%)`,
@@ -365,7 +373,7 @@
           fontWeight: 700,
           fontSize: 10.5,
           position: "end",
-          distance: selStar.sPct === 18 ? 30 : 8,
+          distance: clampedBin === 17 || clampedBin === 18 ? 34 : 8,
         },
       });
     } else if (!isMobile()) {
@@ -2646,10 +2654,18 @@
     window.addEventListener("hashchange", openDetailsFromHash);
     const jumpRaw = document.getElementById("jump-raw-data");
     if (jumpRaw) jumpRaw.addEventListener("click", () => { const det = document.getElementById("sec-playing"); if (det) det.open = true; });
-    const starSelect = document.getElementById("star-compare-select");
-    if (starSelect) {
-      starSelect.addEventListener("change", (e) => {
-        state.compareStar = e.target.value;
+    const starInput = document.getElementById("star-compare-input");
+    const starMenu = document.getElementById("star-compare-menu");
+    const starClear = document.getElementById("star-compare-clear");
+    if (starInput && starMenu) {
+      const cohort = CAREER_DATA.nhlForwardsCohort || [];
+      const featured = ["David Pastrnak", "Patrice Bergeron", "Brad Marchand", "Cam Neely", "Connor McDavid", "Auston Matthews", "Alex Ovechkin", "Sidney Crosby", "Wayne Gretzky", "Mario Lemieux"];
+
+      const applyStar = (name) => {
+        state.compareStar = name;
+        starInput.value = name;
+        if (starClear) starClear.hidden = !name;
+        starMenu.hidden = true;
         updateStarCompareReadout();
         const chart = getChart("chart-accuracy");
         if (chart && state.accuracyMode === "bellcurve") {
@@ -2657,6 +2673,61 @@
         } else {
           renderAccuracyChart();
         }
+      };
+
+      const renderMenu = (qRaw) => {
+        const q = qRaw.trim().toLowerCase();
+        let hits;
+        if (!q) {
+          hits = featured.map((nm) => cohort.find((r) => r[0] === nm)).filter(Boolean);
+        } else {
+          hits = cohort
+            .filter((r) => r[0].toLowerCase().includes(q))
+            .sort((a, b) => {
+              const aStarts = a[0].toLowerCase().startsWith(q) || a[0].toLowerCase().includes(" " + q) ? 1 : 0;
+              const bStarts = b[0].toLowerCase().startsWith(q) || b[0].toLowerCase().includes(" " + q) ? 1 : 0;
+              if (bStarts !== aStarts) return bStarts - aStarts;
+              return b[1] - a[1]; // higher career goals first
+            })
+            .slice(0, 10);
+        }
+        if (!hits.length) {
+          starMenu.innerHTML = `<div class="star-opt"><span>No NHL forward (≥400 SOG) matched "${qRaw}"</span></div>`;
+        } else {
+          starMenu.innerHTML = hits
+            .map((r) => `<button type="button" class="star-opt" data-name="${r[0]}"><strong>${r[0]}</strong><span>${r[3]}% (#${r[4]})</span></button>`)
+            .join("");
+        }
+        starMenu.hidden = false;
+      };
+
+      starInput.addEventListener("focus", () => renderMenu(starInput.value));
+      starInput.addEventListener("input", () => {
+        if (starClear) starClear.hidden = !starInput.value;
+        renderMenu(starInput.value);
+      });
+      starInput.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          starMenu.hidden = true;
+        } else if (e.key === "Enter") {
+          const firstOpt = starMenu.querySelector(".star-opt[data-name]");
+          if (firstOpt) {
+            e.preventDefault();
+            applyStar(firstOpt.dataset.name);
+          }
+        }
+      });
+      starMenu.addEventListener("mousedown", (e) => {
+        const opt = e.target.closest(".star-opt[data-name]");
+        if (!opt) return;
+        e.preventDefault();
+        applyStar(opt.dataset.name);
+      });
+      if (starClear) {
+        starClear.addEventListener("click", () => applyStar(""));
+      }
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".star-search-wrap")) starMenu.hidden = true;
       });
     }
 

@@ -1722,13 +1722,16 @@ body {
 
   .mode-switcher {
     width: 100%;
-    display: flex;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
   }
 
   .mode-btn {
-    flex: 1;
-    padding: 10px 8px;
-    font-size: 12px;
+    min-width: 0;
+    padding: 10px 10px;
+    font-size: 13px;
     line-height: 1.2;
     text-align: center;
     white-space: nowrap;

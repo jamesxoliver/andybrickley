@@ -2694,9 +2694,8 @@
       }
       activeKey = key;
       const d = ERAS[key];
-      imgEl.src = d.img;
-      imgEl.alt = d.alt;
-      yrEl.textContent = d.year;
+      if (imgEl) { imgEl.src = d.img; imgEl.alt = d.alt; }
+      if (yrEl) yrEl.textContent = d.year;
       tEl.textContent = d.title;
       txtEl.textContent = d.text;
       stEl.innerHTML = d.stats

@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="From Mr. Irrelevant to Brick. | andybrickley.com" />
   <meta name="twitter:description" content="11-year NHL career, #1 American Mr. Irrelevant (#210), 95th-percentile shooter, and 30 seasons as the television voice of the Boston Bruins." />
   <meta name="twitter:image" content="https://andybrickley.com/og-card.png" />
-  <link rel="stylesheet" href="styles.css?v=20261219o" />
+  <link rel="stylesheet" href="styles.css?v=20261219p" />
 </head>
 <body>
 
@@ -210,6 +210,25 @@
               <button type="button" class="seg-tab" data-mode="seasons">By Season (36%)</button>
               <button type="button" class="seg-tab" data-mode="splits">Team &amp; Home/Road</button>
             </div>
+          </div>
+
+          <div class="star-compare-bar" id="star-compare-bar">
+            <label for="star-compare-select" class="star-compare-label">Compare on bell curve:</label>
+            <select id="star-compare-select" class="star-compare-select" aria-label="Compare Andy Brickley shooting accuracy to an NHL star">
+              <option value="">Choose an NHL star...</option>
+              <option value="David Pastrnak">David Pastrnak (BOS)</option>
+              <option value="Patrice Bergeron">Patrice Bergeron (BOS)</option>
+              <option value="Brad Marchand">Brad Marchand (BOS)</option>
+              <option value="Connor McDavid">Connor McDavid (EDM)</option>
+              <option value="Auston Matthews">Auston Matthews (TOR)</option>
+              <option value="Nathan MacKinnon">Nathan MacKinnon (COL)</option>
+              <option value="Alex Ovechkin">Alex Ovechkin (WSH)</option>
+              <option value="Sidney Crosby">Sidney Crosby (PIT)</option>
+              <option value="Brett Hull">Brett Hull (HOF)</option>
+              <option value="Wayne Gretzky">Wayne Gretzky (HOF)</option>
+              <option value="Mario Lemieux">Mario Lemieux (HOF)</option>
+            </select>
+            <span class="star-compare-readout" id="star-compare-readout"></span>
           </div>
 
           <div id="chart-accuracy" class="echart-box echart-lg"></div>
@@ -724,7 +743,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261219o"></script>
-  <script src="app.js?v=20261219o"></script>
+  <script src="data.js?v=20261219p"></script>
+  <script src="app.js?v=20261219p"></script>
 </body>
 </html>

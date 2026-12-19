@@ -289,6 +289,107 @@
   }
 
   // 3. LEAD PLAYING CHART: Shooting Accuracy Precision Lab (Bell Curve / By Season / Splits)
+  const STAR_BENCHMARKS = {
+    "David Pastrnak": { sPct: 14, g: 431, shots: 3172 },
+    "Patrice Bergeron": { sPct: 11, g: 427, shots: 3974 },
+    "Brad Marchand": { sPct: 15, g: 453, shots: 2979 },
+    "Connor McDavid": { sPct: 15, g: 433, shots: 2816 },
+    "Auston Matthews": { sPct: 15, g: 444, shots: 2872 },
+    "Nathan MacKinnon": { sPct: 11, g: 430, shots: 3913 },
+    "Alex Ovechkin": { sPct: 13, g: 932, shots: 7157 },
+    "Sidney Crosby": { sPct: 15, g: 665, shots: 4537 },
+    "Brett Hull": { sPct: 15, g: 741, shots: 4876 },
+    "Wayne Gretzky": { sPct: 18, g: 894, shots: 5088 },
+    "Mario Lemieux": { sPct: 19, g: 690, shots: 3633 },
+  };
+
+  function getSelectedStar() {
+    return state.compareStar && STAR_BENCHMARKS[state.compareStar]
+      ? { name: state.compareStar, ...STAR_BENCHMARKS[state.compareStar] }
+      : null;
+  }
+
+  function updateStarCompareReadout() {
+    const cmpOut = document.getElementById("star-compare-readout");
+    if (!cmpOut) return;
+    const selStar = getSelectedStar();
+    if (!selStar) {
+      cmpOut.textContent = "";
+      return;
+    }
+    const diff = 17 - selStar.sPct;
+    const verdict = diff > 0
+      ? `<em>Brickley +${diff}% higher</em> (17% vs. ${selStar.sPct}%)`
+      : diff < 0
+        ? `<em>Within ${Math.abs(diff)}% of ${selStar.name.split(" ").slice(-1)[0]}</em> (17% vs. ${selStar.sPct}%)`
+        : `<em>Tied at 17%</em>`;
+    cmpOut.innerHTML = `${verdict}, ${selStar.g}G on ${selStar.shots.toLocaleString()} SOG`;
+  }
+
+  function buildBellMarkLines() {
+    const selStar = getSelectedStar();
+    const lines = [
+      {
+        xAxis: "12%",
+        lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
+        label: { formatter: "Median 12%", color: T.muted, fontSize: 10, fontWeight: 600, position: "end", distance: 6 },
+      },
+      {
+        xAxis: "17%",
+        lineStyle: { color: T.amber, width: 2.2, type: "solid" },
+        label: {
+          formatter: isMobile() ? "Brickley 17%\n95th percentile" : "Andy Brickley (17%)\n95th percentile (Top 5%)",
+          color: T.ink,
+          backgroundColor: "rgba(255, 184, 28, 0.24)",
+          borderColor: T.gold,
+          borderWidth: 1,
+          borderRadius: 6,
+          padding: isMobile() ? [3, 6] : [4, 8],
+          fontWeight: 700,
+          fontSize: isMobile() ? 10 : 11,
+          position: "end",
+        },
+      },
+    ];
+
+    if (selStar) {
+      lines.push({
+        xAxis: `${selStar.sPct}%`,
+        lineStyle: { color: T.blue, width: 2.2, type: "solid" },
+        label: {
+          formatter: `${selStar.name.split(" ").slice(-1)[0]} (${selStar.sPct}%)`,
+          color: "#ffffff",
+          backgroundColor: T.blue,
+          borderRadius: 6,
+          padding: [4, 8],
+          fontWeight: 700,
+          fontSize: 10.5,
+          position: "end",
+          distance: selStar.sPct === 18 ? 30 : 8,
+        },
+      });
+    } else if (!isMobile()) {
+      lines.push(
+        {
+          xAxis: "13%",
+          lineStyle: { color: "rgba(100,116,139,0.28)", width: 1, type: "dotted" },
+          label: { formatter: "Ovechkin 13%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
+        },
+        {
+          xAxis: "15%",
+          lineStyle: { color: "rgba(100,116,139,0.28)", width: 1, type: "dotted" },
+          label: { formatter: "Hull 15%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
+        },
+        {
+          xAxis: "18%",
+          lineStyle: { color: T.blue, width: 1.2, type: "dotted" },
+          label: { formatter: "Gretzky 18%", color: T.blue, fontSize: 10.5, fontWeight: 600, position: "insideMiddleTop" },
+        }
+      );
+    }
+    return lines;
+  }
+
   function renderAccuracyChart() {
     const chart = getChart("chart-accuracy");
     const acc = CAREER_DATA.shootingAccuracy;
@@ -297,41 +398,12 @@
     const titleEl = document.getElementById("acc-card-title");
     const subEl = document.getElementById("acc-card-sub");
     const cmpBar = document.getElementById("star-compare-bar");
-    const cmpOut = document.getElementById("star-compare-readout");
     if (cmpBar) cmpBar.style.display = state.accuracyMode === "bellcurve" ? "flex" : "none";
-
-    const STAR_BENCHMARKS = {
-      "David Pastrnak": { sPct: 14, g: 431, shots: 3172 },
-      "Patrice Bergeron": { sPct: 11, g: 427, shots: 3974 },
-      "Brad Marchand": { sPct: 15, g: 453, shots: 2979 },
-      "Connor McDavid": { sPct: 15, g: 433, shots: 2816 },
-      "Auston Matthews": { sPct: 15, g: 444, shots: 2872 },
-      "Nathan MacKinnon": { sPct: 11, g: 430, shots: 3913 },
-      "Alex Ovechkin": { sPct: 13, g: 932, shots: 7157 },
-      "Sidney Crosby": { sPct: 15, g: 665, shots: 4537 },
-      "Brett Hull": { sPct: 15, g: 741, shots: 4876 },
-      "Wayne Gretzky": { sPct: 18, g: 894, shots: 5088 },
-      "Mario Lemieux": { sPct: 19, g: 690, shots: 3633 },
-    };
 
     if (state.accuracyMode === "bellcurve") {
       titleEl.textContent = "All-Time NHL Forward Shooting Percentage Distribution";
       subEl.textContent = "Real 1%-bin histogram and smoothed bell curve across all 1,635 NHL forwards (≥400 SOG). Gold right tail marks the top 5%.";
-
-      const selStar = state.compareStar && STAR_BENCHMARKS[state.compareStar] ? { name: state.compareStar, ...STAR_BENCHMARKS[state.compareStar] } : null;
-      if (cmpOut) {
-        if (selStar) {
-          const diff = 17 - selStar.sPct;
-          const verdict = diff > 0
-            ? `<em>Brickley +${diff}% higher</em> (17% vs. ${selStar.sPct}%)`
-            : diff < 0
-              ? `<em>Within ${Math.abs(diff)}% of ${selStar.name.split(" ").slice(-1)[0]}</em> (17% vs. ${selStar.sPct}%)`
-              : `<em>Tied at 17%</em>`;
-          cmpOut.innerHTML = `${verdict}, ${selStar.g}G on ${selStar.shots.toLocaleString()} SOG`;
-        } else {
-          cmpOut.textContent = "";
-        }
-      }
+      updateStarCompareReadout();
 
       let cum = 0;
       const topShare = acc.bins.map((b) => {
@@ -397,87 +469,8 @@
             markLine: {
               symbol: "none",
               silent: true,
-              data: (() => {
-                const base = isMobile()
-                  ? [
-                      {
-                        xAxis: "12%",
-                        lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
-                        label: { formatter: "Median 12%", color: T.muted, fontSize: 10, fontWeight: 600, position: "end", distance: 6 },
-                      },
-                      {
-                        xAxis: "17%",
-                        lineStyle: { color: T.amber, width: 2.2, type: "solid" },
-                        label: {
-                          formatter: "Brickley 17%\n95th percentile",
-                          color: T.ink,
-                          backgroundColor: "rgba(255, 184, 28, 0.24)",
-                          borderColor: T.gold,
-                          borderWidth: 1,
-                          borderRadius: 6,
-                          padding: [3, 6],
-                          fontWeight: 700,
-                          fontSize: 10,
-                          position: "end",
-                        },
-                      },
-                    ]
-                  : [
-                      {
-                        xAxis: "12%",
-                        lineStyle: { color: T.muted, width: 1.2, type: "dashed" },
-                        label: { formatter: "Median 12%", color: T.muted, fontSize: 10.5, fontWeight: 600, position: "insideEndTop" },
-                      },
-                      {
-                        xAxis: "13%",
-                        lineStyle: { color: "rgba(100,116,139,0.28)", width: 1, type: "dotted" },
-                        label: { formatter: "Ovechkin 13%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
-                      },
-                      {
-                        xAxis: "15%",
-                        lineStyle: { color: "rgba(100,116,139,0.28)", width: 1, type: "dotted" },
-                        label: { formatter: "Hull 15%", color: "#64748b", fontSize: 10, position: "insideMiddleTop" },
-                      },
-                      {
-                        xAxis: "17%",
-                        lineStyle: { color: T.amber, width: 2.2, type: "solid" },
-                        label: {
-                          formatter: "Andy Brickley (17%)\n95th percentile (Top 5%)",
-                          color: T.ink,
-                          backgroundColor: "rgba(255, 184, 28, 0.22)",
-                          borderColor: T.gold,
-                          borderWidth: 1,
-                          borderRadius: 6,
-                          padding: [4, 8],
-                          fontWeight: 700,
-                          fontSize: 11,
-                          position: "end",
-                        },
-                      },
-                      {
-                        xAxis: "18%",
-                        lineStyle: { color: T.blue, width: 1.2, type: "dotted" },
-                        label: { formatter: "Gretzky 18%", color: T.blue, fontSize: 10.5, fontWeight: 600, position: "insideMiddleTop" },
-                      },
-                    ];
-                if (selStar) {
-                  base.push({
-                    xAxis: `${selStar.sPct}%`,
-                    lineStyle: { color: T.blue, width: 2.2, type: "solid" },
-                    label: {
-                      formatter: `${selStar.name.split(" ").slice(-1)[0]} (${selStar.sPct}%)`,
-                      color: "#ffffff",
-                      backgroundColor: T.blue,
-                      borderRadius: 6,
-                      padding: [3, 7],
-                      fontWeight: 700,
-                      fontSize: 10.5,
-                      position: "insideMiddleTop",
-                    },
-                  });
-                }
-                return base;
-              })(),
+              animationDuration: 240,
+              data: buildBellMarkLines(),
             },
           },
         ],
@@ -2657,7 +2650,13 @@
     if (starSelect) {
       starSelect.addEventListener("change", (e) => {
         state.compareStar = e.target.value;
-        renderAccuracyChart();
+        updateStarCompareReadout();
+        const chart = getChart("chart-accuracy");
+        if (chart && state.accuracyMode === "bellcurve") {
+          chart.setOption({ series: [{}, { markLine: { data: buildBellMarkLines() } }] });
+        } else {
+          renderAccuracyChart();
+        }
       });
     }
 

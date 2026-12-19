@@ -2131,17 +2131,26 @@
     return slider;
   }
 
-  function positionSlider(container, darkStyle) {
+  function positionSlider(container, darkStyle, instant = false) {
     if (!container) return;
     const active = container.querySelector(".active");
     if (!active || container.offsetParent === null) return;
+    const isNew = !container.querySelector(":scope > .glass-slider");
     const slider = ensureSlider(container, darkStyle);
     if (!slider) return;
     const w = active.offsetWidth;
     const x = active.offsetLeft;
     if (w > 0) {
-      slider.style.width = `${w}px`;
-      slider.style.transform = `translateX(${x}px)`;
+      if (isNew || instant) {
+        slider.style.transition = "none";
+        slider.style.width = `${w}px`;
+        slider.style.transform = `translateX(${x}px)`;
+        void slider.offsetWidth;
+        slider.style.transition = "";
+      } else {
+        slider.style.width = `${w}px`;
+        slider.style.transform = `translateX(${x}px)`;
+      }
     }
   }
 
@@ -2768,6 +2777,9 @@
         b.setAttribute("aria-expanded", isAct ? "true" : "false");
       });
       detail.hidden = false;
+      detail.classList.remove("is-anim");
+      void detail.offsetWidth;
+      detail.classList.add("is-anim");
     });
 
     if (closeBtn) closeBtn.addEventListener("click", closeDrawer);

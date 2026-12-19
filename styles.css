@@ -2492,3 +2492,49 @@ body {
     font-size: 13.5px;
   }
 }
+
+/* ==========================================================================
+   60/120FPS ANIMATION & GPU COMPOSITING POLISH
+   ========================================================================== */
+.mode-btn,
+.seg-tab {
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.apple-reveal {
+  will-change: auto;
+}
+
+.apple-reveal:not(.is-visible) {
+  will-change: opacity, transform;
+}
+
+.apple-reveal.is-visible {
+  will-change: auto;
+}
+
+/* Prevent sticky hover lift on touch devices */
+@media (hover: none) {
+  .dash-card:hover,
+  .dash-card-dark:hover,
+  .monument-stat:hover,
+  .journey-btn:hover .journey-media {
+    transform: none !important;
+    box-shadow: var(--glass-shadow) !important;
+  }
+}
+
+/* Eliminate iOS Safari scroll repaint stutter from fixed body gradient */
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+.journey-detail {
+  animation: none;
+}
+
+.journey-detail.is-anim {
+  animation: jdFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}

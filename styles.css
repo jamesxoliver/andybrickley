@@ -2126,3 +2126,170 @@ body {
     font-size: 12px;
   }
 }
+
+/* Interactive Expandable Journey Timeline Bubble & Detail Drawer */
+.journey-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  width: 100%;
+  color: inherit;
+}
+
+.journey-btn .journey-media {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), outline-color 200ms ease, box-shadow 240ms ease;
+}
+
+.journey-btn:hover .journey-media {
+  transform: scale(1.07);
+  box-shadow: 0 10px 22px -6px rgba(13, 19, 26, 0.24);
+}
+
+.journey-btn.is-active .journey-media {
+  transform: scale(1.1);
+  outline: 3px solid var(--gold);
+  box-shadow: 0 8px 24px -4px rgba(255, 184, 28, 0.48);
+}
+
+.journey-detail {
+  max-width: 720px;
+  margin: -12px 0 24px;
+  border-radius: 18px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  outline: 1px solid rgba(255, 184, 28, 0.38);
+  box-shadow: var(--glass-shadow);
+  padding: 18px 20px;
+  animation: jdFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes jdFadeIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.journey-detail-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.jd-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 2px solid #ffffff;
+  outline: 2px solid var(--gold);
+  box-shadow: 0 6px 16px -4px rgba(13, 19, 26, 0.18);
+}
+
+.jd-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.jd-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jd-year {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.2;
+}
+
+.jd-title {
+  margin: 2px 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.jd-close {
+  appearance: none;
+  border: 0;
+  background: rgba(13, 19, 26, 0.06);
+  color: var(--ink-body);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 160ms ease;
+}
+
+.jd-close:hover {
+  background: rgba(13, 19, 26, 0.12);
+}
+
+.jd-text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.jd-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jd-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(13, 19, 26, 0.055);
+}
+
+@media (max-width: 680px) {
+  .journey-detail {
+    padding: 15px 15px;
+    margin: -10px 0 20px;
+  }
+
+  .journey-detail-inner {
+    gap: 12px;
+  }
+
+  .jd-avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .jd-title {
+    font-size: 16px;
+  }
+
+  .jd-text {
+    font-size: 14px;
+  }
+}

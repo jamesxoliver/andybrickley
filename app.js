@@ -2609,11 +2609,99 @@
     });
   }
 
+  // 5. Interactive Hero Journey Timeline Drawer
+  function initJourneyTimeline() {
+    const list = document.getElementById("journey-timeline");
+    const detail = document.getElementById("journey-detail");
+    const closeBtn = document.getElementById("jd-close");
+    if (!list || !detail) return;
+
+    const ERAS = {
+      unh: {
+        img: "img/brick-unh.jpg?v=3",
+        alt: "Andy Brickley at UNH",
+        year: "1979–1982",
+        title: "UNH Walk-On to First-Team All-American",
+        text: "Melrose High kid who walked onto Charlie Holt's roster at the University of New Hampshire, racked up 137 points (68G, 69A) in 93 games, earned 1982 First-Team All-American and Hobey Baker finalist honors, and led the Wildcats to the NCAA Frozen Four.",
+        stats: ["93 GP", "68G, 69A (137 PTS)", "1982 All-American", "UNH Hall of Fame (1998)"],
+      },
+      draft: {
+        img: "img/brick-flyers.jpg?v=3",
+        alt: "Andy Brickley drafted by Philadelphia Flyers",
+        year: "June 11, 1980",
+        title: "Pick #210 of 210: The Greatest American Mr. Irrelevant",
+        text: "Selected dead last by the Philadelphia Flyers in Montreal. Eight of the ten players taken 210th overall in the 1980s never played an NHL game. Brickley became the first American last-overall pick to reach the NHL and still holds the U.S. final-pick records for points and goals.",
+        stats: ["#210 of 210 (PHI)", "1st U.S. Final Pick in NHL", "#1 U.S. Final Pick PTS (222)", "#1 U.S. Final Pick Goals (82)"],
+      },
+      nhl: {
+        img: "img/brick-bruins.jpg?v=3",
+        alt: "Andy Brickley with the Boston Bruins",
+        year: "1982–1994",
+        title: "11 NHL Seasons, 95th-Percentile Sharpshooter",
+        text: "Played 385 NHL games across five franchises (PHI, PIT, NJD, BOS, WPG) and finished in the 95th percentile of all-time NHL forwards in shooting accuracy (17%). Wearing #25 at Boston Garden, he peaked at age 30 with a 96.3-point 82-game pace and 36% shooting.",
+        stats: ["385 NHL GP", "82G, 140A (222 PTS)", "17% S% (95th Percentile)", "113 PTS in Boston #25"],
+      },
+      nesn: {
+        img: "img/brick-nesn.jpg?v=3",
+        alt: "Andy Brickley NESN Bruins broadcaster",
+        year: "1996–Present",
+        title: "30 Seasons Calling the Boston Bruins",
+        text: "The longest-tenured color analyst in Boston Bruins history (30 seasons, 29 on TV, 2,000+ broadcasts). Called 21 playoff runs, 3 Stanley Cup Finals, 16 Game 7s, and the 2011 Stanley Cup championship, plus won a 2018 Emmy hosting On Course with Andy Brickley.",
+        stats: ["#1 Bruins Color Analyst", "29% of Franchise History", "21 Playoff Runs", "2011 Stanley Cup"],
+      },
+    };
+
+    const imgEl = document.getElementById("jd-img");
+    const yrEl = document.getElementById("jd-year");
+    const tEl = document.getElementById("jd-title");
+    const txtEl = document.getElementById("jd-text");
+    const stEl = document.getElementById("jd-stats");
+    let activeKey = null;
+
+    const closeDrawer = () => {
+      activeKey = null;
+      detail.hidden = true;
+      list.querySelectorAll(".journey-btn").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-expanded", "false");
+      });
+    };
+
+    list.addEventListener("click", (e) => {
+      const btn = e.target.closest(".journey-btn");
+      if (!btn) return;
+      const key = btn.dataset.era;
+      if (!key || !ERAS[key]) return;
+      if (activeKey === key) {
+        closeDrawer();
+        return;
+      }
+      activeKey = key;
+      const d = ERAS[key];
+      imgEl.src = d.img;
+      imgEl.alt = d.alt;
+      yrEl.textContent = d.year;
+      tEl.textContent = d.title;
+      txtEl.textContent = d.text;
+      stEl.innerHTML = d.stats.map((s) => `<span class="jd-chip">${s}</span>`).join("");
+
+      list.querySelectorAll(".journey-btn").forEach((b) => {
+        const isAct = b.dataset.era === key;
+        b.classList.toggle("is-active", isAct);
+        b.setAttribute("aria-expanded", isAct ? "true" : "false");
+      });
+      detail.hidden = false;
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  }
+
   populateTeams();
   renderReferenceTables();
   bindEvents();
   initAppleReveals();
   initFloatingDock();
+  initJourneyTimeline();
   applyCareerMode("playing");
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => syncAllSliders());

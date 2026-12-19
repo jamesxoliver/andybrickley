@@ -1986,66 +1986,55 @@ body {
 }
 
 /* ==========================================================================
-   HERO JOURNEY TIMELINE (True Connected Timeline Above Mode Toggle)
+   HERO JOURNEY TIMELINE (Open, Box-Free, Center-to-Center Connected Track)
    ========================================================================== */
 .journey-timeline {
   list-style: none;
-  margin: 4px 0 26px;
-  padding: 18px 20px 16px;
+  margin: 8px 0 28px;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  position: relative;
-  border-radius: 18px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(185%);
-  -webkit-backdrop-filter: blur(22px) saturate(185%);
-  border: 1px solid var(--glass-border);
-  outline: 1px solid var(--glass-stroke);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px -10px rgba(13, 19, 26, 0.08);
-}
-
-/* Continuous horizontal timeline track on desktop */
-.journey-timeline::before {
-  content: "";
-  position: absolute;
-  top: 25px;
-  left: 28px;
-  right: 14%;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(13, 19, 26, 0.16) 0%, rgba(13, 19, 26, 0.28) 65%, var(--gold) 100%);
-  border-radius: 999px;
-  z-index: 1;
+  max-width: 680px;
 }
 
 .journey-step {
   position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 20px 0 0;
-  background: transparent;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
+  align-items: center;
+  text-align: center;
+  padding: 0 6px;
 }
 
-/* Timeline circular node */
-.journey-step::before {
+/* Mathematically exact center-to-center line between adjacent nodes */
+.journey-step:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 0;
-  width: 12px;
-  height: 12px;
+  top: 6px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: rgba(13, 19, 26, 0.16);
+  z-index: 1;
+}
+
+.journey-step:nth-child(3)::after {
+  background: linear-gradient(90deg, rgba(13, 19, 26, 0.22) 0%, var(--gold) 100%);
+}
+
+.journey-dot {
+  position: relative;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
   border-radius: 999px;
   background: #ffffff;
   border: 2.5px solid var(--ink);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 4px rgba(248, 250, 253, 0.92);
+  margin-bottom: 10px;
 }
 
-.journey-step-gold::before {
+.journey-step-gold .journey-dot {
   background: var(--gold);
   border-color: var(--ink);
   box-shadow: 0 0 0 4px rgba(255, 184, 28, 0.28);
@@ -2056,65 +2045,43 @@ body {
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--amber);
+  line-height: 1.2;
 }
 
 .journey-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
-  line-height: 1.22;
+  line-height: 1.25;
 }
 
-.journey-sub {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  line-height: 1.32;
-}
-
-/* Keep connected horizontal timeline on mobile too (smooth swipeable rail) */
-@media (max-width: 760px) {
+@media (max-width: 680px) {
   .journey-timeline {
-    grid-template-columns: repeat(4, minmax(132px, 1fr));
-    gap: 14px;
-    padding: 16px 16px 14px;
-    margin: 4px 0 22px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .journey-timeline::-webkit-scrollbar {
-    display: none;
-  }
-
-  .journey-timeline::before {
-    top: 23px;
-    left: 22px;
-    width: 472px;
-    right: auto;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(13, 19, 26, 0.16) 0%, rgba(13, 19, 26, 0.28) 68%, var(--gold) 100%);
+    max-width: 100%;
+    margin: 6px 0 24px;
   }
 
   .journey-step {
-    padding: 20px 0 0;
+    padding: 0 3px;
   }
 
-  .journey-step::before {
-    top: 2px;
-    left: 0;
+  .journey-dot {
+    width: 12px;
+    height: 12px;
+    margin-bottom: 8px;
+  }
+
+  .journey-step:not(:last-child)::after {
+    top: 5px;
   }
 
   .journey-year {
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .journey-title {
-    font-size: 14px;
-  }
-
-  .journey-sub {
     font-size: 12px;
   }
 }

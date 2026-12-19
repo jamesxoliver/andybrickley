@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="From Mr. Irrelevant to Brick. | andybrickley.com" />
   <meta name="twitter:description" content="11-year NHL career, #1 American Mr. Irrelevant (#210), 95th-percentile shooter, and 30 seasons as the television voice of the Boston Bruins." />
   <meta name="twitter:image" content="https://andybrickley.com/og-card.png" />
-  <link rel="stylesheet" href="styles.css?v=20261219c" />
+  <link rel="stylesheet" href="styles.css?v=20261219d" />
 </head>
 <body>
 
@@ -30,6 +30,30 @@
         <p class="hero-lead">
           Melrose kid. UNH walk-on. Final pick of the 1980 NHL Draft. Andrew “Brick” Brickley turned a long-shot's will to win into an 11-year NHL career and 30 seasons calling the Boston Bruins.
         </p>
+
+        <!-- Journey Timeline (Leads into Playing vs. Broadcast Toggle) -->
+        <ol class="journey-timeline" aria-label="Career journey timeline">
+          <li class="journey-step">
+            <span class="journey-year">1979–82</span>
+            <strong class="journey-title">UNH Walk-On</strong>
+            <span class="journey-sub">Melrose to All-American</span>
+          </li>
+          <li class="journey-step">
+            <span class="journey-year">1980 Draft</span>
+            <strong class="journey-title">Pick #210 of 210</strong>
+            <span class="journey-sub">#1 U.S. Mr. Irrelevant</span>
+          </li>
+          <li class="journey-step">
+            <span class="journey-year">1982–94</span>
+            <strong class="journey-title">11 NHL Seasons</strong>
+            <span class="journey-sub">222 PTS, #25 in Boston</span>
+          </li>
+          <li class="journey-step journey-step-gold">
+            <span class="journey-year">1996–Present</span>
+            <strong class="journey-title">30-Yr Bruins Booth</strong>
+            <span class="journey-sub">#1 Bruins Color Analyst</span>
+          </li>
+        </ol>
 
         <!-- Tactile Liquid Glass Mode Switcher (Playing vs. Broadcast) -->
         <div class="mode-switcher" id="career-mode-tabs" role="tablist" aria-label="Career mode">
@@ -625,25 +649,7 @@
         </div>
       </details>
 
-      <!-- Soul Strip: Human Chapters (Playing) & Booth Voice (Broadcast) -->
-      <div class="soul-grid" data-scope="playing">
-        <article class="soul-card">
-          <div class="soul-year">1979–1982</div>
-          <h3>The UNH Walk-On</h3>
-          <p>Melrose High kid who walked onto the UNH roster and earned All-American honors before anyone had him on a draft board.</p>
-        </article>
-        <article class="soul-card">
-          <div class="soul-year">June 11, 1980</div>
-          <h3>Pick #210 of 210</h3>
-          <p>The last name called in Montreal. Eight of the ten 1980s #210 picks played zero NHL games; Brickley played 385 and scored 222 points.</p>
-        </article>
-        <article class="soul-card">
-          <div class="soul-year">1988–1992</div>
-          <h3>Coming Home to #25</h3>
-          <p>Put on the Spoked-B at Boston Garden and peaked at age 30 with a 96.3-point 82-game pace and 36% shooting.</p>
-        </article>
-      </div>
-
+      <!-- Booth Voice Strip (Broadcast) -->
       <div class="soul-grid" data-scope="broadcast">
         <article class="soul-card">
           <div class="soul-year">Signature Call</div>
@@ -691,7 +697,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="data.js?v=20261219c"></script>
-  <script src="app.js?v=20261219c"></script>
+  <script src="data.js?v=20261219d"></script>
+  <script src="app.js?v=20261219d"></script>
 </body>
 </html>

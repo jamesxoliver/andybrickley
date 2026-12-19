@@ -263,7 +263,7 @@ a:hover {
 }
 
 .hero-grid.hero-single {
-  grid-template-columns: minmax(0, 740px);
+  grid-template-columns: minmax(0, 920px);
 }
 
 .eyebrow {
@@ -1872,9 +1872,10 @@ body {
 .hero-copy h1 {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(44px, 6.2vw, 72px);
+  font-size: clamp(38px, 5.4vw, 64px);
   letter-spacing: -0.045em;
-  line-height: 1.02;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .section-intro h2 {
@@ -1883,6 +1884,7 @@ body {
   font-size: clamp(28px, 3.6vw, 42px);
   letter-spacing: -0.036em;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 .soul-grid {

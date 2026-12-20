@@ -188,12 +188,13 @@ body::before {
   background: linear-gradient(180deg, var(--tl-ink) 0%, var(--tl-accent) 75%, var(--tl-accent) 100%);
   border-radius: 2px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   will-change: height;
 }
 
 .tl-chapter {
   position: relative;
+  z-index: 2;
   padding-left: var(--tl-spine-pad);
   padding-bottom: 48px;
   scroll-margin-top: 24px;
@@ -297,6 +298,7 @@ body::before {
 /* Compact Chronological Milestone Beat (Universal Sub-Stop on Spine) */
 .tl-beat {
   position: relative;
+  z-index: 2;
   padding-left: var(--tl-spine-pad);
   padding-bottom: 28px;
   scroll-margin-top: 24px;
@@ -319,6 +321,55 @@ body::before {
 .tl-beat-accent .tl-beat-node {
   border-color: var(--tl-accent);
   background: var(--tl-accent);
+}
+
+.tl-beat-logo {
+  position: absolute;
+  left: var(--tl-spine-x);
+  top: 2px;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tl-surface);
+  border: 1.5px solid var(--tl-hairline-strong);
+  box-shadow:
+    0 4px 12px -4px rgba(10, 20, 32, 0.16),
+    0 0 0 4px var(--tl-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  z-index: 3;
+}
+
+.tl-beat-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tl-chapter-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tl-surface);
+  border: 2px solid var(--tl-hairline-strong);
+  box-shadow:
+    0 6px 16px -6px rgba(10, 20, 32, 0.18),
+    0 0 0 4px var(--tl-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+}
+
+.tl-chapter-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .tl-beat-body {

@@ -247,11 +247,62 @@
     update();
   }
 
+  function initLightbox() {
+    let box = document.getElementById("tl-lightbox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "tl-lightbox";
+      box.className = "tl-lightbox";
+      box.hidden = true;
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.innerHTML =
+        '<div class="tl-lightbox-card">' +
+        '<button type="button" class="tl-lightbox-close" aria-label="Close photo">×</button>' +
+        '<img src="" alt="" />' +
+        '<div class="tl-lightbox-cap"></div>' +
+        "</div>";
+      document.body.appendChild(box);
+    }
+    const imgEl = box.querySelector("img");
+    const capEl = box.querySelector(".tl-lightbox-cap");
+    const closeBtn = box.querySelector(".tl-lightbox-close");
+
+    const close = () => {
+      box.classList.remove("is-open");
+      setTimeout(() => {
+        box.hidden = true;
+      }, 220);
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tl-artifact");
+      if (!btn) return;
+      const srcImg = btn.querySelector("img");
+      if (!srcImg) return;
+      imgEl.src = srcImg.src;
+      imgEl.alt = srcImg.alt || "";
+      const cap = btn.querySelector(".tl-artifact-cap");
+      capEl.textContent = cap ? cap.textContent : srcImg.alt || "";
+      box.hidden = false;
+      requestAnimationFrame(() => box.classList.add("is-open"));
+    });
+
+    closeBtn.addEventListener("click", close);
+    box.addEventListener("click", (e) => {
+      if (e.target === box) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !box.hidden) close();
+    });
+  }
+
   function init() {
     initTabbedCards();
     initChapterDock();
     initReveals();
     initSpineFill();
+    initLightbox();
     syncAllSliders();
 
     if (document.fonts && document.fonts.ready) {

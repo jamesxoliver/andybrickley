@@ -91,10 +91,7 @@ body::before {
 .tl-hero {
   position: relative;
   padding: 48px 0 36px;
-  background:
-    radial-gradient(640px 320px at 88% 0%, color-mix(in srgb, var(--tl-accent) 16%, transparent), transparent 70%),
-    radial-gradient(520px 280px at 10% 100%, rgba(15, 23, 42, 0.04), transparent 70%),
-    var(--tl-surface);
+  background: var(--tl-surface);
   border-bottom: 1px solid var(--tl-hairline);
 }
 

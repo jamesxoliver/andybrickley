@@ -1,0 +1,813 @@
+/* ==========================================================================
+   UNIVERSAL LIFE-TIMELINE ENGINE (timeline.css)
+   Person-agnostic, mobile-first vertical timeline & Liquid Glass chassis.
+   Override the 4 theme tokens below in your subject stylesheet to re-skin
+   for any person (athlete, scientist, founder, artist, or family tribute).
+   ========================================================================== */
+
+:root {
+  /* 4 Universal Theme Tokens (override per subject) */
+  --tl-accent: #ffb81c;
+  --tl-accent-ink: #b87c00;
+  --tl-ink: #0a1420;
+  --tl-canvas: #f5f7fa;
+
+  /* Core Neutral & Liquid Glass Tokens */
+  --tl-ink-2: #3b4a5e;
+  --tl-muted: #5c6c80;
+  --tl-surface: #ffffff;
+  --tl-glass: rgba(255, 255, 255, 0.82);
+  --tl-glass-strong: rgba(255, 255, 255, 0.92);
+  --tl-glass-border: rgba(255, 255, 255, 0.94);
+  --tl-hairline: rgba(15, 23, 42, 0.08);
+  --tl-hairline-strong: rgba(15, 23, 42, 0.14);
+
+  --tl-shadow-card:
+    0 1px 2px rgba(10, 20, 32, 0.04),
+    0 12px 32px -12px rgba(10, 20, 32, 0.09);
+  --tl-shadow-dock:
+    0 12px 36px -8px rgba(10, 20, 32, 0.22),
+    0 2px 6px rgba(10, 20, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --tl-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --tl-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --tl-radius-lg: 22px;
+  --tl-radius-md: 16px;
+  --tl-radius-pill: 999px;
+  --tl-max: 960px;
+
+  /* Spine Geometry (mobile-first) */
+  --tl-spine-x: 24px;
+  --tl-spine-pad: 62px;
+  --tl-medallion: 52px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tl-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tl-ink);
+  background: var(--tl-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  padding-bottom: 92px;
+}
+
+/* Subtle top accent bar */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tl-ink) 0%, var(--tl-accent) 50%, var(--tl-ink) 100%);
+  z-index: 90;
+  pointer-events: none;
+}
+
+.tl-shell {
+  width: 100%;
+  max-width: var(--tl-max);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ==========================================================================
+   1. OPENING HERO
+   ========================================================================== */
+.tl-hero {
+  position: relative;
+  padding: 48px 0 36px;
+  background:
+    radial-gradient(640px 320px at 88% 0%, color-mix(in srgb, var(--tl-accent) 16%, transparent), transparent 70%),
+    radial-gradient(520px 280px at 10% 100%, rgba(15, 23, 42, 0.04), transparent 70%),
+    var(--tl-surface);
+  border-bottom: 1px solid var(--tl-hairline);
+}
+
+.tl-hero-inner {
+  max-width: 720px;
+}
+
+.tl-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(38px, 10vw, 60px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  color: var(--tl-ink);
+  text-wrap: balance;
+}
+
+.tl-hero-lead {
+  margin: 0 0 22px;
+  font-size: clamp(17px, 4.4vw, 20px);
+  line-height: 1.5;
+  color: var(--tl-ink-2);
+  font-weight: 450;
+  text-wrap: pretty;
+}
+
+.tl-hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  color: var(--tl-muted);
+}
+
+.tl-hero-strip strong {
+  color: var(--tl-ink);
+  font-weight: 650;
+  margin-right: 4px;
+}
+
+.tl-jump-link {
+  color: var(--tl-accent-ink);
+  font-weight: 650;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tl-jump-link:hover {
+  opacity: 0.82;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   2. CONTINUOUS VERTICAL TIMELINE SPINE & CHAPTERS
+   ========================================================================== */
+.tl-journey {
+  position: relative;
+  padding: 28px 0 24px;
+}
+
+/* Continuous hairline spine running down the left */
+.tl-journey-track {
+  position: relative;
+}
+
+.tl-journey-track::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 40px;
+  left: var(--tl-spine-x);
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.14) 0%,
+    rgba(15, 23, 42, 0.16) 45%,
+    color-mix(in srgb, var(--tl-accent) 68%, transparent) 78%,
+    color-mix(in srgb, var(--tl-accent) 20%, transparent) 100%
+  );
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.tl-chapter {
+  position: relative;
+  padding-left: var(--tl-spine-pad);
+  padding-bottom: 48px;
+  scroll-margin-top: 24px;
+}
+
+.tl-chapter:last-child {
+  padding-bottom: 16px;
+}
+
+/* Spine Node: Aging Portrait Medallion OR Year/Crest Dot */
+.tl-node {
+  position: absolute;
+  left: var(--tl-spine-x);
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.tl-medallion {
+  width: var(--tl-medallion);
+  height: var(--tl-medallion);
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--tl-surface);
+  border: 2px solid rgba(15, 23, 42, 0.16);
+  box-shadow:
+    0 6px 18px -6px rgba(10, 20, 32, 0.24),
+    0 0 0 4px var(--tl-canvas);
+  overflow: hidden;
+  display: block;
+}
+
+.tl-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.tl-chapter-accent .tl-medallion {
+  border-color: var(--tl-accent);
+  box-shadow:
+    0 8px 22px -6px color-mix(in srgb, var(--tl-accent) 55%, rgba(10, 20, 32, 0.2)),
+    0 0 0 4px var(--tl-canvas);
+}
+
+.tl-node-dot {
+  width: 18px;
+  height: 18px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--tl-ink);
+  border: 3px solid var(--tl-surface);
+  box-shadow:
+    0 0 0 2px rgba(15, 23, 42, 0.2),
+    0 0 0 5px var(--tl-canvas);
+  display: block;
+}
+
+.tl-chapter-accent .tl-node-dot {
+  background: var(--tl-accent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--tl-accent) 60%, transparent),
+    0 0 0 5px var(--tl-canvas);
+}
+
+/* Chapter Header */
+.tl-chapter-head {
+  margin-bottom: 18px;
+}
+
+.tl-period {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--tl-accent-ink);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-chapter-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 6.2vw, 34px);
+  font-weight: 760;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--tl-ink);
+  text-wrap: balance;
+}
+
+.tl-story {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.56;
+  color: var(--tl-ink-2);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+/* Affiliation / Crest Badges inside a Chapter */
+.tl-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--tl-radius-pill);
+  background: var(--tl-glass-strong);
+  border: 1px solid var(--tl-hairline);
+  box-shadow: 0 2px 6px rgba(10, 20, 32, 0.04);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tl-ink);
+  line-height: 1;
+}
+
+.tl-badge img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.tl-badge em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tl-muted);
+}
+
+.tl-badge-accent {
+  border-color: color-mix(in srgb, var(--tl-accent) 65%, transparent);
+  background: color-mix(in srgb, var(--tl-accent) 12%, var(--tl-surface));
+}
+
+.tl-badge-accent em {
+  color: var(--tl-accent-ink);
+}
+
+/* ==========================================================================
+   3. COMPOSABLE CHAPTER BLOCKS
+   ========================================================================== */
+
+/* Architectural 3-Column Hairline Stat Strip */
+.tl-stat-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  background: var(--tl-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--tl-glass-border);
+  border-radius: var(--tl-radius-md);
+  box-shadow: var(--tl-shadow-card);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.tl-stat-cell {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--tl-hairline);
+}
+
+.tl-stat-cell:last-child {
+  border-bottom: none;
+}
+
+.tl-stat-num {
+  font-size: clamp(28px, 7vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--tl-ink);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+.tl-stat-label {
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--tl-ink-2);
+}
+
+/* Liquid Glass Visual / Chart Card */
+.tl-card {
+  background: var(--tl-glass);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--tl-glass-border);
+  border-radius: var(--tl-radius-lg);
+  box-shadow: var(--tl-shadow-card);
+  padding: 18px 16px 16px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.tl-card:last-child {
+  margin-bottom: 0;
+}
+
+.tl-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tl-card-head h3 {
+  margin: 0 0 4px;
+  font-size: clamp(17px, 4.5vw, 20px);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  color: var(--tl-ink);
+}
+
+.tl-card-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.46;
+  color: var(--tl-muted);
+}
+
+.tl-card-foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--tl-hairline);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--tl-muted);
+}
+
+/* Sliding Liquid Glass Segmented Tabs */
+.tl-tabs,
+.seg-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--tl-radius-pill);
+  background: rgba(15, 23, 42, 0.055);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tl-tabs::-webkit-scrollbar,
+.seg-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tl-tabs .tab-slider,
+.seg-tabs .tab-slider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: var(--tl-radius-pill);
+  background: var(--tl-surface);
+  box-shadow:
+    0 2px 8px rgba(10, 20, 32, 0.1),
+    0 1px 2px rgba(10, 20, 32, 0.06);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.tl-tab,
+.seg-tab {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 7px 13px;
+  border-radius: var(--tl-radius-pill);
+  font-family: var(--tl-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tl-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tl-tab.active,
+.seg-tab.active {
+  color: var(--tl-ink);
+  font-weight: 700;
+}
+
+.tl-tab:hover:not(.active),
+.seg-tab:hover:not(.active) {
+  color: var(--tl-ink);
+}
+
+/* Tabbed Panels inside a Multi-View Card */
+.tl-panel[hidden] {
+  display: none !important;
+}
+
+.tl-panel-meta {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--tl-ink-2);
+}
+
+/* Chart Containers */
+.echart-box {
+  width: 100%;
+  height: 300px;
+}
+
+.echart-lg {
+  height: 330px;
+}
+
+.echart-md {
+  height: 300px;
+}
+
+.echart-heatmap {
+  height: 390px;
+}
+
+/* Inline Readout Strip (e.g. Era PTS%) */
+.tl-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.readout-k {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--tl-muted);
+}
+
+.readout-v {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--tl-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.readout-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tl-accent-ink);
+  background: color-mix(in srgb, var(--tl-accent) 16%, transparent);
+  padding: 5px 10px;
+  border-radius: var(--tl-radius-pill);
+}
+
+/* Quote Trio */
+.tl-quotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tl-quote-card {
+  background: var(--tl-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--tl-glass-border);
+  border-radius: var(--tl-radius-md);
+  box-shadow: var(--tl-shadow-card);
+  padding: 18px 18px 16px;
+}
+
+.tl-quote-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tl-accent-ink);
+  margin-bottom: 6px;
+}
+
+.tl-quote-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 730;
+  letter-spacing: -0.02em;
+  color: var(--tl-ink);
+}
+
+.tl-quote-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--tl-ink-2);
+}
+
+/* Museum-Plaque Sign-Off */
+.tl-signoff {
+  margin: 28px 0 32px;
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--tl-glass-strong);
+  border: 1px solid var(--tl-glass-border);
+  border-radius: var(--tl-radius-lg);
+  box-shadow: var(--tl-shadow-card);
+}
+
+.tl-signoff blockquote {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 5.5vw, 30px);
+  font-weight: 760;
+  letter-spacing: -0.028em;
+  color: var(--tl-ink);
+}
+
+.tl-signoff figcaption {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tl-muted);
+}
+
+/* ==========================================================================
+   4. FLOATING LIQUID GLASS CHAPTER DOCK (Scroll-Synced)
+   ========================================================================== */
+.tl-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 5px;
+  border-radius: var(--tl-radius-pill);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: var(--tl-shadow-dock);
+  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tl-dock.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.tl-dock-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tl-dock-track::-webkit-scrollbar {
+  display: none;
+}
+
+.tl-dock-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: var(--tl-radius-pill);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--tl-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tl-dock-link:hover {
+  color: var(--tl-ink);
+}
+
+.tl-dock-link.is-active {
+  background: var(--tl-ink);
+  color: var(--tl-accent);
+}
+
+.tl-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--tl-hairline-strong);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.tl-dock-top {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tl-ink);
+  background: rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tl-dock-top:hover {
+  background: rgba(15, 23, 42, 0.12);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   5. SMOOTH GPU SCROLL REVEALS
+   ========================================================================== */
+.tl-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.tl-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tl-reveal { opacity: 1; transform: none; transition: none; }
+  .tl-dock, .tl-tabs .tab-slider, .seg-tabs .tab-slider { transition: none; }
+}
+
+/* ==========================================================================
+   6. DESKTOP & TABLET SCALING
+   ========================================================================== */
+@media (min-width: 720px) {
+  :root {
+    --tl-spine-x: 42px;
+    --tl-spine-pad: 112px;
+    --tl-medallion: 76px;
+  }
+
+  .tl-shell {
+    padding: 0 28px;
+  }
+
+  .tl-hero {
+    padding: 68px 0 48px;
+  }
+
+  .tl-journey {
+    padding: 44px 0 32px;
+  }
+
+  .tl-chapter {
+    padding-bottom: 64px;
+  }
+
+  .tl-stat-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tl-stat-cell {
+    padding: 20px 22px;
+    border-bottom: none;
+    border-right: 1px solid var(--tl-hairline);
+  }
+
+  .tl-stat-cell:last-child {
+    border-right: none;
+  }
+
+  .tl-card {
+    padding: 24px 24px 20px;
+  }
+
+  .tl-card-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .echart-lg {
+    height: 360px;
+  }
+
+  .echart-md {
+    height: 320px;
+  }
+
+  .echart-heatmap {
+    height: 330px;
+  }
+
+  .tl-quotes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .tl-dock-link {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+}

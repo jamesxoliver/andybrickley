@@ -54,6 +54,7 @@
   function getChart(id) {
     const el = document.getElementById(id);
     if (!el || typeof echarts === "undefined") return null;
+    if (el.closest("[hidden]") || el.offsetWidth === 0) return null;
     if (chartMap.has(id)) return chartMap.get(id);
     const inst = echarts.init(el, null, { renderer: "svg" });
     chartMap.set(id, inst);
@@ -137,81 +138,14 @@
     chart.off("updateAxisPointer");
     chart.off("globalout");
 
-    if (state.careerMode === "playing") {
-      const nhlRows = CAREER_DATA.playingRecords.filter(
-        (r) => r.league === "NHL" && r.competition === "Regular Season"
-      );
-      const defaultState = () => {
-        lbl.textContent = "NHL Playing Career · Season-by-Season Points";
-        rk.textContent = "Career NHL Points (385 GP)";
-        rv.textContent = "222";
-        rb.textContent = "82G · 140A · 17% S%";
-        foot.textContent = "Scrub any NHL season from 1982–83 to 1993–94 · Source: Official NHL Stats API";
-      };
-      defaultState();
-
-      chart.setOption({
-        animationDuration: 550,
-        grid: { left: 16, right: 16, top: 24, bottom: 26 },
-        tooltip: {
-          trigger: "axis",
-          axisPointer: { type: "line", lineStyle: { color: T.gold, width: 1.5, type: "dashed" } },
-          showContent: false,
-        },
-        xAxis: {
-          type: "category",
-          data: nhlRows.map((r) => `'${r.season.slice(2, 4)}–${r.season.slice(5, 7)}`),
-          axisLine: { show: false },
-          axisTick: { show: false },
-          axisLabel: { color: T.muted, fontSize: 10, interval: 1, fontFamily: T.font },
-        },
-        yAxis: { type: "value", max: 46, show: false },
-        series: [
-          {
-            type: "bar",
-            barWidth: "58%",
-            data: nhlRows.map((r) => ({
-              value: r.pts,
-              itemStyle: {
-                color: r.teamShort === "BOS" ? T.gold : "rgba(13, 19, 26, 0.22)",
-                borderRadius: [5, 5, 0, 0],
-              },
-            })),
-            emphasis: { itemStyle: { opacity: 1 } },
-          },
-          {
-            type: "line",
-            smooth: 0.3,
-            symbol: "circle",
-            symbolSize: 6,
-            data: nhlRows.map((r) => r.pts),
-            lineStyle: { color: T.ink, width: 2.2 },
-            itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
-          },
-        ],
-      }, true);
-
-      chart.on("updateAxisPointer", (evt) => {
-        const info = evt.axesInfo && evt.axesInfo[0];
-        if (!info) return;
-        const r = nhlRows[info.value];
-        if (!r) return;
-        rk.textContent = `${r.season} · ${r.team} (${r.gp} GP)`;
-        rv.textContent = `${r.pts} PTS`;
-        rb.textContent = r.pace82 ? `${r.g}G · ${r.a}A · ${r.pace82} /82` : `${r.g}G · ${r.a}A`;
-      });
-      chart.on("globalout", defaultState);
-      return;
-    }
-
     // Broadcast Hero Live Preview: 30-Season Bruins PTS%
     const data = CAREER_DATA.bruinsBoothRecord;
     const defaultBc = () => {
-      lbl.textContent = "Boston Bruins 30-Season PTS% by Broadcast Era";
-      rk.textContent = "Jack Edwards Era (19 Seasons)";
-      rv.textContent = ".627";
-      rb.textContent = "840–464–182 (2011 Cup)";
-      foot.textContent = "Scrub any season from 1996–97 to 2025–26. Dashed line marks .500; vertical dividers mark broadcast partner eras.";
+      if (lbl) lbl.textContent = "Boston Bruins 30-Season PTS% by Broadcast Era";
+      if (rk) rk.textContent = "Jack Edwards Era (19 Seasons)";
+      if (rv) rv.textContent = ".627";
+      if (rb) rb.textContent = "840–464–182 (2011 Cup)";
+      if (foot) foot.textContent = "Scrub any season from 1996–97 to 2025–26. Dashed line marks .500; vertical dividers mark broadcast partner eras.";
     };
     defaultBc();
 
@@ -1453,8 +1387,8 @@
       const titleEl = document.getElementById("win-swing-title");
       const subEl = document.getElementById("win-swing-sub");
       if (state.winSwingMode === "swing") {
-        titleEl.textContent = "Team Record Swing When Brickley Produced";
-        subEl.textContent = "Dead-even .500 career record (174-174-37) swung from .430 when pointless to .595 with a point and .656 in multi-point games.";
+        if (titleEl) titleEl.textContent = "Team Record Swing When Brickley Produced";
+        if (subEl) subEl.textContent = "Dead-even .500 career record (174-174-37) swung from .430 when pointless to .595 with a point and .656 in multi-point games.";
         const r = sc.teamRecords;
         const rows = [
           { label: "Pointless\n(222 GP)", val: r.whenPointless.ptsPct, rec: `${r.whenPointless.w}-${r.whenPointless.l}-${r.whenPointless.t}`, color: "#94a3b8" },
@@ -1506,8 +1440,8 @@
           }],
         }, true);
       } else {
-        titleEl.textContent = "Clutch Scoring & Primary Playmaking Profile";
-        subEl.textContent = "63% of his 140 assists were primary setups, the 3rd period was his top scoring period (78 PTS), and 80 of 82 goals beat a goalie (only 2 empty-netters).";
+        if (titleEl) titleEl.textContent = "Clutch Scoring & Primary Playmaking Profile";
+        if (subEl) subEl.textContent = "63% of his 140 assists were primary setups, the 3rd period was his top scoring period (78 PTS), and 80 of 82 goals beat a goalie (only 2 empty-netters).";
         const p = sc.periods;
         const rows = [
           { label: "1st Period", g: p.P1.goals, a: p.P1.assists, pts: p.P1.pts },
@@ -1563,8 +1497,8 @@
       const titleEl = document.getElementById("rest-rev-title");
       const subEl = document.getElementById("rest-rev-sub");
       if (state.restRevMode === "rest") {
-        titleEl.textContent = "The 2-Days-Rest Superpower (31% Shooting)";
-        subEl.textContent = "On exactly 2 days rest (71 GP), Brickley erupted for 31 goals on 100 shots (31% S%, 0.775 P/GP), over 3x his back-to-back rate (9%).";
+        if (titleEl) titleEl.textContent = "The 2-Days-Rest Superpower (31% Shooting)";
+        if (subEl) subEl.textContent = "On exactly 2 days rest (71 GP), Brickley erupted for 31 goals on 100 shots (31% S%, 0.775 P/GP), over 3x his back-to-back rate (9%).";
         const rows = ex.restSplits;
         cRest.setOption({
           animationDuration: 550,
@@ -1616,8 +1550,8 @@
           ],
         }, true);
       } else {
-        titleEl.textContent = "Revenge Games Against Former NHL Teams";
-        subEl.textContent = "Torched New Jersey (0.833 P/GP, 31% S%) and Pittsburgh (0.750 P/GP, 20% S%) after leaving both clubs.";
+        if (titleEl) titleEl.textContent = "Revenge Games Against Former NHL Teams";
+        if (subEl) subEl.textContent = "Torched New Jersey (0.833 P/GP, 31% S%) and Pittsburgh (0.750 P/GP, 20% S%) after leaving both clubs.";
         const rev = ex.revengeGames;
         const rows = [
           { label: "All Non-Revenge\n(342 GP)", ppg: rev.nonRevenge.ppg, sPct: rev.nonRevenge.sPct, pts: rev.nonRevenge.pts, gp: rev.nonRevenge.gp, color: "#94a3b8" },
@@ -1742,8 +1676,8 @@
       const titleEl = document.getElementById("bc-scorers-title");
       const subEl = document.getElementById("bc-scorers-sub");
       if (state.bcScorersMode === "goals") {
-        titleEl.textContent = "Most-Witnessed Bruins Goal Scorers (1996–2026)";
-        subEl.textContent = "Patrice Bergeron (427G), Brad Marchand (422G), and David Pastrnak (420G) headline the Brickley booth era.";
+        if (titleEl) titleEl.textContent = "Most-Witnessed Bruins Goal Scorers (1996–2026)";
+        if (subEl) subEl.textContent = "Patrice Bergeron (427G), Brad Marchand (422G), and David Pastrnak (420G) headline the Brickley booth era.";
         const rows = [...lore.topBruinsGoals.slice(0, 10)].reverse();
         cSc.setOption({
           animationDuration: 550,
@@ -1772,8 +1706,8 @@
           }],
         }, true);
       } else {
-        titleEl.textContent = "Most-Witnessed Bruins Goalies by Wins (1996–2026)";
-        subEl.textContent = "Tuukka Rask (308W, 52 SO) and Tim Thomas (196W, 2011 Conn Smythe) lead Brickley's 30 seasons in the booth.";
+        if (titleEl) titleEl.textContent = "Most-Witnessed Bruins Goalies by Wins (1996–2026)";
+        if (subEl) subEl.textContent = "Tuukka Rask (308W, 52 SO) and Tim Thomas (196W, 2011 Conn Smythe) lead Brickley's 30 seasons in the booth.";
         const rows = [...lore.topBruinsGoalies].reverse();
         cSc.setOption({
           animationDuration: 550,
@@ -2525,10 +2459,13 @@
   }
 
   function bindEvents() {
-    document.getElementById("career-mode-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest(".mode-btn");
-      if (btn) applyCareerMode(btn.dataset.mode);
-    });
+    const careerTabs = document.getElementById("career-mode-tabs");
+    if (careerTabs) {
+      careerTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".mode-btn");
+        if (btn) applyCareerMode(btn.dataset.mode);
+      });
+    }
 
     document.getElementById("accuracy-mode-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".seg-tab");
@@ -2671,8 +2608,9 @@
     });
     window.addEventListener("resize", () => {
       requestAnimationFrame(() => {
-        syncAllSliders();
-        if (state.careerMode === "broadcast") renderHeatmapChart();
+        if (window.TimelineEngine) window.TimelineEngine.syncAllSliders();
+        const hm = document.getElementById("chart-heatmap");
+        if (hm && window.echarts && window.echarts.getInstanceByDom(hm)) renderHeatmapChart();
       });
     });
   }
@@ -2787,11 +2725,27 @@
   populateTeams();
   renderReferenceTables();
   bindEvents();
-  initAppleReveals();
-  initFloatingDock();
-  initJourneyTimeline();
-  applyCareerMode("playing");
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => syncAllSliders());
+  renderWorkbench();
+
+  if (window.TimelineEngine) {
+    // Register every chapter chart lazily with the universal Life-Timeline Engine
+    window.TimelineEngine.registerChart("chart-cohort", renderCohortChart);
+    window.TimelineEngine.registerChart("chart-rest-revenge", renderPlayingSuperCutsCharts);
+    window.TimelineEngine.registerChart("chart-accuracy", renderAccuracyChart);
+    window.TimelineEngine.registerChart("chart-win-swing", renderPlayingSuperCutsCharts);
+    window.TimelineEngine.registerChart("chart-pace", renderPaceChart);
+    window.TimelineEngine.registerChart("chart-barns", renderPlayingSuperCutsCharts);
+    window.TimelineEngine.registerChart("chart-linemates", renderPlayingDeepCutsCharts);
+    window.TimelineEngine.registerChart("chart-opponents", renderPlayingDeepCutsCharts);
+    window.TimelineEngine.registerChart("chart-longevity", renderLongevityChart);
+    window.TimelineEngine.registerChart("chart-heatmap", renderHeatmapChart);
+    window.TimelineEngine.registerChart("chart-hero-preview", renderHeroPreview);
+    window.TimelineEngine.registerChart("chart-bc-coaches", renderBroadcastLoreCharts);
+    window.TimelineEngine.registerChart("chart-bc-game7", renderBroadcastLoreCharts);
+    window.TimelineEngine.registerChart("chart-bc-scorers", renderBroadcastLoreCharts);
+    window.TimelineEngine.registerChart("chart-bc-rivals", renderBroadcastSplitsCharts);
+    window.TimelineEngine.registerChart("chart-crossover", renderPlayingSuperCutsCharts);
+    window.TimelineEngine.registerChart("chart-partner", renderPartnerChart);
+    window.TimelineEngine.init();
   }
 })();

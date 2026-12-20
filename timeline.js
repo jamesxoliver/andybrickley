@@ -196,7 +196,7 @@
   }
 
   function initReveals() {
-    const targets = document.querySelectorAll(".tl-chapter, .tl-signoff");
+    const targets = document.querySelectorAll(".tl-chapter, .tl-beat, .tl-signoff");
     if (!("IntersectionObserver" in window)) return;
     const obs = new IntersectionObserver(
       (entries) => {
@@ -216,10 +216,42 @@
     });
   }
 
+  function initSpineFill() {
+    const track = document.querySelector(".tl-journey-track");
+    if (!track) return;
+    let fill = track.querySelector(":scope > .tl-spine-fill");
+    if (!fill) {
+      fill = document.createElement("span");
+      fill.className = "tl-spine-fill";
+      fill.setAttribute("aria-hidden", "true");
+      track.insertBefore(fill, track.firstChild);
+    }
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = track.getBoundingClientRect();
+      const maxH = Math.max(0, track.offsetHeight - 68);
+      const anchorY = window.innerHeight * 0.42;
+      const scrolled = anchorY - rect.top - 28;
+      const clamped = Math.max(0, Math.min(maxH, scrolled));
+      fill.style.height = `${clamped}px`;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
+
   function init() {
     initTabbedCards();
     initChapterDock();
     initReveals();
+    initSpineFill();
     syncAllSliders();
 
     if (document.fonts && document.fonts.ready) {

@@ -350,6 +350,40 @@ body::before {
   display: block;
 }
 
+.tl-beat-medallion {
+  position: absolute;
+  left: var(--tl-spine-x);
+  top: 0;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: var(--tl-surface);
+  border: 2px solid rgba(15, 23, 42, 0.16);
+  box-shadow:
+    0 6px 16px -6px rgba(10, 20, 32, 0.22),
+    0 0 0 4px var(--tl-canvas);
+  overflow: hidden;
+  display: block;
+  z-index: 3;
+}
+
+.tl-beat-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+@media (min-width: 720px) {
+  .tl-beat-medallion {
+    width: 60px;
+    height: 60px;
+  }
+}
+
 .tl-chapter-logo {
   width: 44px;
   height: 44px;

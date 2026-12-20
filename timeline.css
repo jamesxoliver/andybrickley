@@ -516,15 +516,65 @@ body::before {
   width: 132px;
 }
 
+/* Multi-Photo Scrapbook Gallery Row (Universal Primitive) */
+.tl-scrapbook-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.tl-scrapbook-row .tl-artifact {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+  padding: 8px 8px 11px;
+}
+
+.tl-scrapbook-row .tl-artifact img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Compact 2-Card Fan (e.g. two trading cards paired) */
+.tl-card-fan {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tl-card-fan .tl-artifact {
+  width: 128px;
+  flex-shrink: 0;
+}
+
 @media (min-width: 720px) {
+  .tl-scrapbook-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
   .tl-story-split {
     grid-template-columns: minmax(0, 1fr) 172px;
     gap: 24px;
   }
 
+  .tl-story-split-wide {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+
   .tl-story-split .tl-artifact {
     width: 172px;
     justify-self: end;
+  }
+
+  .tl-story-split-wide .tl-card-fan {
+    justify-self: end;
+  }
+
+  .tl-story-split-wide .tl-card-fan .tl-artifact {
+    width: 128px;
   }
 
   .tl-beat-split {

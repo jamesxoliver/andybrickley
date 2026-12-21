@@ -9,26 +9,27 @@
   /* 4 Universal Theme Tokens (override per subject) */
   --tl-accent: #ffb81c;
   --tl-accent-ink: #b87c00;
-  --tl-ink: #0a1420;
+  --tl-ink: #1d1d1f;
   --tl-canvas: #f5f7fa;
 
-  /* Core Neutral & Liquid Glass Tokens */
-  --tl-ink-2: #3b4a5e;
-  --tl-muted: #5c6c80;
+  /* Apple Ink & High-Legibility Optical Liquid Glass Tokens */
+  --tl-ink-2: #48515e;
+  --tl-muted: #6e7785;
   --tl-surface: #ffffff;
-  --tl-glass: rgba(255, 255, 255, 0.82);
-  --tl-glass-strong: rgba(255, 255, 255, 0.92);
-  --tl-glass-border: rgba(255, 255, 255, 0.94);
-  --tl-hairline: rgba(15, 23, 42, 0.08);
-  --tl-hairline-strong: rgba(15, 23, 42, 0.14);
+  --tl-glass: rgba(255, 255, 255, 0.88);
+  --tl-glass-strong: rgba(255, 255, 255, 0.94);
+  --tl-glass-border: rgba(15, 23, 42, 0.06);
+  --tl-hairline: rgba(15, 23, 42, 0.07);
+  --tl-hairline-strong: rgba(15, 23, 42, 0.13);
 
   --tl-shadow-card:
-    0 1px 2px rgba(10, 20, 32, 0.04),
-    0 12px 32px -12px rgba(10, 20, 32, 0.09);
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(29, 29, 31, 0.04),
+    0 12px 32px -12px rgba(29, 29, 31, 0.08);
   --tl-shadow-dock:
-    0 12px 36px -8px rgba(10, 20, 32, 0.22),
-    0 2px 6px rgba(10, 20, 32, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 12px 36px -8px rgba(29, 29, 31, 0.22),
+    0 2px 6px rgba(29, 29, 31, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 
   --tl-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
   --tl-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -55,14 +56,20 @@ html {
 body {
   margin: 0;
   font-family: var(--tl-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 16px;
   line-height: 1.55;
   color: var(--tl-ink);
   background: var(--tl-canvas);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
-  padding-bottom: 92px;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+a, button, summary {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Subtle top accent bar */
@@ -798,8 +805,8 @@ body::before {
   grid-template-columns: 1fr;
   gap: 0;
   background: var(--tl-glass);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
   border: 1px solid var(--tl-glass-border);
   border-radius: var(--tl-radius-md);
   box-shadow: var(--tl-shadow-card);
@@ -835,8 +842,8 @@ body::before {
 /* Liquid Glass Visual / Chart Card */
 .tl-card {
   background: var(--tl-glass);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
   border: 1px solid var(--tl-glass-border);
   border-radius: var(--tl-radius-lg);
   box-shadow: var(--tl-shadow-card);
@@ -927,6 +934,7 @@ body::before {
   appearance: none;
   border: none;
   background: transparent;
+  min-height: 36px;
   padding: 7px 13px;
   border-radius: var(--tl-radius-pill);
   font-family: var(--tl-sans);
@@ -935,8 +943,13 @@ body::before {
   color: var(--tl-muted);
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.14s ease;
   flex-shrink: 0;
+}
+
+.tl-tab:active,
+.seg-tab:active {
+  transform: scale(0.985);
 }
 
 .tl-tab.active,
@@ -1125,6 +1138,7 @@ body::before {
 .tl-dock-link {
   display: inline-flex;
   align-items: center;
+  min-height: 38px;
   padding: 7px 11px;
   border-radius: var(--tl-radius-pill);
   font-size: 12.5px;
@@ -1132,8 +1146,13 @@ body::before {
   color: var(--tl-muted);
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.14s ease;
   flex-shrink: 0;
+}
+
+.tl-dock-link:active,
+.tl-dock-top:active {
+  transform: scale(0.96);
 }
 
 .tl-dock-link:hover {

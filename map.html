@@ -490,16 +490,20 @@
       for (let i = 1; i < STOPS.length; i++) totalMiles += haversineMiles(STOPS[i - 1], STOPS[i]);
       document.getElementById("map-total-miles").textContent = Math.round(totalMiles).toLocaleString() + " mi";
 
-      // Initialize Leaflet with clean CartoDB Positron light-ice tiles
+      // Initialize Leaflet with clean Esri World Light Gray Canvas tiles (zero API key)
       const map = L.map("career-map", {
         scrollWheelZoom: false,
         zoomControl: true
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        subdomains: "abcd",
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri",
         maxZoom: 14
+      }).addTo(map);
+
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 14,
+        pane: "overlayPane"
       }).addTo(map);
 
       // Base full route polyline (subtle slate)

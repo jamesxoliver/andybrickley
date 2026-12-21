@@ -242,31 +242,16 @@
         <div style="margin-bottom: 14px;">
           <a href="index.html" class="tl-jump-link"><span>←</span> Back to Life Timeline</a>
         </div>
-        <h1>12 Stops. One Road Home.</h1>
+        <h1>A 47-Year Journey.</h1>
         <p class="tl-hero-lead">
-          From Melrose High and a walk-on spot at UNH across 12 North American hockey cities, two Turner Cups out West, and 30 seasons back home at TD Garden.
+          From Melrose High and a walk-on spot at UNH across 12 North American hockey stops, two Turner Cups out West, and 30 seasons back home at TD Garden.
         </p>
       </div>
     </div>
   </header>
 
-  <main style="padding: 28px 0 24px;">
+  <main style="padding: 24px 0 24px;">
     <div class="tl-shell">
-
-      <div class="tl-stat-strip">
-        <div class="tl-stat-cell">
-          <div class="tl-stat-num">12</div>
-          <div class="tl-stat-label">Chronological career stops across the U.S. and Canada.</div>
-        </div>
-        <div class="tl-stat-cell">
-          <div class="tl-stat-num" id="map-total-miles">9,400+</div>
-          <div class="tl-stat-label">Point-to-point miles traveled from Melrose to Salt Lake City and back home.</div>
-        </div>
-        <div class="tl-stat-cell">
-          <div class="tl-stat-num">47 yrs</div>
-          <div class="tl-stat-label">Continuous hockey journey from UNH walk-on (1979) to NESN booth (2026).</div>
-        </div>
-      </div>
 
       <section class="map-stage" aria-label="Interactive Career Journey Map">
         <div id="career-map"></div>
@@ -474,21 +459,6 @@
           stat: "30 Seasons (29 on TV), 29% of Bruins History"
         }
       ];
-
-      // Compute exact point-to-point mileage via Haversine
-      function haversineMiles(a, b) {
-        const R = 3958.8;
-        const dLat = ((b.lat - a.lat) * Math.PI) / 180;
-        const dLon = ((b.lng - a.lng) * Math.PI) / 180;
-        const lat1 = (a.lat * Math.PI) / 180;
-        const lat2 = (b.lat * Math.PI) / 180;
-        const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
-        return 2 * R * Math.asin(Math.sqrt(h));
-      }
-
-      let totalMiles = 0;
-      for (let i = 1; i < STOPS.length; i++) totalMiles += haversineMiles(STOPS[i - 1], STOPS[i]);
-      document.getElementById("map-total-miles").textContent = Math.round(totalMiles).toLocaleString() + " mi";
 
       // Initialize Leaflet with clean Esri World Light Gray Canvas tiles (zero API key)
       const map = L.map("career-map", {

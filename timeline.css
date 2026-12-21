@@ -534,7 +534,7 @@ body::before {
   object-position: center 22%;
 }
 
-/* Compact 2-Card Fan (e.g. two trading cards paired) */
+/* Compact 2-Card Fan & 4-Card Trading Card Strip */
 .tl-card-fan {
   display: flex;
   align-items: flex-start;
@@ -546,10 +546,33 @@ body::before {
   flex-shrink: 0;
 }
 
+.tl-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tl-card-grid .tl-artifact {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+}
+
 @media (min-width: 720px) {
   .tl-scrapbook-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+  }
+
+  .tl-scrapbook-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .tl-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .tl-story-split {

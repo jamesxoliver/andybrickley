@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andy Brickley | Career Journey Map | andybrickley.com</title>
+  <meta name="description" content="Interactive geographic career map tracing Andy Brickley across 12 stops from Melrose, MA and UNH through Philadelphia, Pittsburgh, New Jersey, Boston, Winnipeg, Denver, Utah, and 30 seasons at TD Garden." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://andybrickley.com/map.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="timeline.css?v=20261220n" />
+  <link rel="stylesheet" href="styles.css?v=20261220n" />
+  <style>
+    .map-stage {
+      background: var(--tl-glass);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--tl-glass-border);
+      border-radius: var(--tl-radius-lg);
+      box-shadow: var(--tl-shadow-card);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    #career-map {
+      width: 100%;
+      height: 380px;
+      background: #e9eef5;
+      z-index: 1;
+    }
+
+    @media (min-width: 720px) {
+      #career-map { height: 470px; }
+    }
+
+    /* Active Stop Panel inside Map Stage */
+    .map-story-bar {
+      padding: 18px 18px 16px;
+      border-top: 1px solid var(--tl-hairline);
+      background: var(--tl-surface);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .map-story-bar {
+        padding: 20px 24px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 20px;
+      }
+    }
+
+    .map-stop-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .map-stop-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid var(--tl-accent);
+      background: var(--tl-canvas);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      box-shadow: 0 4px 12px -4px rgba(10, 20, 32, 0.22);
+    }
+
+    .map-stop-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .map-stop-avatar.is-logo img {
+      object-fit: contain;
+      padding: 6px;
+      border-radius: 0;
+    }
+
+    .map-stop-title {
+      margin: 2px 0 4px;
+      font-size: clamp(18px, 4.5vw, 22px);
+      font-weight: 760;
+      letter-spacing: -0.024em;
+      color: var(--tl-ink);
+      line-height: 1.2;
+    }
+
+    .map-stop-desc {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--tl-ink-2);
+    }
+
+    .map-stop-stat {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--tl-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .map-btn {
+      appearance: none;
+      border: 1px solid var(--tl-hairline-strong);
+      background: var(--tl-canvas);
+      color: var(--tl-ink);
+      font-family: var(--tl-sans);
+      font-size: 13px;
+      font-weight: 650;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .map-btn:hover {
+      background: #e5ebf3;
+    }
+
+    .map-btn-primary {
+      background: var(--tl-ink);
+      color: var(--tl-accent);
+      border-color: var(--tl-ink);
+    }
+
+    .map-btn-primary:hover {
+      background: #172638;
+    }
+
+    /* Stop Selector Grid */
+    .map-stops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .map-stops-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .map-stop-chip {
+      appearance: none;
+      text-align: left;
+      font-family: var(--tl-sans);
+      background: var(--tl-glass);
+      border: 1px solid var(--tl-glass-border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px -4px rgba(10, 20, 32, 0.06);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .map-stop-chip:hover {
+      transform: translateY(-1px);
+      background: var(--tl-surface);
+    }
+
+    .map-stop-chip.is-active {
+      background: var(--tl-surface);
+      border-color: var(--tl-accent);
+      box-shadow: 0 6px 18px -6px rgba(255, 184, 28, 0.4);
+    }
+
+    .chip-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tl-accent-ink);
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip-city {
+      font-size: 14px;
+      font-weight: 720;
+      color: var(--tl-ink);
+      line-height: 1.25;
+    }
+
+    .chip-team {
+      font-size: 12px;
+      color: var(--tl-muted);
+      margin-top: 2px;
+    }
+
+    /* Custom Leaflet Markers */
+    .brick-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--tl-ink);
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(10, 20, 32, 0.32);
+      font-family: var(--tl-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .brick-pin.is-active {
+      background: var(--tl-accent);
+      color: var(--tl-ink);
+      transform: scale(1.24);
+      box-shadow: 0 6px 18px rgba(255, 184, 28, 0.55);
+    }
+  </style>
+</head>
+<body style="padding-bottom: 48px;">
+
+  <header class="tl-hero" id="top">
+    <div class="tl-shell">
+      <div class="tl-hero-inner">
+        <div style="margin-bottom: 14px;">
+          <a href="index.html" class="tl-jump-link"><span>←</span> Back to Life Timeline</a>
+        </div>
+        <h1>12 Stops. One Road Home.</h1>
+        <p class="tl-hero-lead">
+          From Melrose High and a walk-on spot at UNH across 12 North American hockey cities, two Turner Cups out West, and 30 seasons back home at TD Garden.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 28px 0 24px;">
+    <div class="tl-shell">
+
+      <div class="tl-stat-strip">
+        <div class="tl-stat-cell">
+          <div class="tl-stat-num">12</div>
+          <div class="tl-stat-label">Chronological career stops across the U.S. and Canada.</div>
+        </div>
+        <div class="tl-stat-cell">
+          <div class="tl-stat-num" id="map-total-miles">9,400+</div>
+          <div class="tl-stat-label">Point-to-point miles traveled from Melrose to Salt Lake City and back home.</div>
+        </div>
+        <div class="tl-stat-cell">
+          <div class="tl-stat-num">47 yrs</div>
+          <div class="tl-stat-label">Continuous hockey journey from UNH walk-on (1979) to NESN booth (2026).</div>
+        </div>
+      </div>
+
+      <section class="map-stage" aria-label="Interactive Career Journey Map">
+        <div id="career-map"></div>
+        <div class="map-story-bar">
+          <div>
+            <div class="map-stop-head">
+              <div class="map-stop-avatar" id="ms-avatar">
+                <img id="ms-img" src="img/brick-unh.jpg?v=3" alt="Andy Brickley" />
+              </div>
+              <div>
+                <div class="tl-period-row" style="margin-bottom:2px;">
+                  <span class="tl-period" id="ms-period">1961–1979</span>
+                  <span class="tl-age" id="ms-age">Age 0–18</span>
+                </div>
+                <h2 class="map-stop-title" id="ms-title">Melrose, Massachusetts</h2>
+              </div>
+            </div>
+            <p class="map-stop-desc" id="ms-desc"></p>
+            <div class="map-stop-stat" id="ms-stat"></div>
+          </div>
+          <div class="map-controls">
+            <button type="button" class="map-btn" id="btn-prev">← Prev</button>
+            <button type="button" class="map-btn map-btn-primary" id="btn-next">Next Stop →</button>
+            <button type="button" class="map-btn" id="btn-play">Play Journey</button>
+            <button type="button" class="map-btn" id="btn-all">Full Map</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="map-stops-grid" id="map-stops-grid"></div>
+
+      <footer class="stripe-footer">
+        <div>
+          <strong>andybrickley.com</strong> Geographic Career Journey for Andy “Brick” Brickley (1961–2026).
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Life Timeline</a>
+          <a href="data.html">Complete Data Archive</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Reusable Subject Stops Array (swap this array to map any person's life!)
+      const STOPS = [
+        {
+          num: 1,
+          city: "Melrose, MA",
+          team: "Melrose High School",
+          period: "1961–1979",
+          age: "Age 0–18",
+          lat: 42.4584,
+          lng: -71.0662,
+          img: "img/brick-unh.jpg?v=3",
+          isLogo: false,
+          desc: "Born August 9, 1961 in Melrose, Massachusetts. Grew up in a legendary Boston athletic family and starred at Melrose High before walking on at UNH.",
+          stat: "Hometown roots north of Boston"
+        },
+        {
+          num: 2,
+          city: "Durham, NH",
+          team: "UNH Wildcats (NCAA)",
+          period: "1979–1982",
+          age: "Age 18–20",
+          lat: 43.1339,
+          lng: -70.9264,
+          img: "img/brick-unh.jpg?v=3",
+          isLogo: false,
+          desc: "Walked onto Charlie Holt's roster without a scholarship and left as a 1982 First-Team All-American, Hobey Baker finalist, and NCAA Frozen Four leader.",
+          stat: "93 GP (68G, 69A, 137 PTS), UNH Hall of Fame"
+        },
+        {
+          num: 3,
+          city: "Portland, ME",
+          team: "Maine Mariners (AHL)",
+          period: "1982–83, 1985–86, 1990–91",
+          age: "Age 21–29",
+          lat: 43.6591,
+          lng: -70.2568,
+          img: "img/brick-flyers.jpg?v=3",
+          isLogo: false,
+          desc: "Tore up the AHL across three stints in Portland, starting with an 83-point rookie year (1982–83) and a club-record 17 power-play goals in 1985–86.",
+          stat: "188 AHL GP (69G, 118A, 187 PTS)"
+        },
+        {
+          num: 4,
+          city: "Philadelphia, PA",
+          team: "Philadelphia Flyers (#21)",
+          period: "1980 Draft / 1983 Debut",
+          age: "Age 18–21",
+          lat: 39.9012,
+          lng: -75.1720,
+          img: "img/brick-flyers.jpg?v=3",
+          isLogo: false,
+          desc: "Selected dead last (#210 overall) in the 1980 NHL Draft by Philadelphia. Made his NHL debut on March 10, 1983 against Minnesota and scored his first NHL goal that month.",
+          stat: "PHI: 3 NHL GP (1G, 1A, 2 PTS)"
+        },
+        {
+          num: 5,
+          city: "Pittsburgh, PA",
+          team: "Pittsburgh Penguins (#2)",
+          period: "1983–1985",
+          age: "Age 22–23",
+          lat: 40.4395,
+          lng: -79.9892,
+          img: "img/brick-penguins.jpg?v=1",
+          isLogo: false,
+          desc: "Traded to Pittsburgh in October 1983, broke out with 18 goals and 38 points in 50 games, and skated alongside Mario Lemieux's rookie season in 1984–85.",
+          stat: "PIT: 95 NHL GP (25G, 35A, 60 PTS)"
+        },
+        {
+          num: 6,
+          city: "East Rutherford, NJ",
+          team: "New Jersey Devils (#4)",
+          period: "1985–1988",
+          age: "Age 24–26",
+          lat: 40.8128,
+          lng: -74.0742,
+          img: "img/brick-devils.jpg?v=1",
+          isLogo: false,
+          desc: "Two full NHL seasons at Meadowlands Arena, helping fuel New Jersey's breakout 1988 playoff run before later punishing his former club at 0.833 P/GP.",
+          stat: "NJD: 96 NHL GP (19G, 26A, 45 PTS)"
+        },
+        {
+          num: 7,
+          city: "Boston, MA (Garden)",
+          team: "Boston Bruins (#25)",
+          period: "1988–1992",
+          age: "Age 27–30",
+          lat: 42.3662,
+          lng: -71.0621,
+          img: "img/brick-bruins.jpg?v=3",
+          isLogo: false,
+          desc: "Claimed home by Boston in the 1988 Waiver Draft. Peaked at age 30 on a 96-point 82-game pace and scored 51% of his NHL career points wearing #25.",
+          stat: "BOS: 177 NHL GP (37G, 76A, 113 PTS)"
+        },
+        {
+          num: 8,
+          city: "Winnipeg, MB",
+          team: "Winnipeg Jets (#9 / #10)",
+          period: "1992–1994",
+          age: "Age 31–32",
+          lat: 49.8951,
+          lng: -97.1384,
+          img: "img/brick-jets.jpg?v=1",
+          isLogo: false,
+          desc: "Signed with Winnipeg for his final two NHL seasons, wrapping up a 385-game NHL career (222 PTS, 17% career shooting, 95th percentile) in April 1994.",
+          stat: "WPG: 14 NHL GP (2A)"
+        },
+        {
+          num: 9,
+          city: "Moncton, NB",
+          team: "Moncton Hawks (AHL)",
+          period: "1992–1994",
+          age: "Age 31–32",
+          lat: 46.0878,
+          lng: -64.7782,
+          img: "img/brick-jets.jpg?v=1",
+          isLogo: false,
+          desc: "Lit up the AHL for Winnipeg's affiliate in New Brunswick, averaging well over a point per game across two dominant seasons in Moncton.",
+          stat: "91 AHL GP (35G, 75A, 110 PTS)"
+        },
+        {
+          num: 10,
+          city: "Denver, CO",
+          team: "Denver Grizzlies (IHL)",
+          period: "1994–1995",
+          age: "Age 33",
+          lat: 39.7392,
+          lng: -104.9903,
+          img: "img/brick-bruins.jpg?v=3",
+          isLogo: false,
+          desc: "Headed west to join the expansion Denver Grizzlies in the IHL and captured the 1995 Turner Cup Championship in front of packed McNichols Arena crowds.",
+          stat: "58 GP (50 PTS) + 1995 Turner Cup Champion"
+        },
+        {
+          num: 11,
+          city: "Salt Lake City, UT",
+          team: "Utah Grizzlies (IHL)",
+          period: "1995–1996",
+          age: "Age 34",
+          lat: 40.7608,
+          lng: -111.8910,
+          img: "img/brick-bruins.jpg?v=3",
+          isLogo: false,
+          desc: "Followed the franchise to Utah and closed his playing career on top with back-to-back Turner Cup Championships (49 playoff points in 32 IHL postseason games).",
+          stat: "36 GP (46 PTS) + 1996 Turner Cup Champion"
+        },
+        {
+          num: 12,
+          city: "Boston, MA (TD Garden)",
+          team: "NESN Bruins Booth",
+          period: "1996–Present",
+          age: "Age 35–64",
+          lat: 42.3663,
+          lng: -71.0622,
+          img: "img/brick-nesn.jpg?v=3",
+          isLogo: false,
+          desc: "Returned home for good in 1996. Thirty seasons, 2,000+ broadcasts, 21 playoff runs, the 2011 Stanley Cup, and #1 all-time among Boston Bruins color analysts.",
+          stat: "30 Seasons (29 on TV), 29% of Bruins History"
+        }
+      ];
+
+      // Compute exact point-to-point mileage via Haversine
+      function haversineMiles(a, b) {
+        const R = 3958.8;
+        const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+        const dLon = ((b.lng - a.lng) * Math.PI) / 180;
+        const lat1 = (a.lat * Math.PI) / 180;
+        const lat2 = (b.lat * Math.PI) / 180;
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.asin(Math.sqrt(h));
+      }
+
+      let totalMiles = 0;
+      for (let i = 1; i < STOPS.length; i++) totalMiles += haversineMiles(STOPS[i - 1], STOPS[i]);
+      document.getElementById("map-total-miles").textContent = Math.round(totalMiles).toLocaleString() + " mi";
+
+      // Initialize Leaflet with clean CartoDB Positron light-ice tiles
+      const map = L.map("career-map", {
+        scrollWheelZoom: false,
+        zoomControl: true
+      });
+
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        attribution: "&copy; OpenStreetMap &copy; CARTO",
+        subdomains: "abcd",
+        maxZoom: 14
+      }).addTo(map);
+
+      // Base full route polyline (subtle slate)
+      const allCoords = STOPS.map((s) => [s.lat, s.lng]);
+      L.polyline(allCoords, {
+        color: "#0a1420",
+        weight: 2.2,
+        opacity: 0.25,
+        dashArray: "5 7"
+      }).addTo(map);
+
+      // Progressive gold route polyline
+      const progressLine = L.polyline([allCoords[0]], {
+        color: "#ffb81c",
+        weight: 3.5,
+        opacity: 0.95
+      }).addTo(map);
+
+      const markers = STOPS.map((s, idx) => {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="brick-pin" id="pin-${idx}">${s.num}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const m = L.marker([s.lat, s.lng], { icon }).addTo(map);
+        m.on("click", () => selectStop(idx, true));
+        return m;
+      });
+
+      const grid = document.getElementById("map-stops-grid");
+      grid.innerHTML = STOPS.map(
+        (s, idx) => `
+          <button type="button" class="map-stop-chip" data-idx="${idx}">
+            <div class="chip-num">Stop ${s.num} (${s.period})</div>
+            <div class="chip-city">${s.city}</div>
+            <div class="chip-team">${s.team}</div>
+          </button>
+        `
+      ).join("");
+
+      let currentIdx = 0;
+      let playTimer = null;
+
+      function selectStop(idx, fly) {
+        currentIdx = (idx + STOPS.length) % STOPS.length;
+        const s = STOPS[currentIdx];
+
+        document.getElementById("ms-period").textContent = s.period;
+        document.getElementById("ms-age").textContent = s.age;
+        document.getElementById("ms-title").textContent = `${s.city} (${s.team})`;
+        document.getElementById("ms-desc").textContent = s.desc;
+        document.getElementById("ms-stat").textContent = s.stat;
+
+        const av = document.getElementById("ms-avatar");
+        const im = document.getElementById("ms-img");
+        av.classList.toggle("is-logo", !!s.isLogo);
+        im.src = s.img;
+        im.alt = s.team;
+
+        // Update pins & chips
+        STOPS.forEach((_, i) => {
+          const pin = document.getElementById(`pin-${i}`);
+          if (pin) pin.classList.toggle("is-active", i === currentIdx);
+        });
+        grid.querySelectorAll(".map-stop-chip").forEach((c) => {
+          c.classList.toggle("is-active", Number(c.dataset.idx) === currentIdx);
+        });
+
+        // Update gold progress path
+        progressLine.setLatLngs(allCoords.slice(0, currentIdx + 1));
+
+        if (fly) {
+          map.flyTo([s.lat, s.lng], currentIdx === 0 || currentIdx === 11 ? 8 : 6, {
+            duration: 1.1
+          });
+        }
+      }
+
+      function stopPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          document.getElementById("btn-play").textContent = "Play Journey";
+        }
+      }
+
+      grid.addEventListener("click", (e) => {
+        const chip = e.target.closest(".map-stop-chip");
+        if (!chip) return;
+        stopPlay();
+        selectStop(Number(chip.dataset.idx), true);
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        stopPlay();
+        selectStop(currentIdx - 1, true);
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        stopPlay();
+        selectStop(currentIdx + 1, true);
+      });
+
+      document.getElementById("btn-all").addEventListener("click", () => {
+        stopPlay();
+        map.fitBounds(L.latLngBounds(allCoords).pad(0.14), { animate: true });
+      });
+
+      document.getElementById("btn-play").addEventListener("click", () => {
+        if (playTimer) {
+          stopPlay();
+          return;
+        }
+        document.getElementById("btn-play").textContent = "Pause";
+        selectStop(currentIdx === STOPS.length - 1 ? 0 : currentIdx + 1, true);
+        playTimer = setInterval(() => {
+          if (currentIdx >= STOPS.length - 1) {
+            stopPlay();
+            return;
+          }
+          selectStop(currentIdx + 1, true);
+        }, 2600);
+      });
+
+      // Fit full North America overview initially & highlight Stop 1
+      map.fitBounds(L.latLngBounds(allCoords).pad(0.14));
+      selectStop(0, false);
+    })();
+  </script>
+</body>
+</html>

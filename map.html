@@ -629,8 +629,8 @@
         }, 2600);
       });
 
-      // Fit full North America overview initially & highlight Stop 1
-      map.fitBounds(L.latLngBounds(allCoords).pad(0.14));
+      // Start zoomed into Melrose / Greater Boston (Stop 1); Full Map button shows all of North America
+      map.setView([STOPS[0].lat, STOPS[0].lng], 9);
       selectStop(0, false);
     })();
   </script>

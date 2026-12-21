@@ -104,8 +104,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="timeline.css?v=20261220i" />
-  <link rel="stylesheet" href="styles.css?v=20261220i" />
+  <link rel="stylesheet" href="timeline.css?v=20261220j" />
+  <link rel="stylesheet" href="styles.css?v=20261220j" />
 </head>
 <body>
 
@@ -121,7 +121,7 @@
           <span><strong>Born</strong> August 9, 1961 (Melrose, MA)</span>
           <span><strong>Draft</strong> 1980 Rd. 10, #210</span>
           <a href="#ch-booth" class="tl-jump-link">Jump to Broadcast Era <span>→</span></a>
-          <a href="#sec-playing" id="jump-raw-data" class="tl-jump-link">Raw Data <span>→</span></a>
+          <a href="data.html" class="tl-jump-link">Raw Data <span>→</span></a>
         </div>
       </div>
     </div>
@@ -715,190 +715,14 @@
             <figcaption>On the ice and high above it, 1979–Present</figcaption>
           </figure>
 
-          <!-- Collapsible Raw Career Data Drawers -->
-          <details class="stripe-details" id="sec-playing">
-            <summary id="ledger-heading">Interactive Statistics Explorer (Filter, Sort, SQL &amp; CSV/JSON Export)</summary>
-            <div class="details-body">
-              <div class="sec-tools">
-                <button type="button" class="util-btn" id="export-csv-btn">Export Filtered CSV</button>
-                <button type="button" class="util-btn" id="export-json-btn">Export JSON</button>
-                <a class="util-btn" href="andybrickley.db" download>Download SQLite (.db)</a>
-                <a class="util-btn" href="schema.sql" download>schema.sql</a>
-              </div>
-
-              <div class="controls-strip">
-                <div class="preset-links" id="preset-links">
-                  <strong>Views:</strong>
-                  <a href="#" class="preset-tab active" data-preset="all-playing">All Playing (34)</a>
-                  <a href="#" class="preset-tab" data-preset="bruins">Boston Bruins</a>
-                  <a href="#" class="preset-tab" data-preset="playoffs">Playoffs Only</a>
-                  <a href="#" class="preset-tab" data-preset="unh">UNH (NCAA)</a>
-                  <a href="#" class="preset-tab" data-preset="ppg1">≥ 1.00 P/GP</a>
-                  <a href="#" class="preset-tab" data-preset="franchise-view">By Franchise</a>
-                  <a href="#" class="preset-tab" data-preset="league-view">By League</a>
-                  <a href="#" class="preset-tab" data-preset="alltime-210">All-Time #210</a>
-                  <a href="#" class="preset-tab" data-preset="final-pick">All-Time Final Pick</a>
-                  <a href="#" class="preset-tab" data-preset="cohort-210">1980s #210</a>
-                  <a href="#" class="preset-tab" data-preset="bruins-record">Bruins Booth Record (29)</a>
-                  <a href="#" class="preset-tab" data-preset="broadcast">Broadcast Ledger (31)</a>
-                </div>
-
-                <div class="filter-inputs" id="playing-filters">
-                  <label>Search: <input type="search" id="db-search" placeholder="Bruins, Turner, UNH, NESN..." /></label>
-                  <label id="comp-wrap">Type:
-                    <select id="comp-select">
-                      <option value="ALL">All</option>
-                      <option value="Regular Season">Regular Season</option>
-                      <option value="Playoffs">Playoffs</option>
-                      <option value="International">International (Team USA)</option>
-                    </select>
-                  </label>
-                  <label id="league-wrap">League:
-                    <select id="league-select">
-                      <option value="ALL">All Leagues</option>
-                      <option value="NHL">NHL</option>
-                      <option value="AHL">AHL</option>
-                      <option value="IHL">IHL</option>
-                      <option value="NCAA">NCAA (UNH)</option>
-                      <option value="INTL">WJC / IIHF</option>
-                    </select>
-                  </label>
-                  <label id="team-wrap">Team:
-                    <select id="team-filter">
-                      <option value="ALL">All Teams</option>
-                    </select>
-                  </label>
-                </div>
-
-                <div class="sql-line">
-                  <span class="sql-label">SQL:</span>
-                  <code id="sql-preview">SELECT * FROM playing_seasons ORDER BY start_year ASC;</code>
-                  <span class="sql-summary" id="query-summary-pills"></span>
-                </div>
-              </div>
-
-              <div class="table-scroll">
-                <table class="sr-table" id="workbench-table">
-                  <thead id="wb-thead"></thead>
-                  <tbody id="wb-tbody"></tbody>
-                  <tfoot id="wb-tfoot"></tfoot>
-                </table>
-              </div>
-            </div>
-          </details>
-
-          <details class="stripe-details" id="sec-honors">
-            <summary>Honors, Halls of Fame, Amateur Roots &amp; Brickley Family Lineage</summary>
-            <div class="details-body">
-              <h4>Chronological Honors &amp; Halls of Fame</h4>
-              <div class="table-scroll" style="margin-bottom:20px;">
-                <table class="sr-table">
-                  <thead><tr><th>Year</th><th>Category</th><th>Honor / Award</th><th>Organization</th><th>Details</th></tr></thead>
-                  <tbody id="honors-tbody"></tbody>
-                </table>
-              </div>
-
-              <h4>Amateur &amp; Multi-Sport Roots (1974–1980s)</h4>
-              <div class="table-scroll" style="margin-bottom:20px;">
-                <table class="sr-table">
-                  <thead><tr><th>Years</th><th>Level</th><th>Organization</th><th>Location</th><th>Details</th></tr></thead>
-                  <tbody id="amateur-tbody"></tbody>
-                </table>
-              </div>
-
-              <h4>Brickley Athletic Lineage (1911–Present)</h4>
-              <div class="table-scroll">
-                <table class="sr-table">
-                  <thead><tr><th>Name</th><th>Relation</th><th>Sport</th><th>Era</th><th>Career Highlights</th></tr></thead>
-                  <tbody id="lineage-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-
-          <details class="stripe-details" id="sec-transactions">
-            <summary>Career Transactions, Sweater Numbers &amp; Notable Eras</summary>
-            <div class="details-body">
-              <div class="split-grid" style="margin-bottom:20px;">
-                <div>
-                  <h4>NHL Sweater Numbers</h4>
-                  <div class="table-scroll">
-                    <table class="sr-table">
-                      <thead><tr><th>Team</th><th>League</th><th>Seasons</th><th class="num">No.</th></tr></thead>
-                      <tbody id="jerseys-tbody"></tbody>
-                    </table>
-                  </div>
-                </div>
-                <div>
-                  <h4>Key Transactions &amp; Milestones</h4>
-                  <div class="table-scroll">
-                    <table class="sr-table">
-                      <thead><tr><th>Date</th><th>Type</th><th>Team</th><th>Details</th></tr></thead>
-                      <tbody id="tx-tbody"></tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              <h4>Notable Eras &amp; Hall-of-Fame Teammates</h4>
-              <div class="table-scroll">
-                <table class="sr-table">
-                  <thead><tr><th>Years</th><th>Team</th><th>Era</th><th>Notable Teammates</th><th>Context</th></tr></thead>
-                  <tbody id="eras-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-
-          <details class="stripe-details" id="sec-media">
-            <summary>Broadcast Credits, On Course With Andy Brickley &amp; Signature Lexicon</summary>
-            <div class="details-body">
-              <h4>Television, Radio &amp; Special Media Credits</h4>
-              <div class="table-scroll" style="margin-bottom:20px;">
-                <table class="sr-table">
-                  <thead><tr><th>Years</th><th>Program</th><th>Network</th><th>Role</th><th>Recognition</th><th>Details</th></tr></thead>
-                  <tbody id="media-tbody"></tbody>
-                </table>
-              </div>
-
-              <h4>On Course With Andy Brickley (NESN, 2018 Emmy Winner): Notable Guests</h4>
-              <div class="table-scroll" style="margin-bottom:20px;">
-                <table class="sr-table">
-                  <thead><tr><th>Guest</th><th>Sport</th><th>Affiliation</th><th class="num">Major Titles</th><th>Accolades</th></tr></thead>
-                  <tbody id="oncourse-tbody"></tbody>
-                </table>
-              </div>
-
-              <h4>Signature Broadcast Phrases &amp; Analytical Themes</h4>
-              <div class="table-scroll">
-                <table class="sr-table">
-                  <thead><tr><th>Signature Phrase</th><th>Theme</th><th>When He Uses It</th><th>Analytical Meaning</th></tr></thead>
-                  <tbody id="lexicon-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-
-          <details class="stripe-details" id="sec-provenance">
-            <summary>Data Provenance &amp; Verification Notes</summary>
-            <div class="details-body">
-              <div class="table-scroll">
-                <table class="sr-table">
-                  <thead><tr><th>Table</th><th>Status</th><th>Primary Sources</th><th>Methodology</th></tr></thead>
-                  <tbody id="prov-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-
           <footer class="stripe-footer">
             <div>
-              <strong>andybrickley.com</strong> Complete Career Hockey &amp; Broadcast Archive for Andy “Brick” Brickley (1974–2026).
+              <strong>andybrickley.com</strong> Life &amp; Career Timeline for Andy “Brick” Brickley (1974–2026).
             </div>
             <div class="footer-links">
-              <a href="andybrickley.db" download>andybrickley.db</a>
-              <a href="schema.sql" download>schema.sql</a>
-              <a href="database.json" download>database.json</a>
+              <a href="data.html">Complete Data Archive →</a>
+              <a href="andybrickley.db" download>SQLite (.db)</a>
+              <a href="database.json" download>JSON</a>
             </div>
           </footer>
         </section>
@@ -915,15 +739,15 @@
       <a href="#ch-grind" class="tl-dock-link">Grind</a>
       <a href="#ch-bruins" class="tl-dock-link">#25</a>
       <a href="#ch-booth" class="tl-dock-link">NESN</a>
-      <a href="#ch-legacy" class="tl-dock-link">Archive</a>
+      <a href="#ch-legacy" class="tl-dock-link">Legacy</a>
     </div>
     <span class="tl-dock-sep" aria-hidden="true"></span>
     <a href="#top" class="tl-dock-top" aria-label="Back to top">↑</a>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="timeline.js?v=20261220e"></script>
-  <script src="data.js?v=20261220e"></script>
-  <script src="app.js?v=20261220e"></script>
+  <script src="timeline.js?v=20261220j"></script>
+  <script src="data.js?v=20261220j"></script>
+  <script src="app.js?v=20261220j"></script>
 </body>
 </html>

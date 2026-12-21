@@ -2160,6 +2160,7 @@
   // 9. INTERACTIVE RAW DATA WORKBENCH & REFERENCE TABLES
   function populateTeams() {
     const select = document.getElementById("team-filter");
+    if (!select) return;
     [...new Set(CAREER_DATA.playingRecords.map((r) => r.team))].sort().forEach((t) => {
       const opt = document.createElement("option");
       opt.value = t;
@@ -2251,6 +2252,7 @@
   }
 
   function renderWorkbench() {
+    if (!document.getElementById("wb-tbody")) return;
     const rows = sortRows(getActiveRows());
     document.getElementById("sql-preview").textContent = buildSqlPreview();
     const isPlaying = state.view === "playing";
@@ -2408,6 +2410,7 @@
           <td class="num">${r.nhlGp}</td><td class="num pts-bold">${r.nhlPts}</td><td class="notes-col">${r.note}</td>
         </tr>`).join("");
     }
+    if (!document.getElementById("honors-tbody")) return;
     document.getElementById("honors-tbody").innerHTML = CAREER_DATA.honors
       .map((h) => `<tr><td><strong>${h.year}</strong></td><td>${h.category}</td><td><strong>${h.title}</strong></td><td>${h.organization}</td><td class="notes-col">${h.details}</td></tr>`).join("");
     document.getElementById("amateur-tbody").innerHTML = CAREER_DATA.amateurRoots
@@ -2467,23 +2470,29 @@
       });
     }
 
-    document.getElementById("accuracy-mode-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-tab");
-      if (!btn) return;
-      document.querySelectorAll("#accuracy-mode-tabs .seg-tab").forEach((el) => el.classList.remove("active"));
-      btn.classList.add("active");
-      state.accuracyMode = btn.dataset.mode;
-      renderAccuracyChart();
-    });
+    const accTabs = document.getElementById("accuracy-mode-tabs");
+    if (accTabs) {
+      accTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        document.querySelectorAll("#accuracy-mode-tabs .seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.accuracyMode = btn.dataset.mode;
+        renderAccuracyChart();
+      });
+    }
 
-    document.getElementById("cohort-mode-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-tab");
-      if (!btn) return;
-      document.querySelectorAll("#cohort-mode-tabs .seg-tab").forEach((el) => el.classList.remove("active"));
-      btn.classList.add("active");
-      state.cohortMode = btn.dataset.mode;
-      renderCohortChart();
-    });
+    const cohTabs = document.getElementById("cohort-mode-tabs");
+    if (cohTabs) {
+      cohTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-tab");
+        if (!btn) return;
+        document.querySelectorAll("#cohort-mode-tabs .seg-tab").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        state.cohortMode = btn.dataset.mode;
+        renderCohortChart();
+      });
+    }
 
     const bcCalTabs = document.getElementById("bc-cal-tabs");
     if (bcCalTabs) {
@@ -2548,30 +2557,39 @@
     const moreDet = document.getElementById("sec-more-charts");
     if (moreDet) moreDet.addEventListener("toggle", () => { if (moreDet.open) { renderExtraCharts(); resizeVisibleCharts(); } });
 
-    document.getElementById("preset-links").addEventListener("click", (e) => {
-      const a = e.target.closest("a.preset-tab");
-      if (!a) return;
-      e.preventDefault();
-      document.querySelectorAll("#preset-links a.preset-tab").forEach((el) => el.classList.remove("active"));
-      a.classList.add("active");
-      const p = a.dataset.preset;
-      resetFilters();
-      if (p === "all-playing") state.view = "playing";
-      else if (p === "bruins") { state.view = "playing"; state.team = "Boston Bruins"; document.getElementById("team-filter").value = "Boston Bruins"; }
-      else if (p === "playoffs") { state.view = "playing"; state.competition = "Playoffs"; document.getElementById("comp-select").value = "Playoffs"; }
-      else if (p === "unh") { state.view = "playing"; state.league = "NCAA"; document.getElementById("league-select").value = "NCAA"; }
-      else if (p === "ppg1") { state.view = "playing"; state.minPpg = 1.0; state.sortKey = "ppg"; state.sortDir = "desc"; }
-      else state.view = p;
-      renderWorkbench();
-    });
+    const presetLinks = document.getElementById("preset-links");
+    if (presetLinks) {
+      presetLinks.addEventListener("click", (e) => {
+        const a = e.target.closest("a.preset-tab");
+        if (!a) return;
+        e.preventDefault();
+        document.querySelectorAll("#preset-links a.preset-tab").forEach((el) => el.classList.remove("active"));
+        a.classList.add("active");
+        const p = a.dataset.preset;
+        resetFilters();
+        if (p === "all-playing") state.view = "playing";
+        else if (p === "bruins") { state.view = "playing"; state.team = "Boston Bruins"; document.getElementById("team-filter").value = "Boston Bruins"; }
+        else if (p === "playoffs") { state.view = "playing"; state.competition = "Playoffs"; document.getElementById("comp-select").value = "Playoffs"; }
+        else if (p === "unh") { state.view = "playing"; state.league = "NCAA"; document.getElementById("league-select").value = "NCAA"; }
+        else if (p === "ppg1") { state.view = "playing"; state.minPpg = 1.0; state.sortKey = "ppg"; state.sortDir = "desc"; }
+        else state.view = p;
+        renderWorkbench();
+      });
+    }
 
-    document.getElementById("db-search").addEventListener("input", (e) => { state.search = e.target.value; renderWorkbench(); });
-    document.getElementById("comp-select").addEventListener("change", (e) => { state.competition = e.target.value; state.minPpg = 0; renderWorkbench(); });
-    document.getElementById("league-select").addEventListener("change", (e) => { state.league = e.target.value; state.minPpg = 0; renderWorkbench(); });
-    document.getElementById("team-filter").addEventListener("change", (e) => { state.team = e.target.value; state.minPpg = 0; renderWorkbench(); });
+    const dbSearch = document.getElementById("db-search");
+    if (dbSearch) dbSearch.addEventListener("input", (e) => { state.search = e.target.value; renderWorkbench(); });
+    const compSel = document.getElementById("comp-select");
+    if (compSel) compSel.addEventListener("change", (e) => { state.competition = e.target.value; state.minPpg = 0; renderWorkbench(); });
+    const leagueSel = document.getElementById("league-select");
+    if (leagueSel) leagueSel.addEventListener("change", (e) => { state.league = e.target.value; state.minPpg = 0; renderWorkbench(); });
+    const teamFilt = document.getElementById("team-filter");
+    if (teamFilt) teamFilt.addEventListener("change", (e) => { state.team = e.target.value; state.minPpg = 0; renderWorkbench(); });
 
-    document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
-    document.getElementById("export-json-btn").addEventListener("click", exportJSON);
+    const expCsv = document.getElementById("export-csv-btn");
+    if (expCsv) expCsv.addEventListener("click", exportCSV);
+    const expJson = document.getElementById("export-json-btn");
+    if (expJson) expJson.addEventListener("click", exportJSON);
 
     // Deep-link auto-open for collapsible raw data & reference archive
     const openDetailsFromHash = () => {

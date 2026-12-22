@@ -2698,13 +2698,6 @@
 
     openDetailsFromHash();
 
-    // Keep sliding Liquid Glass pills synced on any seg-tab click or resize
-    document.addEventListener("click", (e) => {
-      const tab = e.target.closest(".seg-tab");
-      if (tab && tab.parentElement) {
-        requestAnimationFrame(() => positionSlider(tab.parentElement, false));
-      }
-    });
     window.addEventListener("resize", () => {
       requestAnimationFrame(() => {
         if (window.TimelineEngine) window.TimelineEngine.syncAllSliders();

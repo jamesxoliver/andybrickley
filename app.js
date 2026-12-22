@@ -22,19 +22,99 @@
   };
 
   const T = {
-    ink: "#0d131a",
-    body: "#425263",
-    muted: "#697586",
+    ink: "#1d1d1f",
+    body: "#48515e",
+    muted: "#6e7785",
     darkBody: "#adbdcc",
     darkMuted: "#7c8ca1",
     gold: "#ffb81c",
-    amber: "#b57a00",
+    amber: "#b87c00",
     blue: "#475569",
     blueBright: "#94a3b8",
-    gridLight: "rgba(13, 19, 26, 0.07)",
+    gridLight: "rgba(15, 23, 42, 0.05)",
     gridDark: "rgba(255, 255, 255, 0.09)",
     font: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif',
   };
+
+  function makeGlassGradient(color, isHoriz) {
+    if (typeof color !== "string" || typeof echarts === "undefined") return null;
+    const c = color.toLowerCase();
+    const x2 = isHoriz ? 1 : 0;
+    const y2 = isHoriz ? 0 : 1;
+    if (c === "#ffb81c" || c === "#f59e0b") {
+      return {
+        color: new echarts.graphic.LinearGradient(0, 0, x2, y2, isHoriz
+          ? [{ offset: 0, color: "rgba(255, 184, 28, 0.62)" }, { offset: 1, color: "rgba(255, 196, 54, 0.96)" }]
+          : [{ offset: 0, color: "rgba(255, 196, 54, 0.96)" }, { offset: 1, color: "rgba(255, 184, 28, 0.56)" }]
+        ),
+        borderColor: "rgba(217, 148, 0, 0.55)",
+        borderWidth: 1,
+      };
+    }
+    if (c === "#0d131a" || c === "#1d1d1f" || c === "#111827") {
+      return {
+        color: new echarts.graphic.LinearGradient(0, 0, x2, y2, isHoriz
+          ? [{ offset: 0, color: "rgba(29, 29, 31, 0.62)" }, { offset: 1, color: "rgba(29, 29, 31, 0.90)" }]
+          : [{ offset: 0, color: "rgba(29, 29, 31, 0.90)" }, { offset: 1, color: "rgba(29, 29, 31, 0.58)" }]
+        ),
+        borderColor: "rgba(29, 29, 31, 0.22)",
+        borderWidth: 1,
+      };
+    }
+    if (c === "#475569" || c === "#64748b") {
+      return {
+        color: new echarts.graphic.LinearGradient(0, 0, x2, y2, isHoriz
+          ? [{ offset: 0, color: "rgba(71, 85, 105, 0.48)" }, { offset: 1, color: "rgba(71, 85, 105, 0.80)" }]
+          : [{ offset: 0, color: "rgba(71, 85, 105, 0.80)" }, { offset: 1, color: "rgba(71, 85, 105, 0.45)" }]
+        ),
+        borderColor: "rgba(71, 85, 105, 0.24)",
+        borderWidth: 1,
+      };
+    }
+    if (c === "#94a3b8" || c.startsWith("rgba(13, 19, 26, 0.2") || c.startsWith("rgba(148, 163, 184")) {
+      return {
+        color: new echarts.graphic.LinearGradient(0, 0, x2, y2, isHoriz
+          ? [{ offset: 0, color: "rgba(148, 163, 184, 0.26)" }, { offset: 1, color: "rgba(148, 163, 184, 0.54)" }]
+          : [{ offset: 0, color: "rgba(148, 163, 184, 0.54)" }, { offset: 1, color: "rgba(148, 163, 184, 0.24)" }]
+        ),
+        borderColor: "rgba(148, 163, 184, 0.35)",
+        borderWidth: 1,
+      };
+    }
+    return null;
+  }
+
+  function applyLiquidGlassOption(opt) {
+    if (!opt || !Array.isArray(opt.series)) return opt;
+    const yAx = Array.isArray(opt.yAxis) ? opt.yAxis[0] : opt.yAxis;
+    const isHoriz = !!(yAx && yAx.type === "category");
+
+    opt.series.forEach((s) => {
+      if (!s) return;
+      if (s.type === "bar") {
+        if (s.itemStyle && typeof s.itemStyle.color === "string") {
+          const g = makeGlassGradient(s.itemStyle.color, isHoriz);
+          if (g) Object.assign(s.itemStyle, g);
+        }
+        if (Array.isArray(s.data)) {
+          s.data.forEach((d) => {
+            if (d && typeof d === "object" && d.itemStyle && typeof d.itemStyle.color === "string") {
+              const g = makeGlassGradient(d.itemStyle.color, isHoriz);
+              if (g) Object.assign(d.itemStyle, g);
+            }
+          });
+        }
+      } else if (s.type === "line" && s.smooth && !s.areaStyle && typeof echarts !== "undefined") {
+        s.areaStyle = {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: "rgba(29, 29, 31, 0.08)" },
+            { offset: 1, color: "rgba(29, 29, 31, 0.00)" },
+          ]),
+        };
+      }
+    });
+    return opt;
+  }
 
   const fmtNum = (n) => (n === null || n === undefined ? "-" : n.toLocaleString());
   const fmtRate = (n, d = 3) => (n === null || n === undefined ? "-" : Number(n).toFixed(d));
@@ -57,6 +137,8 @@
     if (el.closest("[hidden]") || el.offsetWidth === 0) return null;
     if (chartMap.has(id)) return chartMap.get(id);
     const inst = echarts.init(el, null, { renderer: "svg" });
+    const origSetOption = inst.setOption.bind(inst);
+    inst.setOption = (option, ...rest) => origSetOption(applyLiquidGlassOption(option), ...rest);
     chartMap.set(id, inst);
     if (resizeObs) resizeObs.observe(el);
     return inst;
@@ -74,19 +156,18 @@
   function stripeTooltip(dark = false) {
     return {
       confine: true,
-      backgroundColor: dark ? "rgba(18, 24, 36, 0.96)" : "rgba(255, 255, 255, 0.97)",
-      borderColor: dark ? "rgba(255, 255, 255, 0.16)" : "rgba(13, 19, 26, 0.10)",
+      backgroundColor: dark ? "rgba(29, 29, 31, 0.92)" : "rgba(255, 255, 255, 0.92)",
+      borderColor: dark ? "rgba(255, 255, 255, 0.16)" : "rgba(15, 23, 42, 0.09)",
       borderWidth: 1,
       padding: [10, 14],
       extraCssText: dark
-        ? "border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.34);"
-        : "border-radius: 14px; box-shadow: 0 12px 28px -6px rgba(13,19,26,0.16);",
+        ? "border-radius: 16px; backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 14px 34px rgba(0,0,0,0.34);"
+        : "border-radius: 16px; backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.98), 0 14px 34px -8px rgba(15,23,42,0.18);",
       textStyle: {
         color: dark ? "#ffffff" : T.ink,
         fontFamily: T.font,
         fontSize: 12.5,
       },
-      extraCssText: "border-radius: 10px; box-shadow: 0 14px 32px rgba(13, 19, 26, 0.16);",
     };
   }
 

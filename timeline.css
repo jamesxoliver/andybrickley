@@ -72,19 +72,6 @@ a, button, summary {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle top accent bar */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--tl-ink) 0%, var(--tl-accent) 50%, var(--tl-ink) 100%);
-  z-index: 90;
-  pointer-events: none;
-}
-
 .tl-shell {
   width: 100%;
   max-width: var(--tl-max);
@@ -97,9 +84,8 @@ body::before {
    ========================================================================== */
 .tl-hero {
   position: relative;
-  padding: 48px 0 36px;
+  padding: 48px 0 28px;
   background: var(--tl-surface);
-  border-bottom: 1px solid var(--tl-hairline);
 }
 
 .tl-hero-inner {
@@ -844,11 +830,6 @@ body::before {
 
 .tl-stat-cell {
   padding: 16px 18px;
-  border-bottom: 1px solid var(--tl-hairline);
-}
-
-.tl-stat-cell:last-child {
-  border-bottom: none;
 }
 
 .tl-stat-num {
@@ -910,9 +891,7 @@ body::before {
 }
 
 .tl-card-foot {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--tl-hairline);
+  margin-top: 12px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--tl-muted);

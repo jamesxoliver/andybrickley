@@ -344,9 +344,8 @@
 
 /* Footer */
 .stripe-footer {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--tl-hairline);
+  margin-top: 32px;
+  padding-top: 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

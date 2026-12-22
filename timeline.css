@@ -1011,6 +1011,50 @@ a, button, summary {
   font-variant-numeric: tabular-nums;
 }
 
+/* Full-Circle Hero's Journey Ledger */
+.tl-arc-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tl-arc-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+
+.tl-arc-year {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--tl-accent-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tl-arc-body {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--tl-ink-2);
+}
+
+.tl-arc-body strong {
+  color: var(--tl-ink);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+@media (min-width: 540px) {
+  .tl-arc-item {
+    grid-template-columns: 108px minmax(0, 1fr);
+  }
+}
+
 /* Quote Trio */
 .tl-quotes {
   display: grid;

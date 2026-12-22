@@ -132,10 +132,13 @@
       });
     });
 
-    // Keep any .seg-tabs slider synced on click
+    // Keep any .seg-tabs slider & aria-selected synced on click
     document.addEventListener("click", (e) => {
       const seg = e.target.closest(".seg-tab");
       if (seg && seg.parentElement) {
+        seg.parentElement.querySelectorAll(".seg-tab").forEach((b) => {
+          b.setAttribute("aria-selected", b === seg ? "true" : "false");
+        });
         requestAnimationFrame(() => positionSlider(seg.parentElement, false));
       }
     });
@@ -321,7 +324,7 @@
       if (!btn) return;
       const srcImg = btn.querySelector("img");
       if (!srcImg) return;
-      imgEl.src = srcImg.src;
+      imgEl.src = srcImg.dataset.full || srcImg.src;
       imgEl.alt = srcImg.alt || "";
       const cap = btn.querySelector(".tl-artifact-cap");
       capEl.textContent = cap ? cap.textContent : srcImg.alt || "";

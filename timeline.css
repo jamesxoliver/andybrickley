@@ -8,13 +8,13 @@
 :root {
   /* 4 Universal Theme Tokens (override per subject) */
   --tl-accent: #ffb81c;
-  --tl-accent-ink: #b87c00;
+  --tl-accent-ink: #8a5a00;
   --tl-ink: #1d1d1f;
   --tl-canvas: #ffffff;
 
   /* Apple Ink & Stripe Gallery-White Surface Tokens */
   --tl-ink-2: #48515e;
-  --tl-muted: #6e7785;
+  --tl-muted: #596372;
   --tl-surface: #ffffff;
   --tl-glass: rgba(255, 255, 255, 0.96);
   --tl-glass-strong: #ffffff;

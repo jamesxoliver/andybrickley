@@ -76,7 +76,7 @@ a, button, summary {
   width: 100%;
   max-width: var(--tl-max);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 14px;
 }
 
 /* ==========================================================================
@@ -143,79 +143,70 @@ a, button, summary {
 
 /* ==========================================================================
    2. CONTINUOUS VERTICAL TIMELINE SPINE & CHAPTERS
+      Mobile (< 720px): Full-width chapters with inline portrait medallions &
+      centered vertical connector stems (+70px wider charts & breathing room).
+      Desktop (>= 720px): Full continuous left-rail scroll-fill spine.
    ========================================================================== */
 .tl-journey {
   position: relative;
-  padding: 28px 0 24px;
+  padding: 16px 0 24px;
 }
 
-/* Continuous hairline spine running down the left */
 .tl-journey-track {
   position: relative;
 }
 
-.tl-journey-track::before {
-  content: "";
-  position: absolute;
-  top: 28px;
-  bottom: 40px;
-  left: var(--tl-spine-x);
-  width: 2px;
-  transform: translateX(-50%);
-  background: rgba(15, 23, 42, 0.12);
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-/* Live scroll-progress fill beam along the vertical spine */
+.tl-journey-track::before,
 .tl-spine-fill {
-  position: absolute;
-  top: 28px;
-  left: var(--tl-spine-x);
-  width: 2.5px;
-  height: 0;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--tl-ink) 0%, var(--tl-accent) 75%, var(--tl-accent) 100%);
-  border-radius: 2px;
-  pointer-events: none;
-  z-index: 0;
-  will-change: height;
+  display: none;
 }
 
 .tl-chapter {
   position: relative;
   z-index: 2;
-  padding-left: var(--tl-spine-pad);
-  padding-bottom: 48px;
-  scroll-margin-top: 24px;
+  padding-left: 0;
+  padding-bottom: 44px;
+  scroll-margin-top: 20px;
 }
 
 .tl-chapter:last-child {
   padding-bottom: 16px;
 }
 
-/* Spine Node: Aging Portrait Medallion OR Year/Crest Dot */
+/* Mobile subtle vertical timeline stem connecting chapters */
+.tl-chapter + .tl-chapter::before,
+.tl-beat + .tl-chapter::before,
+.tl-chapter + .tl-beat::before,
+.tl-beat + .tl-beat::before {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 28px;
+  margin: -22px auto 20px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.14), color-mix(in srgb, var(--tl-accent) 65%, transparent));
+  border-radius: 2px;
+}
+
+/* Spine Node: Inline medallion on mobile, left-rail on desktop */
 .tl-node {
-  position: absolute;
-  left: var(--tl-spine-x);
-  top: 0;
-  transform: translateX(-50%);
+  position: relative;
+  margin-bottom: 12px;
   z-index: 3;
 }
 
 .tl-medallion {
-  width: var(--tl-medallion);
-  height: var(--tl-medallion);
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   padding: 3px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid rgba(15, 23, 42, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
     0 8px 20px -6px rgba(29, 29, 31, 0.22),
-    0 0 0 4px var(--tl-canvas);
+    0 0 0 3px var(--tl-canvas);
   overflow: hidden;
   display: block;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.32s ease;
@@ -234,37 +225,63 @@ a, button, summary {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
     0 8px 24px -6px color-mix(in srgb, var(--tl-accent) 52%, rgba(29, 29, 31, 0.2)),
-    0 0 0 4px var(--tl-canvas);
+    0 0 0 3px var(--tl-canvas);
 }
 
 .tl-chapter.is-reading .tl-medallion {
-  transform: scale(1.06);
+  transform: scale(1.05);
   border-color: var(--tl-accent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
     0 10px 28px -6px color-mix(in srgb, var(--tl-accent) 62%, rgba(29, 29, 31, 0.22)),
-    0 0 0 4px var(--tl-canvas),
-    0 0 0 7px color-mix(in srgb, var(--tl-accent) 18%, transparent);
+    0 0 0 3px var(--tl-canvas),
+    0 0 0 6px color-mix(in srgb, var(--tl-accent) 18%, transparent);
 }
 
 .tl-node-dot {
-  width: 18px;
-  height: 18px;
-  margin-top: 8px;
-  border-radius: 50%;
-  background: var(--tl-ink);
-  border: 3px solid var(--tl-surface);
-  box-shadow:
-    0 0 0 2px rgba(15, 23, 42, 0.2),
-    0 0 0 5px var(--tl-canvas);
-  display: block;
+  display: none;
 }
 
-.tl-chapter-accent .tl-node-dot {
-  background: var(--tl-accent);
+/* Compact Chronological Milestone Beat */
+.tl-beat {
+  position: relative;
+  z-index: 2;
+  padding-left: 0;
+  padding-bottom: 32px;
+  scroll-margin-top: 20px;
+}
+
+.tl-beat-node {
+  display: none;
+}
+
+.tl-beat-logo {
+  display: none;
+}
+
+.tl-beat-medallion {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: var(--tl-surface);
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--tl-accent) 60%, transparent),
-    0 0 0 5px var(--tl-canvas);
+    0 6px 16px -6px rgba(29, 29, 31, 0.2),
+    0 0 0 3px var(--tl-canvas);
+  overflow: hidden;
+  display: block;
+  z-index: 3;
+}
+
+.tl-beat-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 
 /* Chapter Header */
@@ -305,52 +322,9 @@ a, button, summary {
   font-weight: 400;
 }
 
-/* Compact Chronological Milestone Beat (Universal Sub-Stop on Spine) */
-.tl-beat {
-  position: relative;
-  z-index: 2;
-  padding-left: var(--tl-spine-pad);
-  padding-bottom: 28px;
-  scroll-margin-top: 24px;
-}
-
-.tl-beat-node {
-  position: absolute;
-  left: var(--tl-spine-x);
-  top: 6px;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--tl-surface);
-  border: 2.5px solid var(--tl-ink);
-  box-shadow: 0 0 0 4px var(--tl-canvas);
-  z-index: 3;
-}
-
 .tl-beat-accent .tl-beat-node {
   border-color: var(--tl-accent);
   background: var(--tl-accent);
-}
-
-.tl-beat-logo {
-  position: absolute;
-  left: var(--tl-spine-x);
-  top: 2px;
-  transform: translateX(-50%);
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--tl-surface);
-  border: 1.5px solid var(--tl-hairline-strong);
-  box-shadow:
-    0 4px 12px -4px rgba(10, 20, 32, 0.16),
-    0 0 0 4px var(--tl-canvas);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  z-index: 3;
 }
 
 .tl-beat-logo img {
@@ -358,40 +332,6 @@ a, button, summary {
   height: 100%;
   object-fit: contain;
   display: block;
-}
-
-.tl-beat-medallion {
-  position: absolute;
-  left: var(--tl-spine-x);
-  top: 0;
-  transform: translateX(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  padding: 2.5px;
-  background: var(--tl-surface);
-  border: 2px solid rgba(15, 23, 42, 0.16);
-  box-shadow:
-    0 6px 16px -6px rgba(10, 20, 32, 0.22),
-    0 0 0 4px var(--tl-canvas);
-  overflow: hidden;
-  display: block;
-  z-index: 3;
-}
-
-.tl-beat-medallion img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
-}
-
-@media (min-width: 720px) {
-  .tl-beat-medallion {
-    width: 60px;
-    height: 60px;
-  }
 }
 
 .tl-chapter-logo {
@@ -1256,15 +1196,134 @@ a, button, summary {
   }
 
   .tl-hero {
-    padding: 68px 0 48px;
+    padding: 68px 0 44px;
   }
 
   .tl-journey {
     padding: 44px 0 32px;
   }
 
+  .tl-journey-track::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 28px;
+    bottom: 40px;
+    left: var(--tl-spine-x);
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.12);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .tl-spine-fill {
+    display: block;
+    position: absolute;
+    top: 28px;
+    left: var(--tl-spine-x);
+    width: 2.5px;
+    height: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, var(--tl-ink) 0%, var(--tl-accent) 75%, var(--tl-accent) 100%);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 0;
+    will-change: height;
+  }
+
+  .tl-chapter + .tl-chapter::before,
+  .tl-beat + .tl-chapter::before,
+  .tl-chapter + .tl-beat::before,
+  .tl-beat + .tl-beat::before {
+    display: none;
+  }
+
   .tl-chapter {
+    padding-left: var(--tl-spine-pad);
     padding-bottom: 64px;
+    scroll-margin-top: 24px;
+  }
+
+  .tl-beat {
+    padding-left: var(--tl-spine-pad);
+    padding-bottom: 28px;
+    scroll-margin-top: 24px;
+  }
+
+  .tl-node {
+    position: absolute;
+    left: var(--tl-spine-x);
+    top: 0;
+    transform: translateX(-50%);
+    margin-bottom: 0;
+  }
+
+  .tl-medallion {
+    width: var(--tl-medallion);
+    height: var(--tl-medallion);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 8px 20px -6px rgba(29, 29, 31, 0.22),
+      0 0 0 4px var(--tl-canvas);
+  }
+
+  .tl-node-dot {
+    width: 18px;
+    height: 18px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: var(--tl-ink);
+    border: 3px solid var(--tl-surface);
+    box-shadow:
+      0 0 0 2px rgba(15, 23, 42, 0.2),
+      0 0 0 5px var(--tl-canvas);
+    display: block;
+  }
+
+  .tl-beat-node {
+    display: block;
+    position: absolute;
+    left: var(--tl-spine-x);
+    top: 6px;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--tl-surface);
+    border: 2.5px solid var(--tl-ink);
+    box-shadow: 0 0 0 4px var(--tl-canvas);
+    z-index: 3;
+  }
+
+  .tl-beat-logo {
+    display: flex;
+    position: absolute;
+    left: var(--tl-spine-x);
+    top: 2px;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--tl-surface);
+    border: 1.5px solid var(--tl-hairline-strong);
+    box-shadow:
+      0 4px 12px -4px rgba(10, 20, 32, 0.16),
+      0 0 0 4px var(--tl-canvas);
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    z-index: 3;
+  }
+
+  .tl-beat-medallion {
+    position: absolute;
+    left: var(--tl-spine-x);
+    top: 0;
+    transform: translateX(-50%);
+    margin-bottom: 0;
+    width: 60px;
+    height: 60px;
   }
 
   .tl-stat-strip {

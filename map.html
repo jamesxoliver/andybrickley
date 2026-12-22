@@ -22,24 +22,29 @@
   <meta name="twitter:description" content="Interactive 12-stop map tracing Andy Brickley from Melrose and UNH across North America and back home to TD Garden." />
   <meta name="twitter:image" content="https://andybrickley.com/og-card.png?v=2" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="timeline.css?v=20261222d" />
-  <link rel="stylesheet" href="styles.css?v=20261222d" />
+  <link rel="stylesheet" href="timeline.css?v=20261222o" />
+  <link rel="stylesheet" href="styles.css?v=20261222j" />
   <style>
     .map-stage {
+      position: relative;
       background: var(--tl-glass);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
       border: 1px solid var(--tl-glass-border);
       border-radius: var(--tl-radius-lg);
       box-shadow: var(--tl-shadow-card);
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .map-canvas-wrap {
+      position: relative;
     }
 
     #career-map {
       width: 100%;
-      height: 380px;
-      background: #e9eef5;
+      height: 360px;
+      background: #eef2f6;
       z-index: 1;
     }
 
@@ -47,22 +52,120 @@
       #career-map { height: 470px; }
     }
 
-    /* Active Stop Panel inside Map Stage */
+    /* Apple Liquid Glass Leaflet Zoom Controls */
+    .leaflet-control-zoom {
+      border: none !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+      box-shadow:
+        0 8px 24px -6px rgba(29, 29, 31, 0.18),
+        0 0 0 1px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .leaflet-control-zoom a {
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      color: var(--tl-ink) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+      font-family: var(--tl-sans) !important;
+      font-weight: 600 !important;
+      width: 34px !important;
+      height: 34px !important;
+      line-height: 34px !important;
+    }
+
+    .leaflet-control-zoom a:hover {
+      background: rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: var(--tl-sans) !important;
+      font-size: 10.5px !important;
+      color: var(--tl-muted) !important;
+      border-top-left-radius: 8px;
+    }
+
+    /* Floating Apple Liquid Glass Map Controls */
+    .map-float-controls {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      max-width: calc(100% - 24px);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 12px 32px -8px rgba(29, 29, 31, 0.24),
+        0 2px 6px rgba(29, 29, 31, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .map-float-controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .map-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--tl-ink);
+      font-family: var(--tl-sans);
+      font-size: 12.5px;
+      font-weight: 650;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.14s ease, color 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .map-btn:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .map-btn:active {
+      transform: scale(0.96);
+    }
+
+    .map-btn-primary {
+      background: var(--tl-ink);
+      color: var(--tl-accent);
+      box-shadow: 0 3px 10px -2px rgba(29, 29, 31, 0.32);
+    }
+
+    .map-btn-primary:hover {
+      background: #2c2c2e;
+      color: var(--tl-accent);
+    }
+
+    /* Active Stop Inspector Drawer inside Map Stage */
     .map-story-bar {
-      padding: 18px 18px 16px;
-      border-top: 1px solid var(--tl-hairline);
+      padding: 20px 18px 18px;
       background: var(--tl-surface);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     @media (min-width: 720px) {
       .map-story-bar {
-        padding: 20px 24px;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 20px;
+        padding: 24px 26px 22px;
       }
     }
 
@@ -73,18 +176,17 @@
     }
 
     .map-stop-avatar {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       flex-shrink: 0;
-      border: 2px solid var(--tl-accent);
-      background: var(--tl-canvas);
+      border: 1.5px solid var(--tl-accent);
+      background: var(--tl-surface);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px;
-      box-shadow: 0 4px 12px -4px rgba(10, 20, 32, 0.22);
+      padding: 2.5px;
+      box-shadow:
+        0 8px 20px -6px rgba(29, 29, 31, 0.22),
+        0 0 0 3px rgba(255, 184, 28, 0.14);
     }
 
     .map-stop-avatar img {
@@ -95,84 +197,90 @@
       display: block;
     }
 
-    .map-stop-avatar.is-logo img {
-      object-fit: contain;
-      padding: 6px;
-      border-radius: 0;
-    }
-
     .map-stop-title {
-      margin: 2px 0 4px;
-      font-size: clamp(18px, 4.5vw, 22px);
+      margin: 2px 0 0;
+      font-size: clamp(19px, 4.6vw, 24px);
       font-weight: 760;
-      letter-spacing: -0.024em;
+      letter-spacing: -0.026em;
       color: var(--tl-ink);
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     .map-stop-desc {
-      margin: 6px 0 0;
-      font-size: 14.5px;
-      line-height: 1.5;
+      margin: 10px 0 0;
+      font-size: 15px;
+      line-height: 1.54;
       color: var(--tl-ink-2);
+      max-width: 70ch;
     }
 
     .map-stop-stat {
-      margin-top: 6px;
-      font-size: 13px;
+      margin-top: 8px;
+      font-size: 13.5px;
       font-weight: 650;
       color: var(--tl-ink);
       font-variant-numeric: tabular-nums;
     }
 
-    .map-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    /* Archival Photo Strip for Active Stop */
+    .map-stop-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    .map-btn {
-      appearance: none;
-      border: 1px solid var(--tl-hairline-strong);
-      background: var(--tl-canvas);
-      color: var(--tl-ink);
-      font-family: var(--tl-sans);
-      font-size: 13px;
-      font-weight: 650;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.18s ease;
-      white-space: nowrap;
+    .map-stop-photos.is-count-1 {
+      grid-template-columns: minmax(0, 180px);
     }
 
-    .map-btn:hover {
-      background: #e5ebf3;
+    .map-stop-photos.is-count-2 {
+      grid-template-columns: repeat(2, minmax(0, 200px));
     }
 
-    .map-btn-primary {
-      background: var(--tl-ink);
-      color: var(--tl-accent);
-      border-color: var(--tl-ink);
+    @media (min-width: 720px) {
+      .map-stop-photos {
+        grid-template-columns: repeat(3, minmax(0, 210px));
+        gap: 14px;
+      }
     }
 
-    .map-btn-primary:hover {
-      background: #172638;
+    .map-stop-photos .tl-artifact {
+      width: 100%;
+      max-width: none;
+      justify-self: stretch;
+      padding: 5px;
     }
 
-    /* Stop Selector Grid */
+    .map-stop-photos .tl-artifact img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .map-stop-photos.is-wide .tl-artifact img {
+      aspect-ratio: 16 / 10;
+      object-position: center 22%;
+    }
+
+    /* 12-Stop Visual Selector Grid */
     .map-stops-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     @media (min-width: 720px) {
       .map-stops-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .map-stops-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
@@ -180,48 +288,89 @@
       appearance: none;
       text-align: left;
       font-family: var(--tl-sans);
+      display: flex;
+      align-items: center;
+      gap: 11px;
       background: var(--tl-glass);
       border: 1px solid var(--tl-glass-border);
-      border-radius: 14px;
-      padding: 12px 13px;
+      border-radius: 16px;
+      padding: 11px 12px;
       cursor: pointer;
-      box-shadow: 0 2px 10px -4px rgba(10, 20, 32, 0.06);
-      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .map-stop-chip:hover {
       transform: translateY(-1px);
-      background: var(--tl-surface);
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    .map-stop-chip:active {
+      transform: scale(0.985);
     }
 
     .map-stop-chip.is-active {
-      background: var(--tl-surface);
       border-color: var(--tl-accent);
-      box-shadow: 0 6px 18px -6px rgba(255, 184, 28, 0.4);
+      box-shadow:
+        0 8px 22px -8px rgba(255, 184, 28, 0.45),
+        0 0 0 1px rgba(255, 184, 28, 0.28);
+    }
+
+    .chip-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      background: var(--tl-surface);
+      padding: 1.5px;
+    }
+
+    .map-stop-chip.is-active .chip-thumb {
+      border-color: var(--tl-accent);
+    }
+
+    .chip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .chip-copy {
+      min-width: 0;
     }
 
     .chip-num {
       font-size: 11px;
       font-weight: 700;
       color: var(--tl-accent-ink);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
       font-variant-numeric: tabular-nums;
     }
 
     .chip-city {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 720;
       color: var(--tl-ink);
-      line-height: 1.25;
+      line-height: 1.22;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .chip-team {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--tl-muted);
-      margin-top: 2px;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Custom Leaflet Markers */
+    /* Custom Apple-Style Leaflet Markers */
     .brick-pin {
       width: 28px;
       height: 28px;
@@ -229,21 +378,23 @@
       background: var(--tl-ink);
       color: #ffffff;
       border: 2.5px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(10, 20, 32, 0.32);
+      box-shadow: 0 4px 14px rgba(29, 29, 31, 0.34);
       font-family: var(--tl-sans);
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 750;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.22s ease, background 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .brick-pin.is-active {
       background: var(--tl-accent);
       color: var(--tl-ink);
-      transform: scale(1.24);
-      box-shadow: 0 6px 18px rgba(255, 184, 28, 0.55);
+      transform: scale(1.26);
+      box-shadow:
+        0 6px 20px rgba(255, 184, 28, 0.62),
+        0 0 0 4px rgba(255, 184, 28, 0.22);
     }
   </style>
 </head>
@@ -263,15 +414,24 @@
     </div>
   </header>
 
-  <main style="padding: 24px 0 24px;">
+  <main style="padding: 8px 0 24px;">
     <div class="tl-shell">
 
       <section class="map-stage" aria-label="Interactive Career Journey Map">
-        <div id="career-map"></div>
+        <div class="map-canvas-wrap">
+          <div id="career-map"></div>
+          <div class="map-float-controls" role="group" aria-label="Map navigation">
+            <button type="button" class="map-btn" id="btn-prev">← Prev</button>
+            <button type="button" class="map-btn map-btn-primary" id="btn-next">Next Stop →</button>
+            <button type="button" class="map-btn" id="btn-play">Play</button>
+            <button type="button" class="map-btn" id="btn-all">Full Map</button>
+          </div>
+        </div>
+
         <div class="map-story-bar">
           <div>
             <div class="map-stop-head">
-              <div class="map-stop-avatar" id="ms-avatar">
+              <div class="map-stop-avatar">
                 <img id="ms-img" src="img/brick-unh.jpg?v=3" alt="Andy Brickley" />
               </div>
               <div>
@@ -285,35 +445,30 @@
             <p class="map-stop-desc" id="ms-desc"></p>
             <div class="map-stop-stat" id="ms-stat"></div>
           </div>
-          <div class="map-controls">
-            <button type="button" class="map-btn" id="btn-prev">← Prev</button>
-            <button type="button" class="map-btn map-btn-primary" id="btn-next">Next Stop →</button>
-            <button type="button" class="map-btn" id="btn-play">Play Journey</button>
-            <button type="button" class="map-btn" id="btn-all">Full Map</button>
-          </div>
+
+          <div class="map-stop-photos" id="ms-photos" aria-label="Archival photos from this stop"></div>
         </div>
       </section>
 
       <div class="map-stops-grid" id="map-stops-grid"></div>
 
       <footer class="stripe-footer">
-        <div>
-          <strong>andybrickley.com</strong> Geographic Career Journey for Andy “Brick” Brickley (1961–2026).
-        </div>
+        <div class="footer-brand"><strong>andybrickley.com</strong> <span>1979–Present</span></div>
         <div class="footer-links">
           <a href="index.html">Life Timeline</a>
-          <a href="data.html">Complete Data Archive</a>
+          <a href="data.html">Data Archive</a>
         </div>
       </footer>
     </div>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="timeline.js?v=20261222a"></script>
   <script>
     (function () {
       "use strict";
+      if (window.TimelineEngine) window.TimelineEngine.init();
 
-      // Reusable Subject Stops Array (swap this array to map any person's life!)
       const STOPS = [
         {
           num: 1,
@@ -324,9 +479,12 @@
           lat: 42.4584,
           lng: -71.0662,
           img: "img/brick-unh.jpg?v=3",
-          isLogo: false,
           desc: "Born August 9, 1961 in Melrose, Massachusetts. Grew up in a legendary Boston athletic family and starred at Melrose High before walking on at UNH.",
-          stat: "Hometown roots north of Boston"
+          stat: "Hometown roots north of Boston",
+          photos: [
+            { src: "img/card-unh.jpg", cap: "Early Wildcat years out of Melrose High" },
+            { src: "img/unh-baseball-10.jpg?v=3", cap: "Multi-sport athlete: UNH Baseball #10 (1980)" }
+          ]
         },
         {
           num: 2,
@@ -337,9 +495,13 @@
           lat: 43.1339,
           lng: -70.9264,
           img: "img/brick-unh.jpg?v=3",
-          isLogo: false,
           desc: "Walked onto Charlie Holt's roster without a scholarship and left as a 1982 First-Team All-American, Hobey Baker finalist, and NCAA Frozen Four leader.",
-          stat: "93 GP (68G, 69A, 137 PTS), UNH Hall of Fame"
+          stat: "93 GP (68G, 69A, 137 PTS), UNH Hall of Fame",
+          photos: [
+            { src: "img/card-unh.jpg", cap: "UNH Wildcats (1979–82)" },
+            { src: "img/unh-action-9.jpg?v=4", cap: "UNH #9 on-ice action with Coach Charlie Holt behind the bench" },
+            { src: "img/unh-baseball-10.jpg?v=3", cap: "Multi-sport Wildcat: UNH Baseball #10 (1980)" }
+          ]
         },
         {
           num: 3,
@@ -350,9 +512,11 @@
           lat: 43.6591,
           lng: -70.2568,
           img: "img/brick-flyers.jpg?v=3",
-          isLogo: false,
           desc: "Tore up the AHL across three stints in Portland, starting with an 83-point rookie year (1982–83) and a club-record 17 power-play goals in 1985–86.",
-          stat: "188 AHL GP (69G, 118A, 187 PTS)"
+          stat: "188 AHL GP (69G, 118A, 187 PTS)",
+          photos: [
+            { src: "img/card-flyers.jpg?v=2", cap: "Philadelphia organization call-up after 83 PTS in Maine" }
+          ]
         },
         {
           num: 4,
@@ -363,35 +527,45 @@
           lat: 39.9012,
           lng: -75.1720,
           img: "img/brick-flyers.jpg?v=3",
-          isLogo: false,
           desc: "Selected dead last (#210 overall) in the 1980 NHL Draft by Philadelphia. Made his NHL debut on March 10, 1983 against Minnesota and scored his first NHL goal that month.",
-          stat: "PHI: 3 NHL GP (1G, 1A, 2 PTS)"
+          stat: "PHI: 3 NHL GP (1G, 1A, 2 PTS)",
+          photos: [
+            { src: "img/card-flyers.jpg?v=2", cap: "Philadelphia Flyers (#21)" }
+          ]
         },
         {
           num: 5,
           city: "Pittsburgh, PA",
-          team: "Pittsburgh Penguins (#2)",
+          team: "Pittsburgh Penguins (#2 / #23)",
           period: "1983–1985",
           age: "Age 22–23",
           lat: 40.4395,
           lng: -79.9892,
           img: "img/brick-penguins.jpg?v=1",
-          isLogo: false,
           desc: "Traded to Pittsburgh in October 1983, broke out with 18 goals and 38 points in 50 games, and skated alongside Mario Lemieux's rookie season in 1984–85.",
-          stat: "PIT: 95 NHL GP (25G, 35A, 60 PTS)"
+          stat: "PIT: 95 NHL GP (25G, 35A, 60 PTS)",
+          photos: [
+            { src: "img/card-penguins.jpg", cap: "Penguins Card (1983–85)" },
+            { src: "img/penguins-23-black-bw.jpg", cap: "Pittsburgh Penguins #23 (1983–85)" },
+            { src: "img/penguins-23-white-bw.jpg", cap: "Pittsburgh Penguins #23 on the attack (1983–85)" }
+          ]
         },
         {
           num: 6,
           city: "East Rutherford, NJ",
-          team: "New Jersey Devils (#4)",
+          team: "New Jersey Devils (#4 / #26)",
           period: "1985–1988",
           age: "Age 24–26",
           lat: 40.8128,
           lng: -74.0742,
           img: "img/brick-devils.jpg?v=1",
-          isLogo: false,
-          desc: "Two full NHL seasons at Meadowlands Arena, helping fuel New Jersey's breakout 1988 playoff run before later punishing his former club at 0.833 P/GP.",
-          stat: "NJD: 96 NHL GP (19G, 26A, 45 PTS)"
+          desc: "Two full NHL seasons at Meadowlands Arena, reaching his 100th NHL point against the Rangers four days after losing his father and helping fuel the Devils' first-ever playoff run in 1988.",
+          stat: "NJD: 96 NHL GP (19G, 26A, 45 PTS)",
+          photos: [
+            { src: "img/devils-goal-celly.jpg?v=3", cap: "Goal celebration in the classic Devils sweater (1986–88)" },
+            { src: "img/devils-26-bw-action.jpg", cap: "New Jersey Devils #26 on ice (1986–88)" },
+            { src: "img/devils-100th-point-plaque.jpg?v=4", cap: "100th NHL Point (Feb. 19, 1988 vs. NYR), dedicated to his father" }
+          ]
         },
         {
           num: 7,
@@ -402,9 +576,13 @@
           lat: 42.3662,
           lng: -71.0621,
           img: "img/brick-bruins.jpg?v=3",
-          isLogo: false,
           desc: "Claimed home by Boston in the 1988 Waiver Draft. Peaked at age 30 on a 96-point 82-game pace and scored 51% of his NHL career points wearing #25.",
-          stat: "BOS: 177 NHL GP (37G, 76A, 113 PTS)"
+          stat: "BOS: 177 NHL GP (40G, 73A, 113 PTS)",
+          photos: [
+            { src: "img/bruins-25-action-color.jpg?v=3", cap: "Boston Bruins #25 at Boston Garden (1988–92)" },
+            { src: "img/bruins-25-warmup-bw.jpg", cap: "Boston Bruins #25 helmetless warmup at the Garden" },
+            { src: "img/bruins-25-signed-bw.jpg?v=2", cap: "Autographed Boston Garden Bruins #25 print" }
+          ]
         },
         {
           num: 8,
@@ -415,9 +593,11 @@
           lat: 49.8951,
           lng: -97.1384,
           img: "img/brick-jets.jpg?v=1",
-          isLogo: false,
           desc: "Signed with Winnipeg for his final two NHL seasons, wrapping up a 385-game NHL career (222 PTS, 17% career shooting, 95th percentile) in April 1994.",
-          stat: "WPG: 14 NHL GP (2A)"
+          stat: "WPG: 14 NHL GP (2A)",
+          photos: [
+            { src: "img/card-jets.jpg?v=2", cap: "Winnipeg Jets pregame skate (1993)" }
+          ]
         },
         {
           num: 9,
@@ -428,9 +608,11 @@
           lat: 46.0878,
           lng: -64.7782,
           img: "img/brick-jets.jpg?v=1",
-          isLogo: false,
           desc: "Lit up the AHL for Winnipeg's affiliate in New Brunswick, averaging well over a point per game across two dominant seasons in Moncton.",
-          stat: "91 AHL GP (35G, 75A, 110 PTS)"
+          stat: "91 AHL GP (35G, 75A, 110 PTS)",
+          photos: [
+            { src: "img/card-jets.jpg?v=2", cap: "Winnipeg organization (1992–94)" }
+          ]
         },
         {
           num: 10,
@@ -441,9 +623,11 @@
           lat: 39.7392,
           lng: -104.9903,
           img: "img/brick-grizzlies.jpg",
-          isLogo: false,
-          desc: "Headed west to join the expansion Denver Grizzlies in the IHL and captured the 1995 Turner Cup Championship in front of packed McNichols Arena crowds.",
-          stat: "58 GP (50 PTS) + 1995 Turner Cup Champion"
+          desc: "Headed west to join the expansion Denver Grizzlies in the IHL as Alternate Captain and captured the 1995 Turner Cup Championship in front of packed McNichols Arena crowds.",
+          stat: "58 GP (50 PTS) + 1995 Turner Cup Champion",
+          photos: [
+            { src: "img/grizzlies-15-poster.jpg?v=2", cap: "Denver & Utah Grizzlies #15 Alternate Captain (1994–96)" }
+          ]
         },
         {
           num: 11,
@@ -454,9 +638,11 @@
           lat: 40.7608,
           lng: -111.8910,
           img: "img/brick-grizzlies.jpg",
-          isLogo: false,
           desc: "Followed the franchise to Utah and closed his playing career on top with back-to-back Turner Cup Championships (49 playoff points in 32 IHL postseason games).",
-          stat: "36 GP (46 PTS) + 1996 Turner Cup Champion"
+          stat: "36 GP (46 PTS) + 1996 Turner Cup Champion",
+          photos: [
+            { src: "img/grizzlies-15-poster.jpg?v=2", cap: "Denver & Utah Grizzlies #15 Alternate Captain (1994–96)" }
+          ]
         },
         {
           num: 12,
@@ -467,9 +653,14 @@
           lat: 42.3663,
           lng: -71.0622,
           img: "img/brick-nesn.jpg?v=3",
-          isLogo: false,
           desc: "Returned home for good in 1996. Thirty seasons, 2,000+ broadcasts, 21 playoff runs, the 2011 Stanley Cup, and #1 all-time among Boston Bruins color analysts.",
-          stat: "30 Seasons (29 on TV), 29% of Bruins History"
+          stat: "30 Seasons (29 on TV), 29% of Bruins History",
+          widePhotos: true,
+          photos: [
+            { src: "img/card-nesn-early.jpg", cap: "Early NESN Stand-Up at the Garden" },
+            { src: "img/card-booth-jack.jpg", cap: "With Jack Edwards (2005–2024)" },
+            { src: "img/card-booth-judd.jpg", cap: "With Judd Sirott (2024–Present)" }
+          ]
         }
       ];
 
@@ -492,9 +683,9 @@
       // Base full route polyline (subtle slate)
       const allCoords = STOPS.map((s) => [s.lat, s.lng]);
       L.polyline(allCoords, {
-        color: "#0a1420",
-        weight: 2.2,
-        opacity: 0.25,
+        color: "#1d1d1f",
+        weight: 2,
+        opacity: 0.2,
         dashArray: "5 7"
       }).addTo(map);
 
@@ -505,7 +696,7 @@
         opacity: 0.95
       }).addTo(map);
 
-      const markers = STOPS.map((s, idx) => {
+      STOPS.forEach((s, idx) => {
         const icon = L.divIcon({
           className: "",
           html: `<div class="brick-pin" id="pin-${idx}">${s.num}</div>`,
@@ -513,20 +704,28 @@
           iconAnchor: [14, 14]
         });
         const m = L.marker([s.lat, s.lng], { icon }).addTo(map);
-        m.on("click", () => selectStop(idx, true));
-        return m;
+        m.on("click", () => {
+          stopPlay();
+          selectStop(idx, true);
+        });
       });
 
       const grid = document.getElementById("map-stops-grid");
       grid.innerHTML = STOPS.map(
         (s, idx) => `
           <button type="button" class="map-stop-chip" data-idx="${idx}">
-            <div class="chip-num">Stop ${s.num} (${s.period})</div>
-            <div class="chip-city">${s.city}</div>
-            <div class="chip-team">${s.team}</div>
+            <span class="chip-thumb"><img src="${s.img}" alt="${s.team}" loading="lazy" /></span>
+            <span class="chip-copy">
+              <div class="chip-num">Stop ${s.num} / ${s.period.split(",")[0]}</div>
+              <div class="chip-city">${s.city}</div>
+              <div class="chip-team">${s.team}</div>
+            </span>
           </button>
         `
       ).join("");
+
+      const tilts = ["-1.0deg", "0.7deg", "-0.8deg"];
+      const photosEl = document.getElementById("ms-photos");
 
       let currentIdx = 0;
       let playTimer = null;
@@ -541,11 +740,21 @@
         document.getElementById("ms-desc").textContent = s.desc;
         document.getElementById("ms-stat").textContent = s.stat;
 
-        const av = document.getElementById("ms-avatar");
         const im = document.getElementById("ms-img");
-        av.classList.toggle("is-logo", !!s.isLogo);
         im.src = s.img;
         im.alt = s.team;
+
+        // Render archival photo strip for this stop (tappable via timeline.js lightbox)
+        const list = s.photos || [];
+        photosEl.className = "map-stop-photos" +
+          (list.length === 1 ? " is-count-1" : list.length === 2 ? " is-count-2" : "") +
+          (s.widePhotos ? " is-wide" : "");
+        photosEl.innerHTML = list.map((p, i) => `
+          <button type="button" class="tl-artifact" style="--tilt: ${tilts[i % tilts.length]};">
+            <img src="${p.src}" alt="${p.cap}" loading="lazy" />
+            <span class="tl-artifact-cap">${p.cap}</span>
+          </button>
+        `).join("");
 
         // Update pins & chips
         STOPS.forEach((_, i) => {
@@ -570,7 +779,7 @@
         if (playTimer) {
           clearInterval(playTimer);
           playTimer = null;
-          document.getElementById("btn-play").textContent = "Play Journey";
+          document.getElementById("btn-play").textContent = "Play";
         }
       }
 
@@ -609,10 +818,10 @@
             return;
           }
           selectStop(currentIdx + 1, true);
-        }, 2600);
+        }, 2800);
       });
 
-      // Start zoomed into Melrose / Greater Boston (Stop 1); Full Map button shows all of North America
+      // Start zoomed into Melrose / Greater Boston (Stop 1); Full Map shows all of North America
       map.setView([STOPS[0].lat, STOPS[0].lng], 9);
       selectStop(0, false);
     })();

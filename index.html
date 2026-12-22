@@ -556,23 +556,25 @@
             <div class="tl-card-foot">82 goals on 484 career NHL shots (17%, 95th percentile), 22 perfect 100%-shooting games, 2 NHL hat tricks, and 18% Road S% vs. 16% Home S%. Source: Official NHL Stats API.</div>
           </div>
 
-          <!-- Payoff Chart 3: Inside the 385-Game NHL Career -->
+          <!-- Payoff Chart 3: Peak Pace & Winning Impact -->
           <div class="tl-card">
             <div class="tl-card-head">
               <div>
-                <h3>Inside the 385-Game NHL Career</h3>
-                <p class="tl-card-sub">Switch tabs to inspect win impact, injury-adjusted pace, historic arenas owned, top linemates, and favorite opponents.</p>
+                <h3>Peak Pace &amp; Winning Impact</h3>
+                <p class="tl-card-sub">Healthy 82-game scoring pace (peaking at 96.3 PTS at age 30) and how his production swung team win percentage.</p>
               </div>
               <div class="tl-tabs" data-tab-group="playing-deep" role="tablist">
-                <button type="button" class="tl-tab active" data-target="win-impact" role="tab" aria-selected="true">Win Impact</button>
-                <button type="button" class="tl-tab" data-target="pace" role="tab" aria-selected="false">82-Game Pace</button>
-                <button type="button" class="tl-tab" data-target="barns" role="tab" aria-selected="false">Historic Barns</button>
-                <button type="button" class="tl-tab" data-target="linemates" role="tab" aria-selected="false">Linemates</button>
-                <button type="button" class="tl-tab" data-target="opponents" role="tab" aria-selected="false">Opponents</button>
+                <button type="button" class="tl-tab active" data-target="pace" role="tab" aria-selected="true">82-Game Pace</button>
+                <button type="button" class="tl-tab" data-target="win-impact" role="tab" aria-selected="false">Win Impact</button>
               </div>
             </div>
 
-            <div class="tl-panel" data-group="playing-deep" data-panel="win-impact">
+            <div class="tl-panel" data-group="playing-deep" data-panel="pace">
+              <p class="tl-panel-meta">Healthy pace reached 76.3 PTS/82 in '89–90 and 96.3 PTS/82 in '91–92 with Boston, peaking at age 30 (1.174 P/GP).</p>
+              <div id="chart-pace" class="echart-box echart-md"></div>
+            </div>
+
+            <div class="tl-panel" data-group="playing-deep" data-panel="win-impact" hidden>
               <div class="tl-subtabs-row">
                 <p class="tl-panel-meta" id="win-swing-sub">Dead-even .500 career record (174-174-37) swung from .430 when pointless to .595 with a point and .656 in multi-point games.</p>
                 <div class="seg-tabs" id="win-swing-tabs" role="tablist">
@@ -581,26 +583,6 @@
                 </div>
               </div>
               <div id="chart-win-swing" class="echart-box echart-md"></div>
-            </div>
-
-            <div class="tl-panel" data-group="playing-deep" data-panel="pace" hidden>
-              <p class="tl-panel-meta">Healthy pace reached 76.3 PTS/82 in '89–90 and 96.3 PTS/82 in '91–92 with Boston, peaking at age 30 (1.174 P/GP).</p>
-              <div id="chart-pace" class="echart-box echart-md"></div>
-            </div>
-
-            <div class="tl-panel" data-group="playing-deep" data-panel="barns" hidden>
-              <p class="tl-panel-meta">Torched St. Louis Arena (1.286 P/GP, 43% S%), Maple Leaf Gardens (0.889, 33% S%), and Madison Square Garden (0.833, 24% S%).</p>
-              <div id="chart-barns" class="echart-box echart-md"></div>
-            </div>
-
-            <div class="tl-panel" data-group="playing-deep" data-panel="linemates" hidden>
-              <p class="tl-panel-meta">Shared goals with Doug Shedden (29), Mike Bullard (26, 16 Brickley assists), and Hall of Famer Ray Bourque (25, 13 assists to Brickley).</p>
-              <div id="chart-linemates" class="echart-box echart-md"></div>
-            </div>
-
-            <div class="tl-panel" data-group="playing-deep" data-panel="opponents" hidden>
-              <p class="tl-panel-meta">Led by the NY Rangers (18 PTS in 22 GP, 28% S%) plus revenge production vs. New Jersey (0.812 P/GP) and Pittsburgh (0.750).</p>
-              <div id="chart-opponents" class="echart-box echart-md"></div>
             </div>
           </div>
         </section>

@@ -2819,8 +2819,94 @@
   bindEvents();
   renderWorkbench();
 
+  function renderUnhChart() {
+    const chart = getChart("chart-unh");
+    if (!chart) return;
+    const rows = [
+      { season: "1979–80\nFreshman", gp: 27, g: 15, a: 17, pts: 32, ppg: 1.19, note: "Walk-on freshman season" },
+      { season: "1980–81\nSophomore", gp: 31, g: 27, a: 25, pts: 52, ppg: 1.68, note: "27-goal breakout (1.68 P/GP)" },
+      { season: "1981–82\nJunior", gp: 35, g: 26, a: 27, pts: 53, ppg: 1.51, note: "First-Team All-American, Hobey Baker Finalist, Frozen Four" },
+    ];
+    chart.setOption({
+      animationDuration: 600,
+      grid: { left: 40, right: 44, top: 34, bottom: 44 },
+      legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 11, fontFamily: T.font } },
+      tooltip: {
+        ...stripeTooltip(false),
+        trigger: "axis",
+        formatter: (params) => {
+          const d = rows[params[0].dataIndex];
+          return `<div style="font-weight:700;margin-bottom:4px;">${d.season.replace("\n", " ")} (${d.gp} GP)</div>
+                  <div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A)</div>
+                  <div>Scoring Rate: <strong style="color:${T.amber};">${d.ppg.toFixed(2)} P/GP</strong></div>
+                  <div style="color:${T.muted};margin-top:3px;">${d.note}</div>`;
+        },
+      },
+      xAxis: {
+        type: "category",
+        data: rows.map((r) => r.season),
+        axisLine: { lineStyle: { color: "rgba(15,23,42,0.12)" } },
+        axisTick: { show: false },
+        axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600, interval: 0, fontFamily: T.font },
+      },
+      yAxis: [
+        {
+          type: "value",
+          max: 64,
+          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+          axisLabel: { color: T.muted, fontSize: 10.5, fontFamily: T.font },
+        },
+        {
+          type: "value",
+          min: 0,
+          max: 2.0,
+          splitLine: { show: false },
+          axisLabel: { color: T.muted, fontSize: 10, formatter: (v) => v.toFixed(1), fontFamily: T.font },
+        },
+      ],
+      series: [
+        {
+          name: "Goals",
+          type: "bar",
+          stack: "unh",
+          barWidth: "42%",
+          data: rows.map((r) => r.g),
+          itemStyle: { color: T.gold },
+        },
+        {
+          name: "Assists",
+          type: "bar",
+          stack: "unh",
+          barWidth: "42%",
+          data: rows.map((r) => r.a),
+          itemStyle: { color: T.ink, borderRadius: [7, 7, 0, 0] },
+          label: {
+            show: true,
+            position: "top",
+            formatter: (p) => `${rows[p.dataIndex].pts} PTS`,
+            fontSize: 11.5,
+            fontWeight: 700,
+            color: T.ink,
+          },
+        },
+        {
+          name: "P/GP",
+          type: "line",
+          yAxisIndex: 1,
+          smooth: 0.25,
+          symbol: "circle",
+          symbolSize: 8,
+          data: rows.map((r) => r.ppg),
+          lineStyle: { color: T.amber, width: 2.2 },
+          itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
+        },
+      ],
+    }, true);
+  }
+
   if (window.TimelineEngine) {
     // Register every chapter chart lazily with the universal Life-Timeline Engine
+    window.TimelineEngine.registerChart("chart-unh", renderUnhChart);
     window.TimelineEngine.registerChart("chart-cohort", renderCohortChart);
     window.TimelineEngine.registerChart("chart-rest-revenge", renderPlayingSuperCutsCharts);
     window.TimelineEngine.registerChart("chart-accuracy", renderAccuracyChart);

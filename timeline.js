@@ -146,30 +146,71 @@
     const hero = document.querySelector(".tl-hero");
     if (!dock) return;
 
+    const track = dock.querySelector(".tl-dock-track");
     const links = Array.from(dock.querySelectorAll(".tl-dock-link[href^='#']"));
     const chapters = links
       .map((a) => document.querySelector(a.getAttribute("href")))
       .filter(Boolean);
 
-    const setActive = (id) => {
+    let slider = track ? track.querySelector(":scope > .tl-dock-slider") : null;
+    if (track && !slider) {
+      slider = document.createElement("span");
+      slider.className = "tl-dock-slider";
+      slider.setAttribute("aria-hidden", "true");
+      track.insertBefore(slider, track.firstChild);
+    }
+
+    const moveDockSlider = (activeLink, instant) => {
+      if (!slider || !activeLink) return;
+      const left = activeLink.offsetLeft;
+      const width = activeLink.offsetWidth;
+      if (width <= 0) return;
+      if (instant) {
+        slider.style.transition = "none";
+        slider.style.transform = `translate3d(${left}px, 0, 0)`;
+        slider.style.width = `${width}px`;
+        void slider.offsetWidth;
+        slider.style.transition = "";
+      } else {
+        slider.style.transform = `translate3d(${left}px, 0, 0)`;
+        slider.style.width = `${width}px`;
+      }
+    };
+
+    const setActive = (id, instant) => {
+      let activeLink = null;
       links.forEach((a) => {
         const isAct = a.getAttribute("href") === `#${id}`;
         a.classList.toggle("is-active", isAct);
-        if (isAct && a.parentElement) {
-          const track = a.parentElement;
-          const targetScroll = a.offsetLeft - (track.clientWidth - a.offsetWidth) / 2;
-          if (track.scrollWidth > track.clientWidth) {
-            track.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
-          }
-        }
+        if (isAct) activeLink = a;
       });
+      chapters.forEach((ch) => {
+        ch.classList.toggle("is-reading", ch.id === id);
+      });
+      if (activeLink) {
+        moveDockSlider(activeLink, instant);
+        if (track && track.scrollWidth > track.clientWidth) {
+          const targetScroll = activeLink.offsetLeft - (track.clientWidth - activeLink.offsetWidth) / 2;
+          track.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
+        }
+      }
     };
+
+    if (links[0]) {
+      requestAnimationFrame(() => moveDockSlider(dock.querySelector(".tl-dock-link.is-active") || links[0], true));
+    }
+    window.addEventListener("resize", () => {
+      requestAnimationFrame(() => moveDockSlider(dock.querySelector(".tl-dock-link.is-active") || links[0], true));
+    });
 
     if ("IntersectionObserver" in window && hero) {
       const heroObs = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
             dock.classList.toggle("is-visible", !e.isIntersecting);
+            if (!e.isIntersecting) {
+              requestAnimationFrame(() => moveDockSlider(dock.querySelector(".tl-dock-link.is-active") || links[0], true));
+            }
           });
         },
         { threshold: 0.08 }
@@ -186,7 +227,7 @@
             .filter((e) => e.isIntersecting)
             .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
           if (visible.length) {
-            setActive(visible[0].target.id);
+            setActive(visible[0].target.id, false);
           }
         },
         { rootMargin: "-18% 0px -58% 0px", threshold: 0.01 }

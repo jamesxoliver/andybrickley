@@ -2904,11 +2904,96 @@
     }, true);
   }
 
+  function renderNjdChart() {
+    const chart = getChart("chart-njd");
+    if (!chart) return;
+    const rows = [
+      { season: "1985–86\nMaine (AHL)", gp: 60, g: 26, a: 34, pts: 60, ppg: 1.0, note: "Club-record 17 power-play goals (NJD affiliate)" },
+      { season: "1986–87\nDevils (NHL)", gp: 51, g: 11, a: 12, pts: 23, ppg: 0.45, note: "First full NHL season in New Jersey" },
+      { season: "1987–88\nDevils (NHL)", gp: 45, g: 8, a: 14, pts: 22, ppg: 0.49, note: "100th NHL point (Feb. 19, 1988 vs. NYR) & 1988 Playoffs" },
+    ];
+    chart.setOption({
+      animationDuration: 600,
+      grid: { left: 40, right: 44, top: 34, bottom: 44 },
+      legend: { top: 0, right: 0, textStyle: { color: T.muted, fontSize: 11, fontFamily: T.font } },
+      tooltip: {
+        ...stripeTooltip(false),
+        trigger: "axis",
+        formatter: (params) => {
+          const d = rows[params[0].dataIndex];
+          return `<div style="font-weight:700;margin-bottom:4px;">${d.season.replace("\n", " ")} (${d.gp} GP)</div>
+                  <div><strong>${d.pts} PTS</strong> (${d.g}G, ${d.a}A)</div>
+                  <div>Scoring Rate: <strong style="color:${T.amber};">${d.ppg.toFixed(2)} P/GP</strong></div>
+                  <div style="color:${T.muted};margin-top:3px;">${d.note}</div>`;
+        },
+      },
+      xAxis: {
+        type: "category",
+        data: rows.map((r) => r.season),
+        axisLine: { lineStyle: { color: "rgba(15,23,42,0.12)" } },
+        axisTick: { show: false },
+        axisLabel: { color: T.ink, fontSize: 11, fontWeight: 600, interval: 0, fontFamily: T.font },
+      },
+      yAxis: [
+        {
+          type: "value",
+          max: 72,
+          splitLine: { lineStyle: { color: T.gridLight, type: "dashed" } },
+          axisLabel: { color: T.muted, fontSize: 10.5, fontFamily: T.font },
+        },
+        {
+          type: "value",
+          min: 0,
+          max: 1.2,
+          splitLine: { show: false },
+          axisLabel: { color: T.muted, fontSize: 10, formatter: (v) => v.toFixed(1), fontFamily: T.font },
+        },
+      ],
+      series: [
+        {
+          name: "Goals",
+          type: "bar",
+          stack: "njd",
+          barWidth: "42%",
+          data: rows.map((r) => r.g),
+          itemStyle: { color: T.gold },
+        },
+        {
+          name: "Assists",
+          type: "bar",
+          stack: "njd",
+          barWidth: "42%",
+          data: rows.map((r) => r.a),
+          itemStyle: { color: T.ink, borderRadius: [7, 7, 0, 0] },
+          label: {
+            show: true,
+            position: "top",
+            formatter: (p) => `${rows[p.dataIndex].pts} PTS`,
+            fontSize: 11.5,
+            fontWeight: 700,
+            color: T.ink,
+          },
+        },
+        {
+          name: "P/GP",
+          type: "line",
+          yAxisIndex: 1,
+          smooth: 0.25,
+          symbol: "circle",
+          symbolSize: 8,
+          data: rows.map((r) => r.ppg),
+          lineStyle: { color: T.amber, width: 2.2 },
+          itemStyle: { color: T.gold, borderColor: T.ink, borderWidth: 1.5 },
+        },
+      ],
+    }, true);
+  }
+
   if (window.TimelineEngine) {
     // Register every chapter chart lazily with the universal Life-Timeline Engine
     window.TimelineEngine.registerChart("chart-unh", renderUnhChart);
     window.TimelineEngine.registerChart("chart-cohort", renderCohortChart);
-    window.TimelineEngine.registerChart("chart-rest-revenge", renderPlayingSuperCutsCharts);
+    window.TimelineEngine.registerChart("chart-njd", renderNjdChart);
     window.TimelineEngine.registerChart("chart-accuracy", renderAccuracyChart);
     window.TimelineEngine.registerChart("chart-win-swing", renderPlayingSuperCutsCharts);
     window.TimelineEngine.registerChart("chart-pace", renderPaceChart);

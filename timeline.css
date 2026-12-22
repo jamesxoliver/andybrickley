@@ -481,6 +481,28 @@ a, button, summary {
   object-position: center 22%;
 }
 
+/* Portrait Museum Prints Row (preserves full vertical print proportions) */
+.tl-portrait-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.tl-portrait-row .tl-artifact {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+  padding: 6px;
+}
+
+.tl-portrait-row .tl-artifact img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
 /* Compact 2-Card Fan & 4-Card Trading Card Strip */
 .tl-card-fan {
   display: flex;

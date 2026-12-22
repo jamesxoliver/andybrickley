@@ -481,12 +481,12 @@ a, button, summary {
   object-position: center 22%;
 }
 
-/* Portrait Museum Prints Row (preserves full vertical print proportions) */
+/* Portrait Museum Prints Row (uniform 4:5 gallery cadence; full uncropped image in lightbox) */
 .tl-portrait-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 18px;
 }
 
@@ -499,15 +499,20 @@ a, button, summary {
 
 .tl-portrait-row .tl-artifact img {
   width: 100%;
-  height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.tl-portrait-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
 @media (min-width: 720px) {
   .tl-portrait-row-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    align-items: center;
   }
 }
 

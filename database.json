@@ -27,9 +27,9 @@
     },
     {
       "label": "Total Recorded PTS",
-      "value": 865,
+      "value": 867,
       "suffix": "",
-      "sub": "959 GP \u00b7 0.902 Career P/GP"
+      "sub": "965 GP \u00b7 0.898 Career P/GP"
     },
     {
       "label": "All-Time #210 Rank",
@@ -134,10 +134,10 @@
     "minorRegPpg": 1.05,
     "minorPoPpg": 1.266,
     "clutchLiftPct": 20.6,
-    "estIceHours": 239.8,
+    "estIceHours": 241.2,
     "estBroadcastHours": 6145.0,
     "estBroadcastGames": 2040,
-    "bcToIceRatio": 25.6,
+    "bcToIceRatio": 25.5,
     "bruinsHistoryPct": 29.1,
     "eraAdjTotalPts": 179.9,
     "ppGoals": 25,
@@ -695,18 +695,18 @@
       "league": "IIHF WC",
       "tier": "International",
       "competition": "International",
-      "gp": null,
-      "g": null,
-      "a": null,
-      "pts": null,
+      "gp": 6,
+      "g": 1,
+      "a": 1,
+      "pts": 2,
       "pim": null,
-      "ppg": null,
-      "gpg": null,
-      "apg": null,
-      "goalShare": null,
+      "ppg": 0.333,
+      "gpg": 0.167,
+      "apg": 0.167,
+      "goalShare": 0.5,
       "pace82": null,
       "eraAdjPts": null,
-      "milestone": "1992 IIHF World Championship (Senior Team USA \u00b7 7th Place)"
+      "milestone": "1992 IIHF World Championship in Prague & Bratislava (Senior Team USA, 7th Place)"
     },
     {
       "id": "nhl-9293",
@@ -2185,7 +2185,7 @@
     },
     {
       "age": 30,
-      "allPpg": 1.174,
+      "allPpg": 1.0,
       "nhlPpg": 1.174,
       "nhlBenchmark": 0.48
     },
@@ -2301,9 +2301,17 @@
       "id": "hon-2018",
       "year": "2018",
       "category": "Broadcasting",
-      "title": "Boston / New England Emmy Award Winner",
+      "title": "Boston / New England Emmy Award Winner (On Course With Andy Brickley)",
       "organization": "NATAS New England",
-      "details": "Winner for On Course With Andy Brickley, alongside multiple NESN Bruins Emmy honors."
+      "details": "Won Sports Interview/Discussion as Host of NESN's On Course With Andy Brickley."
+    },
+    {
+      "id": "hon-2020",
+      "year": "2020",
+      "category": "Broadcasting",
+      "title": "Boston / New England Emmy Award Winner (Bergeron At 1000)",
+      "organization": "NATAS New England",
+      "details": "43rd Boston/New England Emmy recipient (Sports One-Time Special) as Interviewer alongside Jack Edwards & Patrice Bergeron, plus repeated Bruins on NESN analyst nominations through 2026."
     }
   ],
   "notableEras": [
@@ -2503,6 +2511,15 @@
       "role": "Host / Interviewer",
       "recognition": "2018 New England Emmy Winner (Sports Interview / Discussion)",
       "details": "Original NESN golf and one-on-one interview series shot on New England courses; featured guests including Bruce Cassidy, David Andrews, Hilary Knight, and Tom Caron."
+    },
+    {
+      "id": "mc-bergeron1000",
+      "years": "2020",
+      "program": "Bergeron At 1000",
+      "network": "NESN",
+      "role": "Interviewer",
+      "recognition": "2020 New England Emmy Winner (Sports One-Time Special)",
+      "details": "43rd Boston/New England Emmy winning NESN special celebrating Patrice Bergeron's 1,000th NHL game, credited as Interviewer alongside Jack Edwards."
     },
     {
       "id": "mc-nesn",

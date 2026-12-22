@@ -332,7 +332,7 @@ RAW_PLAYING = [
   ("ahl-9091", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Regular Season", 52, 14, 30, 44, 14, ""),
   ("ahl-9091-po", "1990–91", 1990, 29, "Maine Mariners", "MNE", "AHL", "Minor Pro", "Playoffs", 1, 0, 0, 0, 0, "1991 Calder Cup Playoffs"),
   ("nhl-9192", "1991–92", 1991, 30, "Boston Bruins", "BOS", "NHL", "NHL", "Regular Season", 23, 10, 17, 27, 2, "Peak NHL rate: 1.174 P/GP · 96.3-pt pace · 4-pt night at PIT (Dec 5, 1991)"),
-  ("intl-92wc", "1991–92", 1991, 30, "Team USA", "USA", "IIHF WC", "International", "International", None, None, None, None, None, "1992 IIHF World Championship (Senior Team USA · 7th Place)"),
+  ("intl-92wc", "1991–92", 1991, 30, "Team USA", "USA", "IIHF WC", "International", "International", 6, 1, 1, 2, None, "1992 IIHF World Championship in Prague & Bratislava (Senior Team USA, 7th Place)"),
 
   ("nhl-9293", "1992–93", 1992, 31, "Winnipeg Jets", "WPG", "NHL", "NHL", "Regular Season", 12, 0, 2, 2, 2, "Teemu Selänne 76-goal rookie season in Winnipeg (#9)"),
   ("ahl-9293", "1992–93", 1992, 31, "Moncton Hawks", "MON", "AHL", "Minor Pro", "Regular Season", 38, 15, 36, 51, 18, "1.342 P/GP in Moncton"),
@@ -472,7 +472,8 @@ HONORS = [
     ("hon-1988", "1988", "Hall of Fame", "Melrose High School Athletics Hall of Fame", "Melrose, MA", "Honored for multi-sport excellence in hockey and baseball."),
     ("hon-1995", "1995 & 1996", "Championship", "2× IHL Turner Cup Champion & 1995 Playoff Scoring Leader", "Denver / Utah Grizzlies", "Back-to-back titles; led the entire 1995 IHL playoffs in points (30) and assists (25) in 16 games at age 33."),
     ("hon-1998", "1998", "Hall of Fame", "UNH Athletics Hall of Fame", "University of New Hampshire", "Enshrined as one of the Wildcats' all-time great forwards (137 PTS in 93 GP)."),
-    ("hon-2018", "2018", "Broadcasting", "Boston / New England Emmy Award Winner", "NATAS New England", "Winner for On Course With Andy Brickley, alongside multiple NESN Bruins Emmy honors."),
+    ("hon-2018", "2018", "Broadcasting", "Boston / New England Emmy Award Winner (On Course With Andy Brickley)", "NATAS New England", "Won Sports Interview/Discussion as Host of NESN's On Course With Andy Brickley."),
+    ("hon-2020", "2020", "Broadcasting", "Boston / New England Emmy Award Winner (Bergeron At 1000)", "NATAS New England", "43rd Boston/New England Emmy recipient (Sports One-Time Special) as Interviewer alongside Jack Edwards & Patrice Bergeron, plus repeated Bruins on NESN analyst nominations through 2026."),
 ]
 
 NOTABLE_ERAS = [
@@ -547,6 +548,7 @@ CAREER_TRAVEL_LOG = [
 
 MEDIA_CREDITS = [
     ("mc-oncourse", "2017–2018+", "On Course With Andy Brickley", "NESN", "Host / Interviewer", "2018 New England Emmy Winner (Sports Interview / Discussion)", "Original NESN golf and one-on-one interview series shot on New England courses; featured guests including Bruce Cassidy, David Andrews, Hilary Knight, and Tom Caron."),
+    ("mc-bergeron1000", "2020", "Bergeron At 1000", "NESN", "Interviewer", "2020 New England Emmy Winner (Sports One-Time Special)", "43rd Boston/New England Emmy winning NESN special celebrating Patrice Bergeron's 1,000th NHL game, credited as Interviewer alongside Jack Edwards."),
     ("mc-nesn", "2000–Present", "Boston Bruins on NESN", "NESN", "Lead TV Color Analyst", "Multiple New England Emmy Wins & Nominations", "26+ seasons anchoring regional Bruins television broadcasts alongside Dale Arnold (2000–04), Jack Edwards (2005–24), and Judd Sirott (2024–Present)."),
     ("mc-nbc", "2006–2019", "NHL on NBC / Versus", "NBC / Versus", "National Game Analyst", "National NHL Coverage", "Selected national regular-season and Stanley Cup Playoff telecasts across the United States."),
     ("mc-wjc", "Broadcast", "IIHF World Junior Championships", "Television", "Game Analyst", "Played (1981) & Called WJC", "Served as a broadcast commentator for the World Junior Championships, having previously skated for Team USA at the 1981 WJC."),

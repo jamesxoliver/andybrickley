@@ -343,17 +343,20 @@
 
   function buildBellMarkLines() {
     const selStar = getSelectedStar();
+    const starToRight = selStar && selStar.sPct >= 17;
     const lines = [
       {
         xAxis: "17%",
         lineStyle: { color: T.amber, width: 2, type: "solid" },
         label: {
-          formatter: isMobile() ? "Brickley 17%\n95th" : "Brickley 17% (95th)",
+          formatter: isMobile() ? "Brickley 17%" : "Brickley 17% (95th)",
           color: T.ink,
           fontWeight: 700,
           fontSize: isMobile() ? 10.5 : 11.5,
           position: "end",
+          align: starToRight ? "right" : "left",
           distance: 6,
+          padding: starToRight ? [0, 6, 0, 0] : [0, 0, 0, 6],
         },
       },
     ];
@@ -366,9 +369,11 @@
           formatter: `${selStar.name.split(" ").slice(-1)[0]} ${selStar.sPct}%`,
           color: T.ink,
           fontWeight: 650,
-          fontSize: 11,
+          fontSize: isMobile() ? 10.5 : 11,
           position: "end",
-          distance: selStar.sPct === 18 ? 24 : 6,
+          align: starToRight ? "left" : "right",
+          distance: 6,
+          padding: starToRight ? [0, 0, 0, 6] : [0, 6, 0, 0],
         },
       });
     }

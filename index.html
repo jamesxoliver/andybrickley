@@ -109,7 +109,7 @@
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="timeline.css?v=20261222q" />
-  <link rel="stylesheet" href="styles.css?v=20261222r" />
+  <link rel="stylesheet" href="styles.css?v=20261222t" />
 </head>
 <body>
 
@@ -427,25 +427,21 @@
                 When New Jersey tried to stash him in Utica, Bruins GM Harry Sinden scooped him up for the $12,500 waiver fee in October 1988. Hall of Famer Johnny Bucyk praised his hockey sense right away, and wearing #25 at Boston Garden Brickley posted 113 points in 177 games (51% of his NHL total) and surged to a 96-point 82-game pace at age 30.
               </p>
             </div>
-            <button type="button" class="tl-artifact" style="--tilt: 1.2deg;">
-              <img src="img/thumbs/bruins-1988-herald-dream.webp?v=20261222s" data-full="img/bruins-1988-herald-dream.jpg" alt="Boston Herald Nov. 7, 1988 clipping: Melrose native relives his youth, Brickley's a dream come true" loading="lazy" width="440" height="244" decoding="async" />
-              <span class="tl-artifact-cap">The Boston Herald (Nov. 7, 1988): "Melrose native relives his youth: Brickley's a dream come true"</span>
-            </button>
-          </div>
-
-          <!-- Boston Garden Action Prints -->
-          <div class="tl-portrait-row tl-portrait-row-3">
-            <button type="button" class="tl-artifact" style="--tilt: -1.0deg;">
+            <button type="button" class="tl-artifact" style="--tilt: 1.1deg;">
               <img src="img/thumbs/bruins-25-action-color.webp?v=20261222q" data-full="img/bruins-25-action-color.jpg?v=3" alt="Andy Brickley Boston Bruins #25 home sweater action print" loading="lazy" width="440" height="641" decoding="async" />
               <span class="tl-artifact-cap">Boston Bruins #25 at Boston Garden (1988–92)</span>
             </button>
-            <button type="button" class="tl-artifact" style="--tilt: 0.8deg;">
-              <img src="img/thumbs/bruins-25-vs-oilers.webp?v=20261222s" data-full="img/bruins-25-vs-oilers.jpg" alt="Andy Brickley #25 skating in on Edmonton Oilers goalie Bill Ranford at Boston Garden" loading="lazy" width="440" height="321" decoding="async" style="object-position: 42% 45%;" />
-              <span class="tl-artifact-cap">Boston Bruins #25 skating in on Oilers goalie Bill Ranford at Boston Garden</span>
-            </button>
+          </div>
+
+          <!-- 50/50 Homecoming Headline & Oilers Breakaway -->
+          <div class="tl-scrapbook-row">
             <button type="button" class="tl-artifact" style="--tilt: -0.9deg;">
-              <img src="img/thumbs/bruins-25-warmup-bw.webp?v=20261222q" data-full="img/bruins-25-warmup-bw.jpg" alt="Andy Brickley helmetless Boston Bruins #25 warmup B&W print" loading="lazy" width="440" height="551" decoding="async" />
-              <span class="tl-artifact-cap">Boston Bruins #25 helmetless warmup at the Garden</span>
+              <img src="img/thumbs/bruins-1988-herald-dream.webp?v=20261222t" data-full="img/bruins-1988-herald-dream.jpg" alt="Boston Herald Nov. 7, 1988 clipping: Melrose native relives his youth, Brickley's a dream come true" loading="lazy" width="680" height="377" decoding="async" style="object-position: center 12%;" />
+              <span class="tl-artifact-cap">The Boston Herald (Nov. 7, 1988): "Melrose native relives his youth: Brickley's a dream come true"</span>
+            </button>
+            <button type="button" class="tl-artifact" style="--tilt: 0.9deg;">
+              <img src="img/thumbs/bruins-25-vs-oilers.webp?v=20261222t" data-full="img/bruins-25-vs-oilers.jpg" alt="Andy Brickley #25 skating in on Edmonton Oilers goalie Bill Ranford at Boston Garden" loading="lazy" width="680" height="495" decoding="async" style="object-position: center 54%;" />
+              <span class="tl-artifact-cap">Boston Bruins #25 skating in on Oilers goalie Bill Ranford at Boston Garden</span>
             </button>
           </div>
 
@@ -602,27 +598,20 @@
               </div>
               <div class="seg-tabs" id="accuracy-mode-tabs" role="tablist">
                 <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-mode="bellcurve">Bell Curve</button>
-                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="seasons">By Season (36%)</button>
-                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="splits">Team &amp; Home/Road</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="seasons">By Season</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="splits">Splits</button>
               </div>
             </div>
 
             <div class="star-compare-bar" id="star-compare-bar">
-              <label for="star-compare-select" class="star-compare-label">Compare on bell curve:</label>
-              <select id="star-compare-select" class="star-compare-select" aria-label="Compare Andy Brickley shooting accuracy to an NHL star">
-                <option value="">Choose a Bruin or NHL legend...</option>
-                <option value="David Pastrnak">David Pastrnak (BOS)</option>
-                <option value="Patrice Bergeron">Patrice Bergeron (BOS)</option>
-                <option value="Brad Marchand">Brad Marchand (BOS)</option>
-                <option value="Connor McDavid">Connor McDavid (EDM)</option>
-                <option value="Auston Matthews">Auston Matthews (TOR)</option>
-                <option value="Nathan MacKinnon">Nathan MacKinnon (COL)</option>
-                <option value="Alex Ovechkin">Alex Ovechkin (WSH)</option>
-                <option value="Sidney Crosby">Sidney Crosby (PIT)</option>
-                <option value="Brett Hull">Brett Hull (HOF)</option>
-                <option value="Wayne Gretzky">Wayne Gretzky (HOF)</option>
-                <option value="Mario Lemieux">Mario Lemieux (HOF)</option>
-              </select>
+              <span class="star-compare-label">Compare</span>
+              <div class="star-compare-links" id="star-compare-links" role="group" aria-label="Compare Brickley to an NHL star">
+                <button type="button" class="star-link" data-star="David Pastrnak" aria-pressed="false">Pastrnak</button>
+                <button type="button" class="star-link" data-star="Alex Ovechkin" aria-pressed="false">Ovechkin</button>
+                <button type="button" class="star-link" data-star="Sidney Crosby" aria-pressed="false">Crosby</button>
+                <button type="button" class="star-link" data-star="Connor McDavid" aria-pressed="false">McDavid</button>
+                <button type="button" class="star-link" data-star="Wayne Gretzky" aria-pressed="false">Gretzky</button>
+              </div>
               <span class="star-compare-readout" id="star-compare-readout"></span>
             </div>
 
@@ -975,6 +964,6 @@
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
   <script src="timeline.js?v=20261222q" defer></script>
   <script src="data.js?v=20261222p" defer></script>
-  <script src="app.js?v=20261222m" defer></script>
+  <script src="app.js?v=20261222t" defer></script>
 </body>
 </html>

@@ -11,14 +11,14 @@
   --tl-canvas: #ffffff;
 }
 
-/* Star Comparison Bar (Shooting Accuracy Bell Curve) */
+/* Quiet Inline Star Comparison Strip (Shooting Accuracy Bell Curve) */
 .star-compare-bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  font-size: 13px;
 }
 
 .star-compare-label {
@@ -26,36 +26,41 @@
   color: var(--tl-muted);
 }
 
-.star-compare-select {
-  appearance: none;
-  -webkit-appearance: none;
-  font-family: var(--tl-sans);
-  font-size: 16px;
-  font-weight: 650;
-  color: var(--tl-ink);
-  min-height: 44px;
-  padding: 9px 36px 9px 14px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 184, 28, 0.55);
-  background:
-    var(--tl-surface)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230a1420' d='M2.2 4.2L6 8l3.8-3.8-.9-.9L6 6.2 3.1 3.3z'/%3E%3C/svg%3E")
-    no-repeat right 12px center;
-  box-shadow: 0 2px 8px rgba(10, 20, 32, 0.05);
-  cursor: pointer;
-  outline: none;
-  max-width: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+.star-compare-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
 }
 
-.star-compare-select:focus {
-  border-color: var(--tl-accent);
-  box-shadow: 0 0 0 3px rgba(255, 184, 28, 0.22);
+.star-link {
+  appearance: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 2px 0 3px;
+  font-family: var(--tl-sans);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--tl-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.star-link:hover {
+  color: var(--tl-ink);
+}
+
+.star-link.is-active {
+  color: var(--tl-ink);
+  font-weight: 700;
+  border-bottom-color: var(--tl-accent);
 }
 
 .star-compare-readout {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--tl-ink-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .star-compare-readout em {

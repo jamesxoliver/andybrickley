@@ -345,11 +345,6 @@
     const selStar = getSelectedStar();
     const lines = [
       {
-        xAxis: "12%",
-        lineStyle: { color: "rgba(89, 99, 114, 0.35)", width: 1, type: "dashed" },
-        label: { formatter: "Median 12%", color: T.muted, fontSize: 10.5, fontWeight: 500, position: "end", distance: 6 },
-      },
-      {
         xAxis: "17%",
         lineStyle: { color: T.amber, width: 2, type: "solid" },
         label: {

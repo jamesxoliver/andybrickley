@@ -1095,10 +1095,10 @@ a, button, summary {
   color: var(--tl-ink-2);
 }
 
-/* Museum-Plaque Sign-Off */
+/* Museum-Plaque Sign-Off & Full-Circle Portrait Diptych */
 .tl-signoff {
   margin: 28px 0 32px;
-  padding: 28px 20px;
+  padding: 32px 22px 30px;
   text-align: center;
   background: var(--tl-glass-strong);
   border: 1px solid var(--tl-glass-border);
@@ -1106,16 +1106,67 @@ a, button, summary {
   box-shadow: var(--tl-shadow-card);
 }
 
+.tl-diptych {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 400px;
+  margin: 0 auto 24px;
+}
+
+.tl-diptych-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-diptych .tl-artifact {
+  width: 100%;
+  max-width: none;
+  transform: none;
+  padding: 5px;
+}
+
+.tl-diptych .tl-artifact:hover,
+.tl-diptych .tl-artifact:focus-visible {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.tl-diptych .tl-artifact img {
+  width: 100%;
+  aspect-ratio: 960 / 1232;
+  object-fit: cover;
+}
+
+.tl-diptych-year {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--tl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .tl-signoff blockquote {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: clamp(22px, 5.5vw, 30px);
   font-weight: 760;
   letter-spacing: -0.028em;
   color: var(--tl-ink);
 }
 
+.tl-signoff-sub {
+  margin: 0 auto;
+  max-width: 50ch;
+  font-size: 15.5px;
+  line-height: 1.54;
+  color: var(--tl-ink-2);
+  text-wrap: pretty;
+}
+
 .tl-signoff figcaption {
-  font-size: 13.5px;
+  margin-top: 10px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--tl-muted);
 }
